@@ -187,8 +187,8 @@
   const DAMPING = 6.4;
 
   // Free pendulum oscillation on mobile touch release
-  const FREE_STIFFNESS = 26;
-  const FREE_DAMPING = 1.65;
+  const FREE_STIFFNESS = 22;
+  const FREE_DAMPING = 0.9;
 
   let currentAngle = 0;
   let targetAngle = 0;
@@ -246,6 +246,8 @@
   function releaseToEquilibrium() {
     isTouchDragging = false;
     isFreeSwinging = true;
+    // Cap release velocity so swinging lasts longer without widening the swing range
+    velocity = clamp(velocity, -50, 50);
     targetAngle = 0;
     startLoop();
   }
@@ -264,7 +266,7 @@
 
     applyRotation(currentAngle);
 
-    if (Math.abs(targetAngle - currentAngle) < 0.04 && Math.abs(velocity) < 0.08) {
+    if (Math.abs(targetAngle - currentAngle) < 0.03 && Math.abs(velocity) < 0.05) {
       currentAngle = targetAngle;
       velocity = 0;
       applyRotation(currentAngle);
