@@ -2,6 +2,140 @@
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
+  // =========================================================================
+  // Language Switcher (EN / FR)
+  // Keeps "Swinging Bottle", "Lab", and "Factory" untranslated.
+  // =========================================================================
+  const TRANSLATIONS = {
+    en: {
+      navTeam: "Team",
+      navAgents: "Agents",
+      navContact: "Contact",
+      pageTeam: "Team",
+      pageAgents: "Agents",
+      pageContact: "Contact",
+      labText: "Turning applied AI research into proprietary software.",
+      factoryText: "Integrating established AI pipelines into your existing workflows.",
+      knowMore: "Know more",
+      rights: "All rights reserved.",
+    },
+    fr: {
+      navTeam: "Équipe",
+      navAgents: "Agents",
+      navContact: "Contact",
+      pageTeam: "Équipe",
+      pageAgents: "Agents",
+      pageContact: "Contact",
+      labText: "Nous transformons la recherche appliquée en IA en logiciels propriétaires.",
+      factoryText: "Nous intégrons des pipelines d'IA éprouvés dans vos workflows existants.",
+      knowMore: "En savoir plus",
+      rights: "Tous droits réservés.",
+    },
+  };
+
+  const FLAG_SVGS = {
+    en: `<svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#ffffff" stroke-width="7"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V40 M0,20 H60" stroke="#ffffff" stroke-width="11"/><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="6.5"/></svg>`,
+    fr: `<svg viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#002395"/><rect x="20" width="20" height="40" fill="#ffffff"/><rect x="40" width="20" height="40" fill="#ED2939"/></svg>`,
+  };
+
+  const langSwitch = document.getElementById("langSwitch");
+  const langBtn = document.getElementById("langBtn");
+  const langFlag = document.getElementById("langFlag");
+  const langOptions = document.querySelectorAll("[data-lang-option]");
+
+  function getSavedLang() {
+    try {
+      const saved = localStorage.getItem("sb-lang");
+      if (saved === "fr" || saved === "en") return saved;
+    } catch (_) {
+      // Ignore storage errors on restricted file:// contexts
+    }
+    return "en";
+  }
+
+  function saveLang(lang) {
+    try {
+      localStorage.setItem("sb-lang", lang);
+    } catch (_) {
+      // Ignore storage errors
+    }
+  }
+
+  function applyLanguage(lang) {
+    const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+    document.documentElement.lang = lang;
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (key && dict[key] !== undefined) {
+        el.textContent = dict[key];
+      }
+    });
+
+    // Update page <title> if it has a translatable suffix
+    const titleKey = document.body.getAttribute("data-title-key");
+    if (titleKey && dict[titleKey]) {
+      document.title = `Swinging Bottle ${dict[titleKey]}`;
+    }
+
+    if (langFlag) {
+      langFlag.innerHTML = FLAG_SVGS[lang] || FLAG_SVGS.en;
+    }
+
+    if (langBtn) {
+      langBtn.setAttribute(
+        "aria-label",
+        lang === "fr" ? "Langue : Français" : "Language: English"
+      );
+    }
+
+    langOptions.forEach((opt) => {
+      const isActive = opt.getAttribute("data-lang-option") === lang;
+      opt.classList.toggle("is-active", isActive);
+      opt.setAttribute("aria-checked", String(isActive));
+    });
+  }
+
+  function closeLangMenu() {
+    if (!langSwitch || !langBtn) return;
+    langSwitch.classList.remove("is-open");
+    langBtn.setAttribute("aria-expanded", "false");
+  }
+
+  if (langSwitch && langBtn) {
+    langBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const willOpen = !langSwitch.classList.contains("is-open");
+      langSwitch.classList.toggle("is-open", willOpen);
+      langBtn.setAttribute("aria-expanded", String(willOpen));
+    });
+
+    langOptions.forEach((opt) => {
+      opt.addEventListener("click", (e) => {
+        e.stopPropagation();
+        const chosen = opt.getAttribute("data-lang-option");
+        if (chosen === "en" || chosen === "fr") {
+          saveLang(chosen);
+          applyLanguage(chosen);
+        }
+        closeLangMenu();
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!langSwitch.contains(e.target)) closeLangMenu();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeLangMenu();
+    });
+  }
+
+  applyLanguage(getSavedLang());
+
+  // =========================================================================
+  // Swinging Bottle Pendulum Physics (homepage only)
+  // =========================================================================
   const logoCenter = document.getElementById("logoCenter");
   const bottleRig = document.getElementById("bottleRig");
   const waterRect = document.getElementById("waterRect");
@@ -96,6 +230,8 @@
     currentAngle = 0;
     targetAngle = 0;
     applyRotation(0);
+    closeLangMenu();
+    applyLanguage(getSavedLang());
     if (document.activeElement && typeof document.activeElement.blur === "function") {
       document.activeElement.blur();
     }
