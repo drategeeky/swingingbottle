@@ -42,6 +42,8 @@
   const langBtn = document.getElementById("langBtn");
   const langFlag = document.getElementById("langFlag");
   const langOptions = document.querySelectorAll("[data-lang-option]");
+  const menuToggle = document.getElementById("menuToggle");
+  const siteNav = document.getElementById("siteNav");
 
   function getSavedLang() {
     try {
@@ -102,9 +104,36 @@
     langBtn.setAttribute("aria-expanded", "false");
   }
 
+  function closeMobileNav() {
+    if (!siteNav || !menuToggle) return;
+    siteNav.classList.remove("is-open");
+    menuToggle.setAttribute("aria-expanded", "false");
+  }
+
+  if (menuToggle && siteNav) {
+    menuToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      closeLangMenu();
+      const willOpen = !siteNav.classList.contains("is-open");
+      siteNav.classList.toggle("is-open", willOpen);
+      menuToggle.setAttribute("aria-expanded", String(willOpen));
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!siteNav.contains(e.target) && !menuToggle.contains(e.target)) {
+        closeMobileNav();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMobileNav();
+    });
+  }
+
   if (langSwitch && langBtn) {
     langBtn.addEventListener("click", (e) => {
       e.stopPropagation();
+      closeMobileNav();
       const willOpen = !langSwitch.classList.contains("is-open");
       langSwitch.classList.toggle("is-open", willOpen);
       langBtn.setAttribute("aria-expanded", String(willOpen));
@@ -231,6 +260,7 @@
     targetAngle = 0;
     applyRotation(0);
     closeLangMenu();
+    closeMobileNav();
     applyLanguage(getSavedLang());
     if (document.activeElement && typeof document.activeElement.blur === "function") {
       document.activeElement.blur();

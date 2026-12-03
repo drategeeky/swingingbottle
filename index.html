@@ -19,7 +19,7 @@
     </a>
 
     <div class="site-header__right">
-      <nav class="site-nav" aria-label="Primary navigation">
+      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
         <a href="lab.html">Lab</a>
         <a href="factory.html">Factory</a>
         <a href="team.html" data-i18n="navTeam">Team</a>
@@ -58,6 +58,12 @@
           </button>
         </div>
       </div>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="siteNav">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M2.5 4.5H15.5M2.5 9H15.5M2.5 13.5H15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
     </div>
   </header>
 
