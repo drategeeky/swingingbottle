@@ -182,12 +182,13 @@
   const REST_ANGLE_DEG = 34.01;
   const MAX_SWING_DEG = 60;
 
-  // Pendulum physics: natural lively swing both while tracking and when releasing to equilibrium
-  const TRACK_STIFFNESS = 26;
-  const TRACK_DAMPING = 2.0;
+  // Tracking mode (crisp & responsive while moving mouse or dragging finger)
+  const TRACK_STIFFNESS = 36;
+  const TRACK_DAMPING = 6.6;
 
+  // Free pendulum mode (graceful oscillation back to 0° equilibrium when released)
   const FREE_STIFFNESS = 24;
-  const FREE_DAMPING = 1.45;
+  const FREE_DAMPING = 1.5;
 
   let currentAngle = 0;
   let targetAngle = 0;

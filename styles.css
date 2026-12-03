@@ -10,9 +10,9 @@
 
 html,
 body {
-  height: 100%;
+  min-height: 100%;
   width: 100%;
-  overflow: hidden;
+  overflow-x: hidden;
   background-color: #ffffff;
   color: #333132;
   font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -21,8 +21,8 @@ body {
 body {
   display: flex;
   flex-direction: column;
-  height: 100vh;
-  height: 100dvh;
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .site-header {
@@ -69,8 +69,10 @@ body {
 }
 
 .page-blank {
-  flex: 1;
+  flex: none;
   width: 100%;
+  min-height: calc(100vh - 68px);
+  min-height: calc(100dvh - 68px);
   background-color: #ffffff;
 }
 
@@ -257,18 +259,19 @@ body {
 
 .split {
   position: relative;
-  flex: 1;
-  min-height: 0;
+  flex: none;
   display: grid;
   grid-template-columns: 1fr 1fr;
   width: 100%;
+  height: calc(100vh - 68px);
+  height: calc(100dvh - 68px);
 }
 
 .split::after {
   content: "";
   position: absolute;
   top: 0;
-  bottom: 46px;
+  bottom: 0;
   left: 50%;
   width: 2px;
   transform: translateX(-50%);
@@ -454,21 +457,17 @@ body {
 }
 
 .site-footer {
-  position: fixed;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 10;
+  position: relative;
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 14px clamp(20px, 4vw, 48px);
-  background: transparent;
+  padding: 22px clamp(20px, 4vw, 48px);
+  background-color: #ffffff;
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   color: rgba(51, 49, 50, 0.55);
-  pointer-events: none;
 }
 
 @media (max-width: 768px) {
@@ -556,14 +555,21 @@ body {
   }
 
   .site-footer {
-    padding: 8px 14px;
-    font-size: 0.72rem;
+    padding: 18px 14px;
+    font-size: 0.76rem;
+  }
+
+  .page-blank {
+    min-height: calc(100vh - 56px);
+    min-height: calc(100dvh - 56px);
   }
 
   .split {
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 1fr;
-    touch-action: none;
+    height: calc(100vh - 56px);
+    height: calc(100dvh - 56px);
+    touch-action: pan-y;
   }
 
   .split::after {
@@ -622,7 +628,7 @@ body {
   .side--factory {
     padding-left: 20px;
     padding-top: clamp(82px, 13.5vh, 114px);
-    padding-bottom: 34px;
+    padding-bottom: 18px;
   }
 
   .side__title {
