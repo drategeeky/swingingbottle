@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
   <title>Swinging Bottle Team</title>
   <link rel="icon" type="image/png" href="assets/favicon.png?v=2" />
   <link rel="apple-touch-icon" href="assets/favicon.png?v=2" />
@@ -56,12 +57,62 @@
     </div>
   </header>
 
-  <main class="page-blank"></main>
+  <main class="catalog-page">
+    <div class="catalog-container">
+      <!-- Section 1: Squad -->
+      <section class="team-section">
+        <div class="catalog-hero">
+          <div class="catalog-hero__eyebrow">SB Team</div>
+          <h1 class="catalog-hero__title" data-i18n="teamSquad">Squad</h1>
+        </div>
+
+        <ul class="team-grid">
+          <li class="team-card">
+            <div class="team-card__photo">
+              <img src="assets/samy.jpeg" alt="Samy Benhoussa" />
+            </div>
+            <div class="team-card__body">
+              <h2 class="team-card__name">Samy Benhoussa</h2>
+              <p class="team-card__role" data-i18n="teamM1Role">Founder &amp; CEO</p>
+              <p class="team-card__desc" data-i18n="teamM1Desc">
+                Leading applied AI research and building production-ready intelligent systems.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Section 2: External Collaborators -->
+      <section class="team-section">
+        <div class="catalog-hero">
+          <h2 class="catalog-hero__title" data-i18n="teamExternal">External Collaborators</h2>
+        </div>
+
+        <ul class="team-grid">
+          <li class="team-card">
+            <div class="team-card__photo">
+              <svg class="team-card__placeholder" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <circle cx="32" cy="24" r="11" stroke="currentColor" stroke-width="2.5" />
+                <path d="M14 52C14 42.6 22.1 36 32 36C41.9 36 50 42.6 50 52" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div class="team-card__body">
+              <h2 class="team-card__name">Collaborator Name</h2>
+              <p class="team-card__role" data-i18n="teamE1Role">Machine Learning Research Scientist</p>
+              <p class="team-card__desc" data-i18n="teamE1Desc">
+                Collaborating on model optimization, benchmarking, and domain-specific AI workflows.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
 
   <footer class="site-footer">
     <p>&copy; <span id="year">2026</span> Swinging Bottle. <span data-i18n="rights">All rights reserved.</span></p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

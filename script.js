@@ -47,6 +47,17 @@
       facU4Status: "Production",
       factoryCtaPrompt: "Have a workflow ready for production AI?",
       ctaContact: "Get in touch",
+      /* Team page */
+      teamSquad: "Squad",
+      teamExternal: "External Collaborators",
+      teamM1Role: "Founder & AI Engineer",
+      teamM1Desc: "Leading applied AI research and building production-ready intelligent systems.",
+      teamM2Role: "AI Research Engineer",
+      teamM2Desc: "Designing evaluation pipelines, retrieval architectures, and proprietary software prototypes.",
+      teamE1Role: "Machine Learning Advisor",
+      teamE1Desc: "Collaborating on model optimization, benchmarking, and domain-specific AI workflows.",
+      teamE2Role: "Systems & Product Partner",
+      teamE2Desc: "Supporting enterprise integrations, cloud infrastructure, and workflow deployment.",
     },
     fr: {
       navTeam: "Équipe",
@@ -88,6 +99,17 @@
       facU4Status: "Production",
       factoryCtaPrompt: "Un workflow prêt à intégrer l'IA en production ?",
       ctaContact: "Nous contacter",
+      /* Team page */
+      teamSquad: "Squad",
+      teamExternal: "Collaborateurs externes",
+      teamM1Role: "Fondateur & Ingénieur IA",
+      teamM1Desc: "Dirige la recherche appliquée en IA et conçoit des systèmes intelligents prêts pour la production.",
+      teamM2Role: "Ingénieur Recherche IA",
+      teamM2Desc: "Conçoit les pipelines d'évaluation, architectures de recherche et prototypes logiciels propriétaires.",
+      teamE1Role: "Conseiller Machine Learning",
+      teamE1Desc: "Collabore sur l'optimisation de modèles, les benchmarks et les workflows IA spécialisés.",
+      teamE2Role: "Partenaire Systèmes & Produit",
+      teamE2Desc: "Accompagne les intégrations entreprise, l'infrastructure cloud et le déploiement de workflows.",
     },
   };
 
