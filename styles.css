@@ -43,12 +43,12 @@ body {
 }
 
 .side--lab {
-  background-color: #e1e0dd;
+  background-color: #ffffff;
   padding-right: clamp(90px, 12vw, 160px);
 }
 
 .side--factory {
-  background-color: #e1e0dd;
+  background-color: #ffffff;
   padding-left: clamp(90px, 12vw, 160px);
 }
 
