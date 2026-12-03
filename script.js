@@ -182,12 +182,13 @@
   const REST_ANGLE_DEG = 34.01;
   const MAX_SWING_DEG = 60;
 
-  // Pendulum physics: natural lively swing both while tracking and when releasing to equilibrium
-  const TRACK_STIFFNESS = 26;
-  const TRACK_DAMPING = 2.0;
+  // Original desktop spring-pendulum parameters (also used while dragging on touch)
+  const STIFFNESS = 34;
+  const DAMPING = 6.4;
 
-  const FREE_STIFFNESS = 24;
-  const FREE_DAMPING = 1.45;
+  // Free pendulum oscillation on mobile touch release
+  const FREE_STIFFNESS = 26;
+  const FREE_DAMPING = 1.65;
 
   let currentAngle = 0;
   let targetAngle = 0;
@@ -235,6 +236,13 @@
     startLoop();
   }
 
+  function returnToZero() {
+    isTouchDragging = false;
+    isFreeSwinging = false;
+    targetAngle = 0;
+    startLoop();
+  }
+
   function releaseToEquilibrium() {
     isTouchDragging = false;
     isFreeSwinging = true;
@@ -247,8 +255,8 @@
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
 
-    const stiffness = isFreeSwinging ? FREE_STIFFNESS : TRACK_STIFFNESS;
-    const damping = isFreeSwinging ? FREE_DAMPING : TRACK_DAMPING;
+    const stiffness = isFreeSwinging ? FREE_STIFFNESS : STIFFNESS;
+    const damping = isFreeSwinging ? FREE_DAMPING : DAMPING;
 
     const force = (targetAngle - currentAngle) * stiffness;
     velocity += (force - velocity * damping) * dt;
@@ -336,20 +344,20 @@
     }
   });
 
-  document.documentElement.addEventListener("mouseleave", releaseToEquilibrium);
-  document.documentElement.addEventListener("pointerleave", releaseToEquilibrium);
-  document.addEventListener("mouseleave", releaseToEquilibrium);
+  document.documentElement.addEventListener("mouseleave", returnToZero);
+  document.documentElement.addEventListener("pointerleave", returnToZero);
+  document.addEventListener("mouseleave", returnToZero);
   window.addEventListener("mouseout", (e) => {
     if (!e.relatedTarget && !e.toElement) {
-      releaseToEquilibrium();
+      returnToZero();
     }
   });
   window.addEventListener("pointerout", (e) => {
     if (!e.relatedTarget) {
-      releaseToEquilibrium();
+      returnToZero();
     }
   });
-  window.addEventListener("blur", releaseToEquilibrium);
+  window.addEventListener("blur", returnToZero);
 
   window.addEventListener("pagehide", resetState);
   window.addEventListener("pageshow", resetState);
