@@ -12,14 +12,42 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <main class="split">
-    <a class="side side--lab" href="#sb-lab">
-      <h1>SB Lab</h1>
+  <header class="site-header">
+    <a class="site-brand" href="#">
+      <img src="assets/favicon.png?v=2" alt="Swinging Bottle" class="site-brand__logo" />
+      <span class="site-brand__name">Swinging Bottle</span>
     </a>
 
-    <a class="side side--factory" href="#sb-factory">
-      <h1>SB Factory</h1>
-    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="#sb-lab">Lab</a>
+      <a href="#sb-factory">Factory</a>
+      <a href="#story">Story</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main class="split">
+    <section class="side side--lab">
+      <div class="side__bg" aria-hidden="true"></div>
+      <h1 class="side__title">SB Lab</h1>
+      <div class="side__hover">
+        <p class="side__text">
+          Turning applied AI research into proprietary software.
+        </p>
+        <a class="side__cta" href="#sb-lab">Know more</a>
+      </div>
+    </section>
+
+    <section class="side side--factory">
+      <div class="side__bg" aria-hidden="true"></div>
+      <h1 class="side__title">SB Factory</h1>
+      <div class="side__hover">
+        <p class="side__text">
+          Integrating established AI pipelines into your existing workflows.
+        </p>
+        <a class="side__cta" href="#sb-factory">Know more</a>
+      </div>
+    </section>
 
     <div class="logo-center" id="logoCenter">
       <div class="bottle-rig" id="bottleRig">
@@ -37,6 +65,10 @@
       </div>
     </div>
   </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2026</span> Swinging Bottle. All rights reserved.</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>

@@ -1,4 +1,7 @@
 (() => {
+  const yearEl = document.getElementById("year");
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
   const logoCenter = document.getElementById("logoCenter");
   const bottleRig = document.getElementById("bottleRig");
   const waterRect = document.getElementById("waterRect");
