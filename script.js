@@ -188,7 +188,7 @@
 
   // Free pendulum oscillation on mobile touch release
   const FREE_STIFFNESS = 22;
-  const FREE_DAMPING = 0.9;
+  const FREE_DAMPING = 0.75;
 
   let currentAngle = 0;
   let targetAngle = 0;
@@ -246,8 +246,13 @@
   function releaseToEquilibrium() {
     isTouchDragging = false;
     isFreeSwinging = true;
-    // Cap release velocity so swinging lasts longer without widening the swing range
-    velocity = clamp(velocity, -50, 50);
+    // If released quickly after a tap before the bottle finished swinging out, give a gentle swing impulse
+    if (Math.abs(currentAngle) < 10 && Math.abs(targetAngle) > 6) {
+      velocity += Math.sign(targetAngle) * Math.min(Math.abs(targetAngle) * 3.6, 125);
+    } else {
+      // Cap release velocity so swinging lasts longer without widening the swing range
+      velocity = clamp(velocity, -60, 60);
+    }
     targetAngle = 0;
     startLoop();
   }
@@ -346,20 +351,29 @@
     }
   });
 
-  document.documentElement.addEventListener("mouseleave", returnToZero);
-  document.documentElement.addEventListener("pointerleave", returnToZero);
-  document.addEventListener("mouseleave", returnToZero);
+  function handleDesktopLeave() {
+    if (isFreeSwinging) return;
+    returnToZero();
+  }
+
+  document.documentElement.addEventListener("mouseleave", handleDesktopLeave);
+  document.documentElement.addEventListener("pointerleave", (e) => {
+    if (e.pointerType === "touch") return;
+    handleDesktopLeave();
+  });
+  document.addEventListener("mouseleave", handleDesktopLeave);
   window.addEventListener("mouseout", (e) => {
     if (!e.relatedTarget && !e.toElement) {
-      returnToZero();
+      handleDesktopLeave();
     }
   });
   window.addEventListener("pointerout", (e) => {
+    if (e.pointerType === "touch") return;
     if (!e.relatedTarget) {
-      returnToZero();
+      handleDesktopLeave();
     }
   });
-  window.addEventListener("blur", returnToZero);
+  window.addEventListener("blur", handleDesktopLeave);
 
   window.addEventListener("pagehide", resetState);
   window.addEventListener("pageshow", resetState);
