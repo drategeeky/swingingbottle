@@ -101,14 +101,29 @@
     }
   }
 
+  function returnToZero() {
+    targetAngle = 0;
+    startLoop();
+  }
+
   window.addEventListener("pointermove", (e) => {
     updateTargetFromPointer(e.clientX, e.clientY);
   });
 
-  document.addEventListener("pointerleave", () => {
-    targetAngle = 0;
-    startLoop();
+  document.documentElement.addEventListener("mouseleave", returnToZero);
+  document.documentElement.addEventListener("pointerleave", returnToZero);
+  document.addEventListener("mouseleave", returnToZero);
+  window.addEventListener("mouseout", (e) => {
+    if (!e.relatedTarget && !e.toElement) {
+      returnToZero();
+    }
   });
+  window.addEventListener("pointerout", (e) => {
+    if (!e.relatedTarget) {
+      returnToZero();
+    }
+  });
+  window.addEventListener("blur", returnToZero);
 
   window.addEventListener("pagehide", resetState);
   window.addEventListener("pageshow", resetState);
