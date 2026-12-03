@@ -50,14 +50,15 @@
       /* Team page */
       teamSquad: "Squad",
       teamExternal: "External Collaborators",
-      teamM1Role: "Founder & AI Engineer",
-      teamM1Desc: "Leading applied AI research and building production-ready intelligent systems.",
+      teamM1Role: "Founder and CEO",
+      teamM1Desc: "Leading applied AI research and orchestrating AI agents to deliver production-ready intelligent solutions.",
       teamM2Role: "AI Research Engineer",
       teamM2Desc: "Designing evaluation pipelines, retrieval architectures, and proprietary software prototypes.",
-      teamE1Role: "Machine Learning Advisor",
+      teamE1Role: "ML Research Scientist",
       teamE1Desc: "Collaborating on model optimization, benchmarking, and domain-specific AI workflows.",
       teamE2Role: "Systems & Product Partner",
       teamE2Desc: "Supporting enterprise integrations, cloud infrastructure, and workflow deployment.",
+      teamCtaPrompt: "Want to join or collaborate with the squad?",
     },
     fr: {
       navTeam: "Équipe",
@@ -102,14 +103,15 @@
       /* Team page */
       teamSquad: "Squad",
       teamExternal: "Collaborateurs externes",
-      teamM1Role: "Fondateur & Ingénieur IA",
-      teamM1Desc: "Dirige la recherche appliquée en IA et conçoit des systèmes intelligents prêts pour la production.",
+      teamM1Role: "Fondateur et CEO",
+      teamM1Desc: "Dirige la recherche appliquée en IA et orchestre des agents IA pour concevoir des solutions intelligentes prêtes pour la production.",
       teamM2Role: "Ingénieur Recherche IA",
       teamM2Desc: "Conçoit les pipelines d'évaluation, architectures de recherche et prototypes logiciels propriétaires.",
-      teamE1Role: "Conseiller Machine Learning",
+      teamE1Role: "Chercheur en ML",
       teamE1Desc: "Collabore sur l'optimisation de modèles, les benchmarks et les workflows IA spécialisés.",
       teamE2Role: "Partenaire Systèmes & Produit",
       teamE2Desc: "Accompagne les intégrations entreprise, l'infrastructure cloud et le déploiement de workflows.",
+      teamCtaPrompt: "Envie de rejoindre ou de collaborer avec la squad ?",
     },
   };
 
