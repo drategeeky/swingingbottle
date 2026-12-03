@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
   <title>Swinging Bottle Lab</title>
   <link rel="icon" type="image/png" href="assets/favicon.png?v=2" />
   <link rel="apple-touch-icon" href="assets/favicon.png?v=2" />
@@ -24,7 +25,6 @@
         <a href="lab.html" class="is-active" aria-current="page">Lab</a>
         <a href="factory.html">Factory</a>
         <a href="team.html" data-i18n="navTeam">Team</a>
-        <a href="agents.html" data-i18n="navAgents">Agents</a>
         <a href="contact.html" data-i18n="navContact">Contact</a>
       </nav>
 
@@ -57,12 +57,64 @@
     </div>
   </header>
 
-  <main class="page-blank"></main>
+  <main class="catalog-page">
+    <div class="catalog-container">
+      <section class="catalog-hero">
+        <div class="catalog-hero__eyebrow">SB Lab</div>
+        <h1 class="catalog-hero__title" data-i18n="labHeading">Research projects</h1>
+      </section>
+
+      <ul class="catalog-list">
+        <li class="catalog-item">
+          <div class="catalog-item__body">
+            <h2 class="catalog-item__title" data-i18n="labP1Title">Autonomous Agent Orchestration</h2>
+            <p class="catalog-item__desc" data-i18n="labP1Desc">
+              Multi-agent planning, reliable tool use, and self-correcting execution loops for complex software tasks.
+            </p>
+          </div>
+        </li>
+
+        <li class="catalog-item">
+          <div class="catalog-item__body">
+            <h2 class="catalog-item__title" data-i18n="labP2Title">Domain-Specific Retrieval Systems</h2>
+            <p class="catalog-item__desc" data-i18n="labP2Desc">
+              Hybrid semantic-symbolic indexing built for high-precision, grounded technical knowledge bases.
+            </p>
+          </div>
+        </li>
+
+        <li class="catalog-item">
+          <div class="catalog-item__body">
+            <h2 class="catalog-item__title" data-i18n="labP3Title">Lightweight Edge Inference</h2>
+            <p class="catalog-item__desc" data-i18n="labP3Desc">
+              Quantization and distillation pipelines bringing specialized models to local, low-latency environments.
+            </p>
+          </div>
+        </li>
+
+        <li class="catalog-item">
+          <div class="catalog-item__body">
+            <h2 class="catalog-item__title" data-i18n="labP4Title">Human-in-the-Loop Evaluation</h2>
+            <p class="catalog-item__desc" data-i18n="labP4Desc">
+              Continuous benchmarking harnesses measuring accuracy, reliability, and behavioral drift in production.
+            </p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="catalog-cta-bar">
+        <p class="catalog-cta-bar__text" data-i18n="labCtaPrompt">
+          Interested in collaborating on applied AI research?
+        </p>
+        <a class="side__cta" href="contact.html" data-i18n="ctaContact">Get in touch</a>
+      </div>
+    </div>
+  </main>
 
   <footer class="site-footer">
     <p>&copy; <span id="year">2026</span> Swinging Bottle. <span data-i18n="rights">All rights reserved.</span></p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
   <title>Swinging Bottle Factory</title>
   <link rel="icon" type="image/png" href="assets/favicon.png?v=2" />
   <link rel="apple-touch-icon" href="assets/favicon.png?v=2" />
@@ -24,7 +25,6 @@
         <a href="lab.html">Lab</a>
         <a href="factory.html" class="is-active" aria-current="page">Factory</a>
         <a href="team.html" data-i18n="navTeam">Team</a>
-        <a href="agents.html" data-i18n="navAgents">Agents</a>
         <a href="contact.html" data-i18n="navContact">Contact</a>
       </nav>
 
@@ -57,12 +57,64 @@
     </div>
   </header>
 
-  <main class="page-blank"></main>
+  <main class="catalog-page">
+    <div class="catalog-container">
+      <section class="catalog-hero">
+        <div class="catalog-hero__eyebrow">SB Factory</div>
+        <h1 class="catalog-hero__title" data-i18n="factoryHeading">Deployed Services</h1>
+      </section>
+
+      <ul class="catalog-list">
+        <li class="catalog-item">
+          <div class="catalog-item__body">
+            <h2 class="catalog-item__title" data-i18n="facU1Title">Document &amp; Contract Intelligence</h2>
+            <p class="catalog-item__desc" data-i18n="facU1Desc">
+              Automated extraction, validation, and routing across invoices, RFPs, and legal documents connected directly to your ERP.
+            </p>
+          </div>
+        </li>
+
+        <li class="catalog-item">
+          <div class="catalog-item__body">
+            <h2 class="catalog-item__title" data-i18n="facU2Title">Internal Knowledge Copilot</h2>
+            <p class="catalog-item__desc" data-i18n="facU2Desc">
+              Secure search and synthesis over internal wikis, tickets, and technical documentation with strict permission boundaries.
+            </p>
+          </div>
+        </li>
+
+        <li class="catalog-item">
+          <div class="catalog-item__body">
+            <h2 class="catalog-item__title" data-i18n="facU3Title">Customer Support Triage &amp; Drafting</h2>
+            <p class="catalog-item__desc" data-i18n="facU3Desc">
+              Real-time intent classification, ticket enrichment, and grounded reply drafting integrated into your existing helpdesk.
+            </p>
+          </div>
+        </li>
+
+        <li class="catalog-item">
+          <div class="catalog-item__body">
+            <h2 class="catalog-item__title" data-i18n="facU4Title">Automated Reporting &amp; Data Pipelines</h2>
+            <p class="catalog-item__desc" data-i18n="facU4Desc">
+              Scheduled synthesis turning raw operational metrics and logs into structured executive summaries and actionable alerts.
+            </p>
+          </div>
+        </li>
+      </ul>
+
+      <div class="catalog-cta-bar">
+        <p class="catalog-cta-bar__text" data-i18n="factoryCtaPrompt">
+          Have a workflow ready for production AI?
+        </p>
+        <a class="side__cta" href="contact.html" data-i18n="ctaContact">Get in touch</a>
+      </div>
+    </div>
+  </main>
 
   <footer class="site-footer">
     <p>&copy; <span id="year">2026</span> Swinging Bottle. <span data-i18n="rights">All rights reserved.</span></p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>
