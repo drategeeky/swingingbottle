@@ -1,3 +1,7 @@
+:root {
+  color-scheme: light;
+}
+
 * {
   box-sizing: border-box;
   margin: 0;
@@ -286,11 +290,9 @@ body {
 .side__bg {
   position: absolute;
   inset: 0;
-  isolation: isolate;
   pointer-events: none;
   z-index: 0;
-  opacity: 0.25;
-  transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  background-color: #ffffff;
 }
 
 .side__bg::before,
@@ -298,18 +300,12 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-}
-
-.side__bg::before {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
-  filter: brightness(1.04) contrast(1.12);
 }
 
 .side__bg::after {
-  background-color: #ebb41c;
-  mix-blend-mode: screen;
   opacity: 0;
   transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -319,7 +315,11 @@ body {
 }
 
 .side--lab .side__bg::before {
-  background-image: url("assets/background-lab.jpeg");
+  background-image: url("assets/bg-lab-gray.jpg");
+}
+
+.side--lab .side__bg::after {
+  background-image: url("assets/bg-lab-gold.jpg");
 }
 
 .side--factory {
@@ -327,13 +327,11 @@ body {
 }
 
 .side--factory .side__bg::before {
-  background-image: url("assets/background-factory.jpeg");
+  background-image: url("assets/bg-factory-gray.jpg");
 }
 
-.side:hover .side__bg,
-.side:has(:focus-visible) .side__bg,
-.side.is-active .side__bg {
-  opacity: 1;
+.side--factory .side__bg::after {
+  background-image: url("assets/bg-factory-gold.jpg");
 }
 
 .side:hover .side__bg::after,
@@ -584,11 +582,6 @@ body {
   }
 
   /* On touch screens, rely strictly on .is-active (not sticky :hover) */
-  .side:hover .side__bg,
-  .side:hover .side__bg::after {
-    opacity: 0.25;
-  }
-
   .side:hover .side__bg::after {
     opacity: 0;
   }
@@ -605,7 +598,6 @@ body {
     transform: translate(-50%, calc(-50% + 10px));
   }
 
-  .side.is-active .side__bg,
   .side.is-active .side__bg::after {
     opacity: 1;
   }

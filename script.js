@@ -182,13 +182,12 @@
   const REST_ANGLE_DEG = 34.01;
   const MAX_SWING_DEG = 60;
 
-  // Tracking mode (responsive while pointer/finger is active)
-  const TRACK_STIFFNESS = 36;
-  const TRACK_DAMPING = 6.6;
+  // Pendulum physics: natural lively swing both while tracking and when releasing to equilibrium
+  const TRACK_STIFFNESS = 26;
+  const TRACK_DAMPING = 2.0;
 
-  // Free pendulum mode (graceful underdamped oscillation back to 0° equilibrium on release!)
-  const FREE_STIFFNESS = 26;
-  const FREE_DAMPING = 1.65;
+  const FREE_STIFFNESS = 24;
+  const FREE_DAMPING = 1.45;
 
   let currentAngle = 0;
   let targetAngle = 0;
