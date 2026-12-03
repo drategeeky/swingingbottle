@@ -187,8 +187,8 @@
   const DAMPING = 6.4;
 
   // Free pendulum oscillation on mobile touch release
-  const FREE_STIFFNESS = 22;
-  const FREE_DAMPING = 0.75;
+  const FREE_STIFFNESS = 26;
+  const FREE_DAMPING = 1.65;
 
   let currentAngle = 0;
   let targetAngle = 0;
@@ -246,13 +246,6 @@
   function releaseToEquilibrium() {
     isTouchDragging = false;
     isFreeSwinging = true;
-    // If released quickly after a tap before the bottle finished swinging out, give a gentle swing impulse
-    if (Math.abs(currentAngle) < 10 && Math.abs(targetAngle) > 6) {
-      velocity += Math.sign(targetAngle) * Math.min(Math.abs(targetAngle) * 3.6, 125);
-    } else {
-      // Cap release velocity so swinging lasts longer without widening the swing range
-      velocity = clamp(velocity, -60, 60);
-    }
     targetAngle = 0;
     startLoop();
   }
@@ -271,7 +264,7 @@
 
     applyRotation(currentAngle);
 
-    if (Math.abs(targetAngle - currentAngle) < 0.03 && Math.abs(velocity) < 0.05) {
+    if (Math.abs(targetAngle - currentAngle) < 0.04 && Math.abs(velocity) < 0.08) {
       currentAngle = targetAngle;
       velocity = 0;
       applyRotation(currentAngle);
@@ -351,29 +344,20 @@
     }
   });
 
-  function handleDesktopLeave() {
-    if (isFreeSwinging) return;
-    returnToZero();
-  }
-
-  document.documentElement.addEventListener("mouseleave", handleDesktopLeave);
-  document.documentElement.addEventListener("pointerleave", (e) => {
-    if (e.pointerType === "touch") return;
-    handleDesktopLeave();
-  });
-  document.addEventListener("mouseleave", handleDesktopLeave);
+  document.documentElement.addEventListener("mouseleave", returnToZero);
+  document.documentElement.addEventListener("pointerleave", returnToZero);
+  document.addEventListener("mouseleave", returnToZero);
   window.addEventListener("mouseout", (e) => {
     if (!e.relatedTarget && !e.toElement) {
-      handleDesktopLeave();
+      returnToZero();
     }
   });
   window.addEventListener("pointerout", (e) => {
-    if (e.pointerType === "touch") return;
     if (!e.relatedTarget) {
-      handleDesktopLeave();
+      returnToZero();
     }
   });
-  window.addEventListener("blur", handleDesktopLeave);
+  window.addEventListener("blur", returnToZero);
 
   window.addEventListener("pagehide", resetState);
   window.addEventListener("pageshow", resetState);
