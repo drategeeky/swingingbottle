@@ -331,12 +331,14 @@ body {
 }
 
 .side:hover .side__bg,
-.side:has(:focus-visible) .side__bg {
+.side:has(:focus-visible) .side__bg,
+.side.is-active .side__bg {
   opacity: 1;
 }
 
 .side:hover .side__bg::after,
-.side:has(:focus-visible) .side__bg::after {
+.side:has(:focus-visible) .side__bg::after,
+.side.is-active .side__bg::after {
   opacity: 1;
 }
 
@@ -353,7 +355,8 @@ body {
 }
 
 .side:hover .side__title,
-.side:has(:focus-visible) .side__title {
+.side:has(:focus-visible) .side__title,
+.side.is-active .side__title {
   opacity: 0;
   transform: translateY(calc(-7vh - 10px));
   pointer-events: none;
@@ -379,7 +382,8 @@ body {
 }
 
 .side:hover .side__hover,
-.side:has(:focus-visible) .side__hover {
+.side:has(:focus-visible) .side__hover,
+.side.is-active .side__hover {
   opacity: 1;
   pointer-events: auto;
   transform: translate(-50%, -50%);
@@ -561,6 +565,7 @@ body {
   .split {
     grid-template-columns: 1fr;
     grid-template-rows: 1fr 1fr;
+    touch-action: none;
   }
 
   .split::after {
@@ -574,15 +579,52 @@ body {
   }
 
   .side {
-    flex-direction: column;
-    justify-content: center;
-    gap: 8px;
     padding: 14px 20px;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* On touch screens, rely strictly on .is-active (not sticky :hover) */
+  .side:hover .side__bg,
+  .side:hover .side__bg::after {
+    opacity: 0.25;
+  }
+
+  .side:hover .side__bg::after {
+    opacity: 0;
+  }
+
+  .side:hover .side__title {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+  }
+
+  .side:hover .side__hover {
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, calc(-50% + 10px));
+  }
+
+  .side.is-active .side__bg,
+  .side.is-active .side__bg::after {
+    opacity: 1;
+  }
+
+  .side.is-active .side__title {
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+  }
+
+  .side.is-active .side__hover {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translate(-50%, -50%);
   }
 
   .side--lab {
     padding-right: 20px;
-    padding-bottom: 22px;
+    padding-bottom: 18px;
   }
 
   .side--factory {
@@ -592,35 +634,37 @@ body {
   }
 
   .side__title {
-    font-size: clamp(1.85rem, 7.5vw, 2.6rem);
-    transform: none !important;
-    opacity: 1 !important;
-    pointer-events: auto !important;
+    font-size: clamp(2.1rem, 8.5vw, 2.9rem);
+    transform: none;
   }
 
   .side__hover {
-    position: relative;
-    top: auto !important;
-    left: auto !important;
-    width: min(92%, 340px);
-    gap: 12px;
-    opacity: 1 !important;
-    pointer-events: auto !important;
-    transform: none !important;
+    position: absolute;
+    left: 50%;
+    width: min(86%, 340px);
+    gap: 14px;
+  }
+
+  .side--lab .side__hover {
+    top: 48%;
+  }
+
+  .side--factory .side__hover {
+    top: 64%;
   }
 
   .side__text {
-    font-size: clamp(0.84rem, 3.4vw, 0.96rem);
-    line-height: 1.4;
+    font-size: clamp(0.9rem, 3.6vw, 1.02rem);
+    line-height: 1.45;
   }
 
   .side__cta {
-    padding: 9px 22px;
-    font-size: 0.85rem;
+    padding: 10px 24px;
+    font-size: 0.88rem;
   }
 
   .logo-center {
     top: 50%;
-    height: clamp(74px, 12.5vh, 104px);
+    height: clamp(78px, 13vh, 108px);
   }
 }

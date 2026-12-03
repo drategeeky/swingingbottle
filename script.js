@@ -182,15 +182,31 @@
   const REST_ANGLE_DEG = 34.01;
   const MAX_SWING_DEG = 60;
 
-  // Damped spring-pendulum parameters
-  const STIFFNESS = 34;
-  const DAMPING = 6.4;
+  // Tracking mode (responsive while pointer/finger is active)
+  const TRACK_STIFFNESS = 36;
+  const TRACK_DAMPING = 6.6;
+
+  // Free pendulum mode (graceful underdamped oscillation back to 0° equilibrium on release!)
+  const FREE_STIFFNESS = 26;
+  const FREE_DAMPING = 1.65;
 
   let currentAngle = 0;
   let targetAngle = 0;
   let velocity = 0;
+  let isFreeSwinging = false;
+  let isTouchDragging = false;
   let lastTime = 0;
   let rafId = null;
+
+  const sides = Array.from(document.querySelectorAll(".side"));
+
+  function clearActiveSides() {
+    sides.forEach((s) => s.classList.remove("is-active"));
+  }
+
+  function activateSide(sideEl) {
+    sides.forEach((s) => s.classList.toggle("is-active", s === sideEl));
+  }
 
   function clamp(value, min, max) {
     return Math.min(max, Math.max(min, value));
@@ -215,7 +231,15 @@
     const dy = Math.max(clientY - pivotY, window.innerHeight * 0.22);
 
     const angleDeg = Math.atan2(dx, dy) * (180 / Math.PI);
+    isFreeSwinging = false;
     targetAngle = clamp(angleDeg, -MAX_SWING_DEG, MAX_SWING_DEG);
+    startLoop();
+  }
+
+  function releaseToEquilibrium() {
+    isTouchDragging = false;
+    isFreeSwinging = true;
+    targetAngle = 0;
     startLoop();
   }
 
@@ -224,13 +248,16 @@
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
 
-    const force = (targetAngle - currentAngle) * STIFFNESS;
-    velocity += (force - velocity * DAMPING) * dt;
+    const stiffness = isFreeSwinging ? FREE_STIFFNESS : TRACK_STIFFNESS;
+    const damping = isFreeSwinging ? FREE_DAMPING : TRACK_DAMPING;
+
+    const force = (targetAngle - currentAngle) * stiffness;
+    velocity += (force - velocity * damping) * dt;
     currentAngle += velocity * dt;
 
     applyRotation(currentAngle);
 
-    if (Math.abs(targetAngle - currentAngle) < 0.03 && Math.abs(velocity) < 0.03) {
+    if (Math.abs(targetAngle - currentAngle) < 0.04 && Math.abs(velocity) < 0.08) {
       currentAngle = targetAngle;
       velocity = 0;
       applyRotation(currentAngle);
@@ -258,7 +285,10 @@
     velocity = 0;
     currentAngle = 0;
     targetAngle = 0;
+    isFreeSwinging = false;
+    isTouchDragging = false;
     applyRotation(0);
+    clearActiveSides();
     closeLangMenu();
     closeMobileNav();
     applyLanguage(getSavedLang());
@@ -267,29 +297,60 @@
     }
   }
 
-  function returnToZero() {
-    targetAngle = 0;
-    startLoop();
-  }
-
-  window.addEventListener("pointermove", (e) => {
+  /* Mouse movement (desktop) + touch drag (mobile) */
+  window.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "touch") return;
+    if (e.target.closest(".site-header")) {
+      clearActiveSides();
+      return;
+    }
+    if (e.target.closest(".side__cta")) return;
+    const tappedSide = e.target.closest(".side");
+    if (tappedSide) {
+      activateSide(tappedSide);
+    }
+    isTouchDragging = true;
     updateTargetFromPointer(e.clientX, e.clientY);
   });
 
-  document.documentElement.addEventListener("mouseleave", returnToZero);
-  document.documentElement.addEventListener("pointerleave", returnToZero);
-  document.addEventListener("mouseleave", returnToZero);
+  window.addEventListener("pointermove", (e) => {
+    if (e.pointerType === "touch") {
+      if (!isTouchDragging) return;
+      const elUnderFinger = document.elementFromPoint(e.clientX, e.clientY);
+      const sideUnderFinger = elUnderFinger ? elUnderFinger.closest(".side") : null;
+      if (sideUnderFinger) activateSide(sideUnderFinger);
+      updateTargetFromPointer(e.clientX, e.clientY);
+      return;
+    }
+    updateTargetFromPointer(e.clientX, e.clientY);
+  });
+
+  window.addEventListener("pointerup", (e) => {
+    if (e.pointerType === "touch") {
+      releaseToEquilibrium();
+    }
+  });
+
+  window.addEventListener("pointercancel", (e) => {
+    if (e.pointerType === "touch") {
+      releaseToEquilibrium();
+    }
+  });
+
+  document.documentElement.addEventListener("mouseleave", releaseToEquilibrium);
+  document.documentElement.addEventListener("pointerleave", releaseToEquilibrium);
+  document.addEventListener("mouseleave", releaseToEquilibrium);
   window.addEventListener("mouseout", (e) => {
     if (!e.relatedTarget && !e.toElement) {
-      returnToZero();
+      releaseToEquilibrium();
     }
   });
   window.addEventListener("pointerout", (e) => {
     if (!e.relatedTarget) {
-      returnToZero();
+      releaseToEquilibrium();
     }
   });
-  window.addEventListener("blur", returnToZero);
+  window.addEventListener("blur", releaseToEquilibrium);
 
   window.addEventListener("pagehide", resetState);
   window.addEventListener("pageshow", resetState);
