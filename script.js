@@ -86,6 +86,21 @@
     }
   }
 
+  function resetState() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    lastTime = 0;
+    velocity = 0;
+    currentAngle = 0;
+    targetAngle = 0;
+    applyRotation(0);
+    if (document.activeElement && typeof document.activeElement.blur === "function") {
+      document.activeElement.blur();
+    }
+  }
+
   window.addEventListener("pointermove", (e) => {
     updateTargetFromPointer(e.clientX, e.clientY);
   });
@@ -94,6 +109,9 @@
     targetAngle = 0;
     startLoop();
   });
+
+  window.addEventListener("pagehide", resetState);
+  window.addEventListener("pageshow", resetState);
 
   applyRotation(currentAngle);
 })();
