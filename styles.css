@@ -1,0 +1,129 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.split {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.split::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background-color: #333132;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.side {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  color: #333132;
+}
+
+.side--lab {
+  background-color: #e1e0dd;
+  padding-right: clamp(90px, 12vw, 160px);
+}
+
+.side--factory {
+  background-color: #e1e0dd;
+  padding-left: clamp(90px, 12vw, 160px);
+}
+
+.side h1 {
+  font-size: clamp(2.4rem, 5vw, 4.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.side:hover h1 {
+  transform: scale(1.04);
+}
+
+.logo-center {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  height: clamp(200px, 34vh, 320px);
+  aspect-ratio: 814 / 1068;
+  transform: translate(-9.89%, -7.58%);
+  background: transparent;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.bottle-rig {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-origin: 9.89% 7.58%;
+  transform: rotate(34.01deg);
+  will-change: transform;
+}
+
+.bottle-liquid,
+.bottle-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.bottle-frame {
+  object-fit: contain;
+}
+
+@media (max-width: 768px) {
+  .split {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+  }
+
+  .split::after {
+    top: 50%;
+    bottom: auto;
+    left: 0;
+    right: 0;
+    width: 100%;
+    height: 2px;
+    transform: translateY(-50%);
+  }
+
+  .side--lab {
+    padding-right: 0;
+  }
+
+  .side--factory {
+    padding-left: 0;
+    padding-top: 90px;
+  }
+
+  .logo-center {
+    top: 50%;
+    height: clamp(140px, 24vh, 200px);
+  }
+}
