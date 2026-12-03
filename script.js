@@ -182,18 +182,13 @@
   const REST_ANGLE_DEG = 34.01;
   const MAX_SWING_DEG = 60;
 
-  // Original desktop spring-pendulum parameters (also used while dragging on touch)
+  // Original calm spring-pendulum parameters
   const STIFFNESS = 34;
   const DAMPING = 6.4;
-
-  // Free pendulum oscillation on mobile touch release
-  const FREE_STIFFNESS = 26;
-  const FREE_DAMPING = 1.65;
 
   let currentAngle = 0;
   let targetAngle = 0;
   let velocity = 0;
-  let isFreeSwinging = false;
   let isTouchDragging = false;
   let lastTime = 0;
   let rafId = null;
@@ -231,21 +226,12 @@
     const dy = Math.max(clientY - pivotY, window.innerHeight * 0.22);
 
     const angleDeg = Math.atan2(dx, dy) * (180 / Math.PI);
-    isFreeSwinging = false;
     targetAngle = clamp(angleDeg, -MAX_SWING_DEG, MAX_SWING_DEG);
     startLoop();
   }
 
   function returnToZero() {
     isTouchDragging = false;
-    isFreeSwinging = false;
-    targetAngle = 0;
-    startLoop();
-  }
-
-  function releaseToEquilibrium() {
-    isTouchDragging = false;
-    isFreeSwinging = true;
     targetAngle = 0;
     startLoop();
   }
@@ -255,16 +241,13 @@
     const dt = Math.min((now - lastTime) / 1000, 0.05);
     lastTime = now;
 
-    const stiffness = isFreeSwinging ? FREE_STIFFNESS : STIFFNESS;
-    const damping = isFreeSwinging ? FREE_DAMPING : DAMPING;
-
-    const force = (targetAngle - currentAngle) * stiffness;
-    velocity += (force - velocity * damping) * dt;
+    const force = (targetAngle - currentAngle) * STIFFNESS;
+    velocity += (force - velocity * DAMPING) * dt;
     currentAngle += velocity * dt;
 
     applyRotation(currentAngle);
 
-    if (Math.abs(targetAngle - currentAngle) < 0.04 && Math.abs(velocity) < 0.08) {
+    if (Math.abs(targetAngle - currentAngle) < 0.03 && Math.abs(velocity) < 0.03) {
       currentAngle = targetAngle;
       velocity = 0;
       applyRotation(currentAngle);
@@ -292,7 +275,6 @@
     velocity = 0;
     currentAngle = 0;
     targetAngle = 0;
-    isFreeSwinging = false;
     isTouchDragging = false;
     applyRotation(0);
     clearActiveSides();
@@ -334,13 +316,13 @@
 
   window.addEventListener("pointerup", (e) => {
     if (e.pointerType === "touch") {
-      releaseToEquilibrium();
+      returnToZero();
     }
   });
 
   window.addEventListener("pointercancel", (e) => {
     if (e.pointerType === "touch") {
-      releaseToEquilibrium();
+      returnToZero();
     }
   });
 
