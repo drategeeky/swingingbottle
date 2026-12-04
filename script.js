@@ -47,7 +47,7 @@
       factoryCtaPrompt: "Have a workflow ready for production AI?",
       ctaContact: "Get in touch",
       /* Team page */
-      teamSquad: "Squad",
+      teamStaff: "Staff",
       teamExternal: "External Collaborators",
       teamM1Role: "Founder and CEO",
       teamM1Desc: "Leading applied AI research and orchestrating AI agents to deliver production-ready intelligent solutions.",
@@ -57,7 +57,7 @@
       teamE1Desc: "Collaborating on model optimization, benchmarking, and domain-specific AI workflows.",
       teamE2Role: "Systems & Product Partner",
       teamE2Desc: "Supporting enterprise integrations, cloud infrastructure, and workflow deployment.",
-      teamCtaPrompt: "Want to join or collaborate with the squad?",
+      teamCtaPrompt: "Want to join or collaborate with the staff?",
       /* Contact page */
       contactHeading: "Contact Us",
       contactTypeLabel: "You are",
@@ -78,7 +78,7 @@
       contactAttach: "Attach a file",
       contactFileEmpty: "Choose a file (optional)",
       contactSend: "Send",
-      contactSent: "Thank you for your message, a member of the squad will reach out to you very soon.",
+      contactSent: "Thank you for your message, a member of the staff will reach out to you very soon.",
       /* Samy profile page */
       samyBack: "Back to Team",
       samyTabAbout: "About",
@@ -133,7 +133,7 @@
       factoryCtaPrompt: "Vous avez un workflow prêt à intégrer l'IA en production ?",
       ctaContact: "Nous contacter",
       /* Team page */
-      teamSquad: "Squad",
+      teamStaff: "Staff",
       teamExternal: "Collaborateurs externes",
       teamM1Role: "Fondateur et CEO",
       teamM1Desc: "Dirige la recherche appliquée en IA et orchestre des agents IA pour concevoir des solutions intelligentes prêtes pour la production.",
@@ -143,7 +143,7 @@
       teamE1Desc: "Collabore sur l'optimisation de modèles, les benchmarks et les workflows IA spécialisés.",
       teamE2Role: "Partenaire Systèmes & Produit",
       teamE2Desc: "Accompagne les intégrations entreprise, l'infrastructure cloud et le déploiement de workflows.",
-      teamCtaPrompt: "Envie de rejoindre ou de collaborer avec la squad ?",
+      teamCtaPrompt: "Envie de rejoindre ou de collaborer avec le staff ?",
       /* Contact page */
       contactHeading: "Nous contacter",
       contactTypeLabel: "Vous êtes",
@@ -164,7 +164,7 @@
       contactAttach: "Joindre un fichier",
       contactFileEmpty: "Choisir un fichier (optionnel)",
       contactSend: "Envoyer",
-      contactSent: "Merci pour votre message, un membre de la squad vous contactera très bientôt.",
+      contactSent: "Merci pour votre message, un membre du staff vous contactera très bientôt.",
       /* Samy profile page */
       samyBack: "Retour à l'équipe",
       samyTabAbout: "À propos",
