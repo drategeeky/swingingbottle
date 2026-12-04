@@ -186,7 +186,7 @@ body {
 .demo-badge {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   padding: 5px 12px;
   border-radius: 999px;
   font-size: 0.76rem;
@@ -195,10 +195,9 @@ body {
   white-space: nowrap;
 }
 
-.demo-badge__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
+.demo-badge__icon {
+  width: 10px;
+  height: 10px;
   flex: none;
 }
 
@@ -208,18 +207,10 @@ body {
   color: #166534;
 }
 
-.demo-badge--available .demo-badge__dot {
-  background-color: #1f9d55;
-}
-
 .demo-badge--soon {
   background-color: rgba(51, 49, 50, 0.06);
   border: 1.5px solid rgba(51, 49, 50, 0.24);
   color: rgba(51, 49, 50, 0.68);
-}
-
-.demo-badge--soon .demo-badge__dot {
-  background-color: #8b9094;
 }
 
 .catalog-item__title {
