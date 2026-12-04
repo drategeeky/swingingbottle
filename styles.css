@@ -161,6 +161,17 @@ body {
   box-shadow: 0 12px 26px -14px rgba(235, 180, 28, 0.45);
 }
 
+.catalog-item--link {
+  padding: 0;
+}
+
+.catalog-item__link {
+  display: block;
+  padding: clamp(22px, 2.8vw, 30px) clamp(20px, 3vw, 32px);
+  text-decoration: none;
+  color: inherit;
+}
+
 .catalog-item__num {
   font-size: 1.15rem;
   font-weight: 700;
@@ -1052,6 +1063,101 @@ body {
   color: rgba(51, 49, 50, 0.74);
 }
 
+/* ==========================================================================
+   Project Detail Pages (football-buildup.html, insurance-agent.html)
+   ========================================================================== */
+
+.project-hero__title {
+  font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+  max-width: 24ch;
+}
+
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.project-body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 4vw, 40px);
+  margin-top: clamp(28px, 4vw, 44px);
+}
+
+.project-section__title {
+  font-size: clamp(1.1rem, 1.5vw, 1.28rem);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #333132;
+  margin-bottom: 14px;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.project-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(20px, 2.5vw, 26px);
+  background-color: #ffffff;
+  border: 2px solid #333132;
+  border-radius: 16px;
+}
+
+.project-card__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #ebb41c;
+}
+
+.project-card__desc {
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: rgba(51, 49, 50, 0.76);
+}
+
+.project-demo-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: clamp(32px, 5vw, 52px) 24px;
+  background-color: rgba(51, 49, 50, 0.025);
+  border: 2px dashed rgba(51, 49, 50, 0.24);
+  border-radius: 16px;
+}
+
+.project-demo-box__icon {
+  width: 28px;
+  height: 28px;
+  color: #ebb41c;
+}
+
+.project-demo-box__title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #333132;
+}
+
+.project-demo-box__desc {
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: rgba(51, 49, 50, 0.66);
+  max-width: 48ch;
+}
+
 .site-header__right {
   display: flex;
   align-items: center;
@@ -1453,6 +1559,11 @@ body {
     gap: 10px;
   }
 
+  .site-brand {
+    order: 2;
+    margin-right: auto;
+  }
+
   .site-brand__logo {
     width: 30px;
     height: 30px;
@@ -1468,13 +1579,20 @@ body {
   }
 
   .site-header__right {
-    gap: 8px;
+    display: contents;
   }
 
   .menu-toggle {
+    order: 1;
     display: inline-flex;
     width: 30px;
     height: 30px;
+    flex: none;
+  }
+
+  .lang-switch {
+    order: 3;
+    flex: none;
   }
 
   .site-nav {
@@ -1543,6 +1661,14 @@ body {
   .catalog-item {
     padding: 18px 18px;
     border-radius: 14px;
+  }
+
+  .catalog-item--link {
+    padding: 0;
+  }
+
+  .catalog-item__link {
+    padding: 18px 18px;
   }
 
   .catalog-cta-bar {
@@ -1630,6 +1756,10 @@ body {
   }
 
   .about-pillars {
+    grid-template-columns: 1fr;
+  }
+
+  .project-grid {
     grid-template-columns: 1fr;
   }
 
