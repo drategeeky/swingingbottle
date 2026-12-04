@@ -215,6 +215,20 @@
   const menuToggle = document.getElementById("menuToggle");
   const siteNav = document.getElementById("siteNav");
 
+  function detectBrowserLang() {
+    const langs =
+      Array.isArray(navigator.languages) && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || navigator.userLanguage || ""];
+
+    for (const raw of langs) {
+      const code = String(raw || "").toLowerCase();
+      if (code === "fr" || code.startsWith("fr-")) return "fr";
+      if (code === "en" || code.startsWith("en-")) return "en";
+    }
+    return "en";
+  }
+
   function getSavedLang() {
     try {
       const saved = localStorage.getItem("sb-lang");
@@ -222,7 +236,7 @@
     } catch (_) {
       // Ignore storage errors on restricted file:// contexts
     }
-    return "en";
+    return detectBrowserLang();
   }
 
   function saveLang(lang) {
