@@ -34,8 +34,8 @@
       knowMore: "Know more",
       rights: "All rights reserved.",
       /* Lab page */
-      labHeading: "R&D projects",
-      labP1Title: "AI-guided line breaking pass in a football match",
+      labHeading: "Research projects",
+      labP1Title: "AI-assisted build-up play in a football match",
       labP1Desc: "Spatio-temporal modeling of player positioning and defensive shapes to identify optimal line-breaking passing lanes in real time.",
       labCtaPrompt: "Interested in collaborating on applied AI research?",
       demoAvailable: "Demo available",
@@ -120,8 +120,8 @@
       knowMore: "En savoir plus",
       rights: "Tous droits réservés.",
       /* Lab page */
-      labHeading: "Projets R&D",
-      labP1Title: "Passe cassant les lignes guidée par IA dans un match de football",
+      labHeading: "Projets de recherche",
+      labP1Title: "Construction du jeu assistée par IA dans un match de football",
       labP1Desc: "Modélisation spatio-temporelle du placement des joueurs et des blocs défensifs pour identifier en temps réel les passes optimales cassant les lignes.",
       labCtaPrompt: "Envie de collaborer sur un projet de recherche appliquée en IA ?",
       demoAvailable: "Démo disponible",
@@ -195,6 +195,11 @@
       samyTalk1Title: "IA appliquée & workflows agentiques en production",
       samyTalk1Meta: "Intervention · Swinging Bottle",
       samyTalk1Desc: "Passer des prototypes IA expérimentaux à des pipelines de production fiables et maintenables.",
+      /* About ("?") page */
+      aboutHeading: "Pourquoi Swinging Bottle ?",
+      aboutP1: "Swinging Bottle est un studio d'intelligence artificielle construit autour d'un mouvement continu entre recherche et déploiement industriel.",
+      aboutP2: "Comme la bouteille en balancier de notre logo — toujours en mouvement tout en gardant son niveau parfaitement stable — nous explorons de nouvelles frontières scientifiques tout en concevant des systèmes fiables, mesurables et prêts pour la production.",
+      aboutCtaPrompt: "Envie de découvrir comment Swinging Bottle peut vous accompagner ?",
     },
   };
 
