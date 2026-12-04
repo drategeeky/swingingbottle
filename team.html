@@ -14,7 +14,7 @@
 </head>
 <body data-title-key="pageTeam">
   <header class="site-header">
-    <a class="site-brand" href="index.html">
+    <a class="site-brand" href="/">
       <img src="assets/favicon.png?v=2" alt="Swinging Bottle" class="site-brand__logo" />
       <span class="site-brand__name">Swinging Bottle</span>
       <span class="site-brand__page" data-i18n="pageTeam">Team</span>
@@ -22,10 +22,10 @@
 
     <div class="site-header__right">
       <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
-        <a href="lab.html">Lab</a>
-        <a href="factory.html">Factory</a>
-        <a href="team.html" class="is-active" aria-current="page" data-i18n="navTeam">Team</a>
-        <a href="contact.html" data-i18n="navContact">Contact</a>
+        <a href="/lab">Lab</a>
+        <a href="/factory">Factory</a>
+        <a href="/team" class="is-active" aria-current="page" data-i18n="navTeam">Team</a>
+        <a href="/contact" data-i18n="navContact">Contact</a>
       </nav>
 
       <div class="lang-switch" id="langSwitch">
@@ -68,19 +68,21 @@
 
         <ul class="team-grid">
           <li class="team-card">
-            <div class="team-card__photo">
-              <img src="assets/samy.jpeg" alt="Samy Benhoussa" />
-            </div>
-            <div class="team-card__body">
-              <h2 class="team-card__name">
-                <span>Samy Benhoussa</span>
-                <span class="team-card__badge">Ph. D.</span>
-              </h2>
-              <p class="team-card__role" data-i18n="teamM1Role">Founder and CEO</p>
-              <p class="team-card__desc" data-i18n="teamM1Desc">
-                Leading applied AI research and orchestrating AI agents to deliver production-ready intelligent solutions.
-              </p>
-            </div>
+            <a class="team-card__link" href="/samy">
+              <div class="team-card__photo">
+                <img src="assets/samy.jpeg" alt="Samy Benhoussa" />
+              </div>
+              <div class="team-card__body">
+                <h2 class="team-card__name">
+                  <span>Samy Benhoussa</span>
+                  <span class="team-card__badge">Ph. D.</span>
+                </h2>
+                <p class="team-card__role" data-i18n="teamM1Role">Founder and CEO</p>
+                <p class="team-card__desc" data-i18n="teamM1Desc">
+                  Leading applied AI research and orchestrating AI agents to deliver production-ready intelligent solutions.
+                </p>
+              </div>
+            </a>
           </li>
         </ul>
       </section>
@@ -114,7 +116,7 @@
         <p class="catalog-cta-bar__text" data-i18n="teamCtaPrompt">
           Want to join or collaborate with the squad?
         </p>
-        <a class="side__cta" href="contact.html" data-i18n="ctaContact">Get in touch</a>
+        <a class="side__cta" href="/contact" data-i18n="ctaContact">Get in touch</a>
       </div>
     </div>
   </main>
@@ -123,6 +125,6 @@
     <p>&copy; <span id="year">2026</span> Swinging Bottle. <span data-i18n="rights">All rights reserved.</span></p>
   </footer>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>

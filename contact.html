@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
   <title>Swinging Bottle Contact</title>
   <link rel="icon" type="image/png" href="assets/favicon.png?v=2" />
   <link rel="apple-touch-icon" href="assets/favicon.png?v=2" />
@@ -13,7 +14,7 @@
 </head>
 <body data-title-key="pageContact">
   <header class="site-header">
-    <a class="site-brand" href="index.html">
+    <a class="site-brand" href="/">
       <img src="assets/favicon.png?v=2" alt="Swinging Bottle" class="site-brand__logo" />
       <span class="site-brand__name">Swinging Bottle</span>
       <span class="site-brand__page" data-i18n="pageContact">Contact</span>
@@ -21,10 +22,10 @@
 
     <div class="site-header__right">
       <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
-        <a href="lab.html">Lab</a>
-        <a href="factory.html">Factory</a>
-        <a href="team.html" data-i18n="navTeam">Team</a>
-        <a href="contact.html" class="is-active" aria-current="page" data-i18n="navContact">Contact</a>
+        <a href="/lab">Lab</a>
+        <a href="/factory">Factory</a>
+        <a href="/team" data-i18n="navTeam">Team</a>
+        <a href="/contact" class="is-active" aria-current="page" data-i18n="navContact">Contact</a>
       </nav>
 
       <div class="lang-switch" id="langSwitch">
@@ -56,12 +57,132 @@
     </div>
   </header>
 
-  <main class="page-blank"></main>
+  <main class="catalog-page">
+    <div class="catalog-container">
+      <section class="catalog-hero">
+        <div class="catalog-hero__eyebrow">SB Contact</div>
+        <h1 class="catalog-hero__title" data-i18n="contactHeading">Contact Us</h1>
+      </section>
+
+      <div class="contact-card">
+        <form class="contact-form" id="contactForm" enctype="multipart/form-data">
+          <input type="hidden" id="contactType" name="type" value="company" />
+
+          <div class="contact-field contact-field--center">
+            <span class="contact-label" data-i18n="contactTypeLabel">You are</span>
+            <div class="contact-toggle" role="group" aria-label="Company or Person">
+              <button type="button" class="contact-toggle__btn is-active" data-contact-type="company" aria-pressed="true" data-i18n="contactCompany">Company</button>
+              <button type="button" class="contact-toggle__btn" data-contact-type="person" aria-pressed="false" data-i18n="contactPerson">Person</button>
+            </div>
+          </div>
+
+          <div class="contact-field" id="companyField">
+            <label class="contact-label" for="companyName" data-i18n="contactCompanyName">Company name</label>
+            <input
+              type="text"
+              id="companyName"
+              name="company_name"
+              class="contact-input"
+              placeholder="Your company name"
+              data-i18n-placeholder="contactCompanyPlaceholder"
+              required
+            />
+          </div>
+
+          <div class="contact-row is-hidden" id="personFields">
+            <div class="contact-field">
+              <label class="contact-label" for="firstName" data-i18n="contactFirstName">First name</label>
+              <input
+                type="text"
+                id="firstName"
+                name="first_name"
+                class="contact-input"
+                placeholder="Your first name"
+                data-i18n-placeholder="contactFirstNamePlaceholder"
+                disabled
+              />
+            </div>
+
+            <div class="contact-field">
+              <label class="contact-label" for="lastName" data-i18n="contactLastName">Last name</label>
+              <input
+                type="text"
+                id="lastName"
+                name="last_name"
+                class="contact-input"
+                placeholder="Your last name"
+                data-i18n-placeholder="contactLastNamePlaceholder"
+                disabled
+              />
+            </div>
+          </div>
+
+          <div class="contact-row">
+            <div class="contact-field">
+              <label class="contact-label" for="email" data-i18n="contactEmail">Email</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="contact-input"
+                placeholder="name@example.com"
+                data-i18n-placeholder="contactEmailPlaceholder"
+                required
+              />
+            </div>
+
+            <div class="contact-field">
+              <label class="contact-label" for="phone" data-i18n="contactPhone">Phone number</label>
+              <input
+                type="tel"
+                id="phone"
+                name="phone"
+                class="contact-input"
+                placeholder="+33 6 00 00 00 00"
+                data-i18n-placeholder="contactPhonePlaceholder"
+              />
+            </div>
+          </div>
+
+          <div class="contact-field">
+            <label class="contact-label" for="message" data-i18n="contactMessage">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              class="contact-textarea"
+              placeholder="Tell us about your project or question..."
+              data-i18n-placeholder="contactMessagePlaceholder"
+              required
+            ></textarea>
+          </div>
+
+          <div class="contact-field">
+            <label class="contact-label" for="attachment" data-i18n="contactAttach">Attach a file</label>
+            <div class="contact-file" id="fileBox">
+              <input type="file" id="attachment" name="attachment" class="contact-file__input" />
+              <span class="contact-file__info">
+                <svg class="contact-file__icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M16.2 9.4L9.7 15.9C8.1 17.5 5.5 17.5 3.9 15.9C2.3 14.3 2.3 11.7 3.9 10.1L10.9 3.1C12 2 13.7 2 14.8 3.1C15.9 4.2 15.9 5.9 14.8 7L7.9 13.9C7.3 14.5 6.4 14.5 5.8 13.9C5.2 13.3 5.2 12.4 5.8 11.8L11.8 5.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span class="contact-file__name" id="fileName" data-i18n="contactFileEmpty">Choose a file (optional)</span>
+              </span>
+              <button type="button" class="contact-file__clear" id="fileClear" aria-label="Remove file">&times;</button>
+            </div>
+          </div>
+
+          <div class="contact-actions">
+            <button type="submit" class="side__cta contact-submit" data-i18n="contactSend">Send</button>
+            <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
 
   <footer class="site-footer">
     <p>&copy; <span id="year">2026</span> Swinging Bottle. <span data-i18n="rights">All rights reserved.</span></p>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>

@@ -1,4 +1,21 @@
 (() => {
+  // Clean .html extension from URL bar on web hosting; keep local file:// preview working
+  if (window.location.protocol === "file:") {
+    document.querySelectorAll('a[href^="/"]').forEach((link) => {
+      const href = link.getAttribute("href");
+      if (href === "/") {
+        link.setAttribute("href", "index.html");
+      } else if (/^\/[a-z0-9-]+$/i.test(href)) {
+        link.setAttribute("href", `${href.slice(1)}.html`);
+      }
+    });
+  } else if (window.location.pathname.endsWith(".html")) {
+    const cleanPath = window.location.pathname
+      .replace(/\/index\.html$/, "/")
+      .replace(/\.html$/, "");
+    history.replaceState(null, "", cleanPath + window.location.search + window.location.hash);
+  }
+
   const yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
@@ -17,20 +34,12 @@
       knowMore: "Know more",
       rights: "All rights reserved.",
       /* Lab page */
-      labHeading: "Research projects",
-      labP1Title: "Autonomous Agent Orchestration",
-      labP1Desc: "Multi-agent planning, reliable tool use, and self-correcting execution loops for complex software tasks.",
-      labP1Status: "Active",
-      labP2Title: "Domain-Specific Retrieval Systems",
-      labP2Desc: "Hybrid semantic-symbolic indexing built for high-precision, grounded technical knowledge bases.",
-      labP2Status: "Prototype",
-      labP3Title: "Lightweight Edge Inference",
-      labP3Desc: "Quantization and distillation pipelines bringing specialized models to local, low-latency environments.",
-      labP3Status: "Research",
-      labP4Title: "Human-in-the-Loop Evaluation",
-      labP4Desc: "Continuous benchmarking harnesses measuring accuracy, reliability, and behavioral drift in production.",
-      labP4Status: "Active",
+      labHeading: "R&D projects",
+      labP1Title: "AI-guided line breaking pass in a football match",
+      labP1Desc: "Spatio-temporal modeling of player positioning and defensive shapes to identify optimal line-breaking passing lanes in real time.",
       labCtaPrompt: "Interested in collaborating on applied AI research?",
+      demoAvailable: "Demo available",
+      demoSoon: "Demo coming soon",
       /* Factory page */
       factoryHeading: "Deployed Services",
       facU1Title: "Document & Contract Intelligence",
@@ -59,6 +68,57 @@
       teamE2Role: "Systems & Product Partner",
       teamE2Desc: "Supporting enterprise integrations, cloud infrastructure, and workflow deployment.",
       teamCtaPrompt: "Want to join or collaborate with the squad?",
+      /* Contact page */
+      contactHeading: "Contact Us",
+      contactTypeLabel: "You are",
+      contactCompany: "Company",
+      contactPerson: "Person",
+      contactCompanyName: "Company name",
+      contactCompanyPlaceholder: "Your company name",
+      contactFirstName: "First name",
+      contactFirstNamePlaceholder: "Your first name",
+      contactLastName: "Last name",
+      contactLastNamePlaceholder: "Your last name",
+      contactEmail: "Email",
+      contactEmailPlaceholder: "name@example.com",
+      contactPhone: "Phone number",
+      contactPhonePlaceholder: "+33 6 00 00 00 00",
+      contactMessage: "Message",
+      contactMessagePlaceholder: "Tell us about your project or question...",
+      contactAttach: "Attach a file",
+      contactFileEmpty: "Choose a file (optional)",
+      contactSend: "Send",
+      contactSent: "Thank you for your message, a member of the squad will reach out to you very soon.",
+      /* Samy profile page */
+      samyBack: "Back to Team",
+      samyTabAbout: "About",
+      samyTabPublications: "Publications",
+      samyTabExperience: "Experience",
+      samyTabTalks: "Talks & Teaching",
+      samySubtitle: "Founder and CEO · Swinging Bottle",
+      samyBio1: "I am the Founder and CEO of Swinging Bottle, where I lead applied AI research in SB Lab and orchestrate autonomous AI agents to deliver production-ready intelligent solutions through SB Factory.",
+      samyBio2: "My work sits at the intersection of applied machine learning, spatio-temporal modeling, and multi-agent software engineering — turning rigorous scientific methods into reliable, real-world systems.",
+      samyInterestsHeading: "Research interests",
+      samyInt1: "Applied AI",
+      samyInt2: "Autonomous Agents",
+      samyInt3: "Sports Analytics",
+      samyInt4: "Spatio-Temporal Modeling",
+      samyInt5: "Production ML Systems",
+      samyPubHeading: "Publications & Research",
+      samyPub1Title: "AI-guided line breaking pass in a football match",
+      samyPub1Meta: "Samy Benhoussa · SB Lab · Ongoing R&D",
+      samyPub1Desc: "Spatio-temporal modeling of player positioning and defensive structures to identify optimal line-breaking passing lanes in real time.",
+      samyExpHeading: "Experience",
+      samyExp1Title: "Founder & CEO — Swinging Bottle",
+      samyExp1Meta: "Present",
+      samyExp1Desc: "Leading SB Lab applied AI R&D initiatives and SB Factory production AI pipeline integrations.",
+      samyExp2Title: "Ph.D. in Artificial Intelligence & Applied Research",
+      samyExp2Meta: "Research & Engineering",
+      samyExp2Desc: "Doctoral research in machine learning, algorithmic modeling, and intelligent software systems.",
+      samyTalksHeading: "Talks & Teaching",
+      samyTalk1Title: "Applied AI & Agentic Workflows in Production",
+      samyTalk1Meta: "Invited Talk · Swinging Bottle",
+      samyTalk1Desc: "Bridging the gap between experimental AI prototypes and dependable, maintainable production pipelines.",
     },
     fr: {
       navTeam: "Équipe",
@@ -70,20 +130,12 @@
       knowMore: "En savoir plus",
       rights: "Tous droits réservés.",
       /* Lab page */
-      labHeading: "Projets de recherche",
-      labP1Title: "Orchestration d'agents autonomes",
-      labP1Desc: "Planification multi-agents, utilisation fiable d'outils et boucles d'exécution auto-correctives pour des tâches logicielles complexes.",
-      labP1Status: "Actif",
-      labP2Title: "Systèmes de recherche documentaire spécialisés",
-      labP2Desc: "Indexation hybride sémantique et symbolique conçue pour des bases de connaissances techniques ultra-précises.",
-      labP2Status: "Prototype",
-      labP3Title: "Inférence légère en local",
-      labP3Desc: "Pipelines de quantification et distillation déployant des modèles spécialisés dans des environnements locaux à faible latence.",
-      labP3Status: "Recherche",
-      labP4Title: "Évaluation avec humain dans la boucle",
-      labP4Desc: "Bancs d'évaluation continus mesurant précision, fiabilité et dérive des modèles en conditions réelles.",
-      labP4Status: "Actif",
+      labHeading: "Projets R&D",
+      labP1Title: "Passe cassant les lignes guidée par IA dans un match de football",
+      labP1Desc: "Modélisation spatio-temporelle du placement des joueurs et des blocs défensifs pour identifier en temps réel les passes optimales cassant les lignes.",
       labCtaPrompt: "Envie de collaborer sur un projet de recherche appliquée en IA ?",
+      demoAvailable: "Démo disponible",
+      demoSoon: "Démo bientôt disponible",
       /* Factory page */
       factoryHeading: "Services déployés",
       facU1Title: "Intelligence documentaire & contrats",
@@ -112,6 +164,57 @@
       teamE2Role: "Partenaire Systèmes & Produit",
       teamE2Desc: "Accompagne les intégrations entreprise, l'infrastructure cloud et le déploiement de workflows.",
       teamCtaPrompt: "Envie de rejoindre ou de collaborer avec la squad ?",
+      /* Contact page */
+      contactHeading: "Nous contacter",
+      contactTypeLabel: "Vous êtes",
+      contactCompany: "Entreprise",
+      contactPerson: "Particulier",
+      contactCompanyName: "Nom de l'entreprise",
+      contactCompanyPlaceholder: "Nom de votre entreprise",
+      contactFirstName: "Prénom",
+      contactFirstNamePlaceholder: "Votre prénom",
+      contactLastName: "Nom",
+      contactLastNamePlaceholder: "Votre nom",
+      contactEmail: "Email",
+      contactEmailPlaceholder: "nom@exemple.com",
+      contactPhone: "Téléphone",
+      contactPhonePlaceholder: "+33 6 00 00 00 00",
+      contactMessage: "Message",
+      contactMessagePlaceholder: "Parlez-nous de votre projet ou de votre question...",
+      contactAttach: "Joindre un fichier",
+      contactFileEmpty: "Choisir un fichier (optionnel)",
+      contactSend: "Envoyer",
+      contactSent: "Merci pour votre message, un membre de la squad vous contactera très bientôt.",
+      /* Samy profile page */
+      samyBack: "Retour à l'équipe",
+      samyTabAbout: "À propos",
+      samyTabPublications: "Publications",
+      samyTabExperience: "Parcours",
+      samyTabTalks: "Conférences & Enseignement",
+      samySubtitle: "Fondateur et CEO · Swinging Bottle",
+      samyBio1: "Je suis Fondateur et CEO de Swinging Bottle, où je dirige la recherche appliquée en IA au sein de SB Lab et orchestre des agents IA autonomes pour concevoir des solutions intelligentes prêtes pour la production via SB Factory.",
+      samyBio2: "Mes travaux se situent à l'intersection du machine learning appliqué, de la modélisation spatio-temporelle et de l'ingénierie logicielle multi-agents — transformant des méthodes scientifiques rigoureuses en systèmes fiables.",
+      samyInterestsHeading: "Thèmes de recherche",
+      samyInt1: "IA appliquée",
+      samyInt2: "Agents autonomes",
+      samyInt3: "Analyse sportive",
+      samyInt4: "Modélisation spatio-temporelle",
+      samyInt5: "Systèmes ML en production",
+      samyPubHeading: "Publications & Recherche",
+      samyPub1Title: "Passe cassant les lignes guidée par IA dans un match de football",
+      samyPub1Meta: "Samy Benhoussa · SB Lab · Projet R&D en cours",
+      samyPub1Desc: "Modélisation spatio-temporelle du placement des joueurs et des blocs défensifs pour identifier en temps réel les passes optimales cassant les lignes.",
+      samyExpHeading: "Parcours",
+      samyExp1Title: "Fondateur & CEO — Swinging Bottle",
+      samyExp1Meta: "Aujourd'hui",
+      samyExp1Desc: "Direction des projets R&D en IA de SB Lab et des intégrations de pipelines IA en production de SB Factory.",
+      samyExp2Title: "Doctorat (Ph.D) en Intelligence Artificielle & Recherche Appliquée",
+      samyExp2Meta: "Recherche & Ingénierie",
+      samyExp2Desc: "Travaux doctoraux en machine learning, modélisation algorithmique et systèmes logiciels intelligents.",
+      samyTalksHeading: "Conférences & Enseignement",
+      samyTalk1Title: "IA appliquée & workflows agentiques en production",
+      samyTalk1Meta: "Intervention · Swinging Bottle",
+      samyTalk1Desc: "Passer des prototypes IA expérimentaux à des pipelines de production fiables et maintenables.",
     },
   };
 
@@ -145,14 +248,41 @@
     }
   }
 
+  // Snapshot original English text/placeholders from the HTML so editing any HTML file directly always works
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    el.dataset.i18nEn = el.textContent;
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    el.dataset.i18nPlaceholderEn = el.getAttribute("placeholder") || "";
+  });
+
   function applyLanguage(lang) {
     const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
     document.documentElement.lang = lang;
 
     document.querySelectorAll("[data-i18n]").forEach((el) => {
-      const key = el.getAttribute("data-i18n");
-      if (key && dict[key] !== undefined) {
-        el.textContent = dict[key];
+      if (lang === "en") {
+        if (el.dataset.i18nEn !== undefined) {
+          el.textContent = el.dataset.i18nEn;
+        }
+      } else {
+        const key = el.getAttribute("data-i18n");
+        if (key && dict[key] !== undefined) {
+          el.textContent = dict[key];
+        }
+      }
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+      if (lang === "en") {
+        if (el.dataset.i18nPlaceholderEn !== undefined) {
+          el.setAttribute("placeholder", el.dataset.i18nPlaceholderEn);
+        }
+      } else {
+        const key = el.getAttribute("data-i18n-placeholder");
+        if (key && dict[key] !== undefined) {
+          el.setAttribute("placeholder", dict[key]);
+        }
       }
     });
 
@@ -243,6 +373,147 @@
   }
 
   applyLanguage(getSavedLang());
+
+  // =========================================================================
+  // Contact Form Interactions (contact.html only)
+  // =========================================================================
+  const contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    const typeButtons = contactForm.querySelectorAll("[data-contact-type]");
+    const typeInput = document.getElementById("contactType");
+    const companyField = document.getElementById("companyField");
+    const personFields = document.getElementById("personFields");
+    const companyNameInput = document.getElementById("companyName");
+    const firstNameInput = document.getElementById("firstName");
+    const lastNameInput = document.getElementById("lastName");
+    const fileBox = document.getElementById("fileBox");
+    const fileInput = document.getElementById("attachment");
+    const fileNameEl = document.getElementById("fileName");
+    const fileClearBtn = document.getElementById("fileClear");
+    const statusEl = document.getElementById("contactStatus");
+
+    function setContactType(type) {
+      const isPerson = type === "person";
+      if (typeInput) typeInput.value = type;
+
+      typeButtons.forEach((btn) => {
+        const active = btn.getAttribute("data-contact-type") === type;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+
+      if (companyField) companyField.classList.toggle("is-hidden", isPerson);
+      if (personFields) personFields.classList.toggle("is-hidden", !isPerson);
+
+      if (companyNameInput) {
+        companyNameInput.required = !isPerson;
+        companyNameInput.disabled = isPerson;
+      }
+      if (firstNameInput) {
+        firstNameInput.required = isPerson;
+        firstNameInput.disabled = !isPerson;
+      }
+      if (lastNameInput) {
+        lastNameInput.required = isPerson;
+        lastNameInput.disabled = !isPerson;
+      }
+    }
+
+    typeButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        setContactType(btn.getAttribute("data-contact-type"));
+      });
+    });
+
+    function updateFileLabel() {
+      if (!fileInput || !fileBox || !fileNameEl) return;
+      const file = fileInput.files && fileInput.files[0];
+      if (file) {
+        fileBox.classList.add("has-file");
+        fileNameEl.removeAttribute("data-i18n");
+        fileNameEl.textContent = file.name;
+      } else {
+        fileBox.classList.remove("has-file");
+        fileNameEl.setAttribute("data-i18n", "contactFileEmpty");
+        const lang = document.documentElement.lang === "fr" ? "fr" : "en";
+        fileNameEl.textContent = TRANSLATIONS[lang].contactFileEmpty;
+      }
+    }
+
+    if (fileInput) {
+      fileInput.addEventListener("change", updateFileLabel);
+    }
+
+    if (fileClearBtn && fileInput) {
+      fileClearBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        fileInput.value = "";
+        updateFileLabel();
+      });
+    }
+
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const lang = document.documentElement.lang === "fr" ? "fr" : "en";
+      if (statusEl) {
+        statusEl.textContent = TRANSLATIONS[lang].contactSent;
+      }
+      contactForm.reset();
+      setContactType("company");
+      updateFileLabel();
+    });
+
+    setContactType("company");
+  }
+
+  // =========================================================================
+  // Profile Section Switcher (samy.html)
+  // =========================================================================
+  const profileButtons = document.querySelectorAll("[data-profile-tab]");
+  const profilePanels = document.querySelectorAll("[data-profile-panel]");
+
+  if (profileButtons.length && profilePanels.length) {
+    function activateProfileTab(tabName, updateHash = true) {
+      let matched = false;
+      profileButtons.forEach((btn) => {
+        const isActive = btn.getAttribute("data-profile-tab") === tabName;
+        if (isActive) matched = true;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+      });
+
+      const resolved = matched ? tabName : "about";
+      profileButtons.forEach((btn) => {
+        const isActive = btn.getAttribute("data-profile-tab") === resolved;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+      });
+
+      profilePanels.forEach((panel) => {
+        const isActive = panel.getAttribute("data-profile-panel") === resolved;
+        panel.classList.toggle("is-active", isActive);
+      });
+
+      if (updateHash) {
+        history.replaceState(null, "", `#${resolved}`);
+      }
+    }
+
+    profileButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activateProfileTab(btn.getAttribute("data-profile-tab"));
+      });
+    });
+
+    const initialHash = window.location.hash.replace("#", "").toLowerCase();
+    activateProfileTab(initialHash || "about", false);
+
+    window.addEventListener("hashchange", () => {
+      const nextHash = window.location.hash.replace("#", "").toLowerCase();
+      activateProfileTab(nextHash || "about", false);
+    });
+  }
 
   // =========================================================================
   // Swinging Bottle Pendulum Physics (homepage only)
