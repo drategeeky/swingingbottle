@@ -29,7 +29,7 @@
       navContact: "Contact",
       pageTeam: "Team",
       pageContact: "Contact",
-      labText: "Turning applied AI research into problem-solving software.",
+      labText: "Turning applied AI research into software solutions.",
       factoryText: "Integrating established AI pipelines into your existing workflows.",
       knowMore: "Know more",
       rights: "All rights reserved.",
@@ -44,6 +44,8 @@
       factoryHeading: "Deployed Services",
       facU1Title: "Integrated AI Agent: Insurance Support Specialist",
       facU1Desc: "End-to-end AI support agent embedded directly in insurance workflows to triage claims, verify policy coverage, and draft compliant customer responses.",
+      facU2Title: "Insurance Customer Churn Prediction",
+      facU2Desc: "Predictive modeling pipeline integrated into insurer CRM and retention workflows to flag at-risk policyholders early and guide proactive retention actions.",
       factoryCtaPrompt: "Have a workflow ready for production AI?",
       ctaContact: "Get in touch",
       /* Team page */
@@ -115,7 +117,7 @@
       navContact: "Contact",
       pageTeam: "Équipe",
       pageContact: "Contact",
-      labText: "Nous transformons la recherche appliquée en IA en logiciels de résolution de problèmes.",
+      labText: "Nous transformons la recherche appliquée en IA en solutions logicielles.",
       factoryText: "Nous intégrons des pipelines d'IA éprouvés dans vos workflows existants.",
       knowMore: "En savoir plus",
       rights: "Tous droits réservés.",
@@ -130,6 +132,8 @@
       factoryHeading: "Services déployés",
       facU1Title: "Agent IA intégré : Spécialiste support assurance",
       facU1Desc: "Agent support IA intégré directement dans les workflows d'assurance pour qualifier les sinistres, vérifier les garanties et rédiger des réponses conformes.",
+      facU2Title: "Prédiction de résiliation client en assurance",
+      facU2Desc: "Pipeline de modélisation prédictive intégré aux workflows CRM et de rétention des assureurs pour détecter tôt les assurés à risque et guider des actions de fidélisation proactives.",
       factoryCtaPrompt: "Vous avez un workflow prêt à intégrer l'IA en production ?",
       ctaContact: "Nous contacter",
       /* Team page */
@@ -531,6 +535,90 @@
       activateProfileTab(nextHash || "about", false);
     });
   }
+
+  // =========================================================================
+  // Project Showcase Carousel (lab.html, factory.html)
+  // =========================================================================
+  document.querySelectorAll("[data-showcase]").forEach((showcase) => {
+    const track = showcase.querySelector("[data-showcase-track]");
+    const slides = Array.from(showcase.querySelectorAll("[data-showcase-slide]"));
+    const prevBtn = showcase.querySelector("[data-showcase-prev]");
+    const nextBtn = showcase.querySelector("[data-showcase-next]");
+    const counter = showcase.querySelector("[data-showcase-counter]");
+    const frame = showcase.querySelector(".showcase-frame");
+
+    if (!slides.length) return;
+    let index = Math.max(
+      0,
+      slides.findIndex((s) => s.classList.contains("is-active"))
+    );
+
+    function render(nextIndex, animate = true) {
+      index = Math.max(0, Math.min(slides.length - 1, nextIndex));
+      if (track) {
+        track.style.transition = animate ? "" : "none";
+        track.style.transform = `translate3d(${-index * 100}%, 0, 0)`;
+        if (!animate) {
+          void track.offsetWidth;
+          track.style.transition = "";
+        }
+      }
+      slides.forEach((slide, i) => {
+        const active = i === index;
+        slide.classList.toggle("is-active", active);
+        slide.setAttribute("aria-hidden", String(!active));
+      });
+      if (prevBtn) {
+        const hidePrev = index <= 0;
+        prevBtn.classList.toggle("is-hidden", hidePrev);
+        prevBtn.disabled = hidePrev;
+      }
+      if (nextBtn) {
+        const hideNext = index >= slides.length - 1;
+        nextBtn.classList.toggle("is-hidden", hideNext);
+        nextBtn.disabled = hideNext;
+      }
+      if (counter) {
+        counter.textContent = `${index + 1} / ${slides.length}`;
+      }
+    }
+
+    if (prevBtn) {
+      prevBtn.addEventListener("click", () => {
+        if (index > 0) render(index - 1);
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener("click", () => {
+        if (index < slides.length - 1) render(index + 1);
+      });
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (slides.length <= 1) return;
+      if (e.target && /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+      if (e.key === "ArrowLeft" && index > 0) render(index - 1);
+      if (e.key === "ArrowRight" && index < slides.length - 1) render(index + 1);
+    });
+
+    if (frame) {
+      let touchStartX = 0;
+      frame.addEventListener("touchstart", (e) => {
+        if (e.touches.length === 1) touchStartX = e.touches[0].clientX;
+      }, { passive: true });
+      frame.addEventListener("touchend", (e) => {
+        if (slides.length <= 1 || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(dx) > 48) {
+          if (dx < 0 && index < slides.length - 1) render(index + 1);
+          if (dx > 0 && index > 0) render(index - 1);
+        }
+      }, { passive: true });
+    }
+
+    render(index, false);
+  });
 
   // =========================================================================
   // Swinging Bottle Pendulum Physics (homepage only)

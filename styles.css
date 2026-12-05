@@ -1147,6 +1147,145 @@ body {
   max-width: 48ch;
 }
 
+/* ==========================================================================
+   Inline Project Showcase Carousel (lab.html, factory.html)
+   ========================================================================== */
+
+.project-showcase {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-areas:
+    "prev frame next"
+    ". counter .";
+  align-items: center;
+  gap: 16px 18px;
+  margin-top: clamp(24px, 3.5vw, 36px);
+}
+
+.showcase-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  border: 2px solid #333132;
+  color: #333132;
+  cursor: pointer;
+  flex: none;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.showcase-arrow svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
+.showcase-arrow:hover {
+  border-color: #ebb41c;
+  background-color: #ebb41c;
+  color: #333132;
+  transform: scale(1.05);
+}
+
+.showcase-arrow:active {
+  transform: scale(0.97);
+}
+
+.showcase-arrow.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.showcase-arrow--prev {
+  grid-area: prev;
+}
+
+.showcase-arrow--next {
+  grid-area: next;
+}
+
+.showcase-frame {
+  grid-area: frame;
+  background-color: #ffffff;
+  border: 2px solid #333132;
+  border-radius: 18px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.showcase-track {
+  display: flex;
+  align-items: stretch;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.showcase-slide {
+  flex: 0 0 100%;
+  min-width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 3vw, 30px);
+  padding: clamp(24px, 3.5vw, 40px);
+}
+
+.showcase-slide__title {
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #333132;
+}
+
+.showcase-demo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  margin-top: auto;
+  min-height: clamp(200px, 28vw, 300px);
+  padding: clamp(28px, 4vw, 44px) 24px;
+  background-color: rgba(51, 49, 50, 0.025);
+  border: 2px dashed rgba(51, 49, 50, 0.22);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.showcase-demo iframe,
+.showcase-demo video,
+.showcase-demo img {
+  width: 100%;
+  height: auto;
+  border: none;
+  border-radius: 10px;
+  display: block;
+}
+
+.showcase-content {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 3vw, 30px);
+}
+
+.showcase-counter {
+  grid-area: counter;
+  justify-self: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: rgba(51, 49, 50, 0.6);
+}
+
 .site-header__right {
   display: flex;
   align-items: center;
@@ -1746,6 +1885,32 @@ body {
 
   .about-pillars {
     grid-template-columns: 1fr;
+  }
+
+  .project-showcase {
+    grid-template-columns: auto 1fr auto;
+    grid-template-areas:
+      "frame frame frame"
+      "prev counter next";
+    gap: 14px 12px;
+  }
+
+  .showcase-frame {
+    border-radius: 14px;
+  }
+
+  .showcase-slide {
+    padding: 20px 18px;
+  }
+
+  .showcase-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .showcase-demo {
+    min-height: 180px;
+    padding: 24px 16px;
   }
 
   .split {
