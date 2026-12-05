@@ -1000,6 +1000,17 @@ body {
   background-color: #ffffff;
   border: 2px solid #333132;
   border-radius: 20px;
+  text-decoration: none;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.25s ease;
+}
+
+.about-logo-card:hover {
+  border-color: #ebb41c;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -14px rgba(235, 180, 28, 0.45);
 }
 
 .about-logo-card img {
@@ -1153,13 +1164,13 @@ body {
 
 .project-showcase {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
+  grid-template-columns: 1fr auto auto auto 1fr;
   grid-template-areas:
-    "prev frame next"
-    ". counter .";
+    ". prev counter next ."
+    "frame frame frame frame frame";
   align-items: center;
-  gap: 16px 18px;
-  margin-top: clamp(24px, 3.5vw, 36px);
+  gap: 14px 16px;
+  margin-top: clamp(20px, 3vw, 30px);
 }
 
 .showcase-arrow {
@@ -1174,6 +1185,7 @@ body {
   color: #333132;
   cursor: pointer;
   flex: none;
+  -webkit-tap-highlight-color: transparent;
   transition:
     border-color 0.2s ease,
     background-color 0.2s ease,
@@ -1187,11 +1199,13 @@ body {
   display: block;
 }
 
-.showcase-arrow:hover {
-  border-color: #ebb41c;
-  background-color: #ebb41c;
-  color: #333132;
-  transform: scale(1.05);
+@media (hover: hover) and (pointer: fine) {
+  .showcase-arrow:hover {
+    border-color: #ebb41c;
+    background-color: #ebb41c;
+    color: #333132;
+    transform: scale(1.05);
+  }
 }
 
 .showcase-arrow:active {
@@ -1215,7 +1229,7 @@ body {
 .showcase-frame {
   grid-area: frame;
   background-color: #ffffff;
-  border: 2px solid #333132;
+  border: 2px solid #ebb41c;
   border-radius: 18px;
   overflow: hidden;
   min-width: 0;
@@ -1315,6 +1329,7 @@ body {
   color: #333132;
   font-family: inherit;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition:
     border-color 0.2s ease,
     color 0.2s ease,
@@ -1349,10 +1364,16 @@ body {
   transform: rotate(180deg);
 }
 
-.lang-switch__btn:hover,
 .lang-switch.is-open .lang-switch__btn {
   border-color: #ebb41c;
   color: #ebb41c;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lang-switch__btn:hover {
+    border-color: #ebb41c;
+    color: #ebb41c;
+  }
 }
 
 .lang-switch__menu {
@@ -1418,13 +1439,20 @@ body {
   border: 2px solid #333132;
   color: #333132;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: border-color 0.2s ease, color 0.2s ease;
 }
 
-.menu-toggle:hover,
 .menu-toggle[aria-expanded="true"] {
   border-color: #ebb41c;
   color: #ebb41c;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .menu-toggle:hover {
+    border-color: #ebb41c;
+    color: #ebb41c;
+  }
 }
 
 .menu-toggle svg {
@@ -1888,11 +1916,7 @@ body {
   }
 
   .project-showcase {
-    grid-template-columns: auto 1fr auto;
-    grid-template-areas:
-      "frame frame frame"
-      "prev counter next";
-    gap: 14px 12px;
+    gap: 12px 12px;
   }
 
   .showcase-frame {
