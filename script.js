@@ -88,6 +88,8 @@
       contactFileEmpty: "Choose a file (optional)",
       contactSend: "Send",
       contactSent: "Thank you for your message, a member of the staff will reach out to you very soon.",
+      contactRequired: "Please fill out this field.",
+      contactInvalidEmail: "Please enter a valid email address.",
       /* Samy profile page */
       samyBack: "Back to Team",
       samyTabAbout: "About",
@@ -183,6 +185,8 @@
       contactFileEmpty: "Choisir un fichier (optionnel)",
       contactSend: "Envoyer",
       contactSent: "Merci pour votre message, un membre du staff vous contactera très bientôt.",
+      contactRequired: "Veuillez renseigner ce champ.",
+      contactInvalidEmail: "Veuillez saisir une adresse email valide.",
       /* Samy profile page */
       samyBack: "Retour à l'équipe",
       samyTabAbout: "À propos",
@@ -352,6 +356,13 @@
       opt.classList.toggle("is-active", isActive);
       opt.setAttribute("aria-checked", String(isActive));
     });
+
+    // Clear any cached native validation tooltips so they re-evaluate in the active language
+    document.querySelectorAll("input, textarea, select").forEach((field) => {
+      if (typeof field.setCustomValidity === "function") {
+        field.setCustomValidity("");
+      }
+    });
   }
 
   function closeLangMenu() {
@@ -435,6 +446,25 @@
     const fileNameEl = document.getElementById("fileName");
     const fileClearBtn = document.getElementById("fileClear");
     const statusEl = document.getElementById("contactStatus");
+    const validatableFields = contactForm.querySelectorAll("input, textarea, select");
+
+    validatableFields.forEach((field) => {
+      field.addEventListener("invalid", () => {
+        const lang = document.documentElement.lang === "fr" ? "fr" : "en";
+        const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+        if (field.validity.valueMissing) {
+          field.setCustomValidity(dict.contactRequired);
+        } else if (field.validity.typeMismatch && field.type === "email") {
+          field.setCustomValidity(dict.contactInvalidEmail);
+        } else {
+          field.setCustomValidity("");
+        }
+      });
+
+      field.addEventListener("input", () => {
+        field.setCustomValidity("");
+      });
+    });
 
     function setContactType(type) {
       const isPerson = type === "person";
