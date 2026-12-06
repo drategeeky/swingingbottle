@@ -66,7 +66,7 @@
       teamE1Desc: "Collaborating on the AI-assisted build-up play in a football match research project.",
       teamE2Role: "Systems & Product Partner",
       teamE2Desc: "Supporting enterprise integrations, cloud infrastructure, and workflow deployment.",
-      teamCtaPrompt: "Want to join or collaborate with the staff?",
+      teamCtaPrompt: "Want to join or collaborate with us?",
       /* Contact page */
       contactHeading: "Contact Us",
       contactTypeLabel: "You are",
@@ -161,7 +161,7 @@
       teamE1Desc: "Collabore sur le projet de recherche Construction du jeu assistée par IA dans un match de football.",
       teamE2Role: "Partenaire Systèmes & Produit",
       teamE2Desc: "Accompagne les intégrations entreprise, l'infrastructure cloud et le déploiement de workflows.",
-      teamCtaPrompt: "Envie de rejoindre ou de collaborer avec le staff ?",
+      teamCtaPrompt: "Envie de nous rejoindre ou de collaborer avec nous ?",
       /* Contact page */
       contactHeading: "Nous contacter",
       contactTypeLabel: "Vous êtes",
