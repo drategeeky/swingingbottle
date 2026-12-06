@@ -917,6 +917,19 @@ body {
   transform: translateY(-1px);
 }
 
+.profile-badge--static {
+  cursor: default;
+  border-color: #ebb41c;
+  background-color: rgba(235, 180, 28, 0.12);
+}
+
+.profile-badge--static:hover {
+  border-color: #ebb41c;
+  background-color: rgba(235, 180, 28, 0.12);
+  color: #333132;
+  transform: none;
+}
+
 .profile-year {
   font-size: 0.82rem;
   font-weight: 700;
