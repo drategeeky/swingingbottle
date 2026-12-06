@@ -445,6 +445,7 @@ body {
 }
 
 .contact-field {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -642,6 +643,71 @@ body {
   font-size: 0.9rem;
   font-weight: 600;
   color: #333132;
+}
+
+.contact-input.is-invalid,
+.contact-textarea.is-invalid {
+  border-color: #ebb41c;
+  box-shadow: 0 0 0 3px rgba(235, 180, 28, 0.22);
+}
+
+.contact-tooltip {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 16px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: calc(100% - 16px);
+  padding: 9px 14px;
+  background-color: #ffffff;
+  border: 2px solid #333132;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px -8px rgba(51, 49, 50, 0.24);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #333132;
+  line-height: 1.35;
+  animation: profileFade 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-tooltip::before,
+.contact-tooltip::after {
+  content: "";
+  position: absolute;
+  left: 16px;
+  width: 0;
+  height: 0;
+  border-style: solid;
+}
+
+.contact-tooltip::before {
+  top: -9px;
+  border-width: 0 8px 9px 8px;
+  border-color: transparent transparent #333132 transparent;
+}
+
+.contact-tooltip::after {
+  top: -6px;
+  left: 18px;
+  border-width: 0 6px 7px 6px;
+  border-color: transparent transparent #ffffff transparent;
+}
+
+.contact-tooltip__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: #ebb41c;
+  color: #333132;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  flex: none;
 }
 
 /* ==========================================================================

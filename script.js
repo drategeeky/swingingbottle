@@ -357,12 +357,9 @@
       opt.setAttribute("aria-checked", String(isActive));
     });
 
-    // Clear any cached native validation tooltips so they re-evaluate in the active language
-    document.querySelectorAll("input, textarea, select").forEach((field) => {
-      if (typeof field.setCustomValidity === "function") {
-        field.setCustomValidity("");
-      }
-    });
+    // Clear any active contact validation tooltips on language switch
+    document.querySelectorAll(".contact-tooltip").forEach((tip) => tip.remove());
+    document.querySelectorAll(".is-invalid").forEach((el) => el.classList.remove("is-invalid"));
   }
 
   function closeLangMenu() {
@@ -446,27 +443,38 @@
     const fileNameEl = document.getElementById("fileName");
     const fileClearBtn = document.getElementById("fileClear");
     const statusEl = document.getElementById("contactStatus");
-    const validatableFields = contactForm.querySelectorAll("input, textarea, select");
+    const validatableFields = Array.from(contactForm.querySelectorAll("input, textarea, select"));
+
+    function clearFieldErrors() {
+      contactForm.querySelectorAll(".contact-tooltip").forEach((tip) => tip.remove());
+      validatableFields.forEach((f) => f.classList.remove("is-invalid"));
+    }
+
+    function showFieldError(field, message) {
+      clearFieldErrors();
+      field.classList.add("is-invalid");
+      const container = field.closest(".contact-field");
+      if (container) {
+        const tip = document.createElement("div");
+        tip.className = "contact-tooltip";
+        tip.setAttribute("role", "alert");
+        tip.innerHTML = `<span class="contact-tooltip__icon" aria-hidden="true">!</span><span></span>`;
+        tip.lastElementChild.textContent = message;
+        container.appendChild(tip);
+      }
+      field.focus();
+    }
 
     validatableFields.forEach((field) => {
-      field.addEventListener("invalid", () => {
-        const lang = document.documentElement.lang === "fr" ? "fr" : "en";
-        const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
-        if (field.validity.valueMissing) {
-          field.setCustomValidity(dict.contactRequired);
-        } else if (field.validity.typeMismatch && field.type === "email") {
-          field.setCustomValidity(dict.contactInvalidEmail);
-        } else {
-          field.setCustomValidity("");
-        }
-      });
-
       field.addEventListener("input", () => {
-        field.setCustomValidity("");
+        if (field.classList.contains("is-invalid")) {
+          clearFieldErrors();
+        }
       });
     });
 
     function setContactType(type) {
+      clearFieldErrors();
       const isPerson = type === "person";
       if (typeInput) typeInput.value = type;
 
@@ -530,8 +538,24 @@
     contactForm.addEventListener("submit", (e) => {
       e.preventDefault();
       const lang = document.documentElement.lang === "fr" ? "fr" : "en";
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+
+      for (const field of validatableFields) {
+        if (field.disabled || field.type === "hidden" || field.type === "file") continue;
+        const val = (field.value || "").trim();
+        if (field.required && !val) {
+          showFieldError(field, dict.contactRequired);
+          return;
+        }
+        if (field.type === "email" && val && !field.checkValidity()) {
+          showFieldError(field, dict.contactInvalidEmail);
+          return;
+        }
+      }
+
+      clearFieldErrors();
       if (statusEl) {
-        statusEl.textContent = TRANSLATIONS[lang].contactSent;
+        statusEl.textContent = dict.contactSent;
       }
       contactForm.reset();
       setContactType("company");
