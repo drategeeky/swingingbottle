@@ -219,8 +219,8 @@
       samyTalk1Desc: "Passer des prototypes IA expérimentaux à des pipelines de production fiables et maintenables.",
       /* About ("?") page */
       aboutHeading: "Pourquoi Swinging Bottle ?",
-      aboutP1: "Swinging Bottle est un studio d'intelligence artificielle construit autour d'un mouvement continu entre recherche et déploiement industriel.",
-      aboutP2: "Comme la bouteille en balancier de notre logo — toujours en mouvement tout en gardant son niveau parfaitement stable — nous explorons de nouvelles frontières scientifiques tout en concevant des systèmes fiables, mesurables et prêts pour la production.",
+      aboutP1: "Swinging Bottle est une startup AI-native qui relie la recherche appliquée au déploiement industriel pour livrer aux entreprises des solutions d'IA prêtes pour la production et à fort impact métier.",
+      aboutP2: "Comme la bouteille en balancier de notre logo — toujours en mouvement tout en restant parfaitement stable — nous suivons le rythme rapide de l'innovation en IA tout en déployant des logiciels fiables, conçus pour performer au cœur de vos opérations.",
       aboutCtaPrompt: "Envie de découvrir comment Swinging Bottle peut vous accompagner ?",
       /* Venus & Mars AI Agent profile pages */
       venusSubtitle: "Data Scientist @ Swinging Bottle",
