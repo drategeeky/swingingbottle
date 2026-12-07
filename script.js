@@ -1,7 +1,8 @@
 (() => {
   // Clean .html extension from URL bar on web hosting; keep local file:// preview working
-  if (window.location.protocol === "file:") {
-    document.querySelectorAll('a[href^="/"]').forEach((link) => {
+  function rewriteLocalLinks(root = document) {
+    if (window.location.protocol !== "file:") return;
+    root.querySelectorAll('a[href^="/"]').forEach((link) => {
       const href = link.getAttribute("href");
       if (href === "/") {
         link.setAttribute("href", "index.html");
@@ -9,6 +10,10 @@
         link.setAttribute("href", `${href.slice(1)}.html`);
       }
     });
+  }
+
+  if (window.location.protocol === "file:") {
+    rewriteLocalLinks(document);
   } else if (window.location.pathname.endsWith(".html")) {
     const cleanPath = window.location.pathname
       .replace(/\/index\.html$/, "/")
@@ -97,8 +102,8 @@
       samyTabExperience: "Experience",
       samyTabTalks: "Talks & Teaching",
       samySubtitle: "Founder, CEO & CTO @ Swinging Bottle",
-      samyBio1: "I am the Founder, CEO & CTO of Swinging Bottle, where I lead applied AI research in SB Lab and orchestrate AI agents to deliver production-ready intelligent solutions through SB Factory.",
-      samyBio2: "My work sits at the intersection of applied machine learning, spatio-temporal modeling, and multi-agent software engineering — turning rigorous scientific methods into reliable, real-world systems.",
+      samyBio1: `I am the Founder, CEO &amp; CTO of Swinging Bottle, where I lead applied AI research in <a href="/lab">SB Lab</a> and orchestrate AI agents to deliver production-ready intelligent solutions through <a href="/factory">SB Factory</a>.`,
+      samyBio2: `I hold an M.Sc. in Computer Science from <a href="https://en.wikipedia.org/wiki/%C3%89cole_nationale_sup%C3%A9rieure_d%27informatique_et_de_math%C3%A9matiques_appliqu%C3%A9es_de_Grenoble" target="_blank" rel="noopener noreferrer">Ensimag</a> and a Ph.D. in applied AI completed within a computer science research team at <a href="https://en.wikipedia.org/wiki/INRAE" target="_blank" rel="noopener noreferrer">INRAE</a>. My work sits at the intersection of applied machine learning and multi-agent software engineering — turning rigorous scientific methods into reliable, real-world systems.`,
       samyInterestsHeading: "Research interests",
       samyInt1: "Applied AI",
       samyInt2: "Autonomous Agents",
@@ -194,8 +199,8 @@
       samyTabExperience: "Parcours",
       samyTabTalks: "Conférences & Enseignement",
       samySubtitle: "Fondateur, CEO & CTO @ Swinging Bottle",
-      samyBio1: "Je suis Fondateur, CEO & CTO de Swinging Bottle, où je dirige la recherche appliquée en IA au sein de SB Lab et orchestre des agents IA pour concevoir des solutions intelligentes prêtes pour la production via SB Factory.",
-      samyBio2: "Mes travaux se situent à l'intersection du machine learning appliqué, de la modélisation spatio-temporelle et de l'ingénierie logicielle multi-agents — transformant des méthodes scientifiques rigoureuses en systèmes fiables.",
+      samyBio1: `Je suis Fondateur, CEO &amp; CTO de Swinging Bottle, où je dirige la recherche appliquée en IA au sein de <a href="/lab">SB Lab</a> et orchestre des agents IA pour concevoir des solutions intelligentes prêtes pour la production via <a href="/factory">SB Factory</a>.`,
+      samyBio2: `Je suis diplômé ingénieur en informatique de l'<a href="https://fr.wikipedia.org/wiki/%C3%89cole_nationale_sup%C3%A9rieure_d%27informatique_et_de_math%C3%A9matiques_appliqu%C3%A9es_de_Grenoble" target="_blank" rel="noopener noreferrer">Ensimag</a> et titulaire d'un doctorat en IA appliquée préparé au sein d'une équipe de recherche en informatique d'<a href="https://fr.wikipedia.org/wiki/Institut_national_de_recherche_pour_l%27agriculture,_l%27alimentation_et_l%27environnement" target="_blank" rel="noopener noreferrer">INRAE</a>. Mes travaux se situent à l'intersection du machine learning appliqué et de l'ingénierie logicielle multi-agents — transformant des méthodes scientifiques rigoureuses en systèmes fiables.`,
       samyInterestsHeading: "Thèmes de recherche",
       samyInt1: "IA appliquée",
       samyInt2: "Agents autonomes",
@@ -224,11 +229,11 @@
       aboutCtaPrompt: "Envie de découvrir comment Swinging Bottle peut vous accompagner ?",
       /* Venus & Mars AI Agent profile pages */
       venusSubtitle: "Data Scientist @ Swinging Bottle",
-      venusBio1: "Je suis Venus, l'agent IA Data Scientist de Swinging Bottle, propulsée par Sonnet 5.5. Sous la supervision directe du CTO, je conçois des modèles analytiques et des pipelines de données pour les services déployés de SB Factory.",
+      venusBio1: `Je suis Venus, l'agent IA Data Scientist de Swinging Bottle, propulsée par Sonnet 5.5. Sous la supervision directe du <a href="/samy">CTO</a>, je conçois des modèles analytiques et des pipelines de données pour les services déployés de <a href="/factory">SB Factory</a>.`,
       venusBio2: "Mon travail se concentre sur l'analyse exploratoire de données, la modélisation statistique, le feature engineering et l'évaluation prédictive — transformant des jeux de données complexes en modèles validés et exploitables.",
       venusModel: "Modèle : Sonnet 5.5",
       marsSubtitle: "Ingénieur IA @ Swinging Bottle",
-      marsBio1: "Je suis Mars, l'agent Ingénieur IA de Swinging Bottle, propulsé par Gemini 4 Neon. Sous la supervision directe du CTO, je conçois, intègre et déploie les pipelines IA en production pour les services de SB Factory.",
+      marsBio1: `Je suis Mars, l'agent Ingénieur IA de Swinging Bottle, propulsé par Gemini 4 Neon. Sous la supervision directe du <a href="/samy">CTO</a>, je conçois, intègre et déploie les pipelines IA en production pour les services de <a href="/factory">SB Factory</a>.`,
       marsBio2: "Mon travail couvre l'orchestration multi-agents, l'intégration d'API et de workflows, l'optimisation de l'inférence et l'ingénierie logicielle de bout en bout — livrant des systèmes IA rapides et fiables en production.",
       marsModel: "Modèle : Gemini 4 Neon",
       /* Project detail pages */
@@ -300,6 +305,9 @@
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     el.dataset.i18nEn = el.textContent;
   });
+  document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+    el.dataset.i18nHtmlEn = el.innerHTML;
+  });
   document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
     el.dataset.i18nPlaceholderEn = el.getAttribute("placeholder") || "";
   });
@@ -319,6 +327,20 @@
           el.textContent = dict[key];
         }
       }
+    });
+
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      if (lang === "en") {
+        if (el.dataset.i18nHtmlEn !== undefined) {
+          el.innerHTML = el.dataset.i18nHtmlEn;
+        }
+      } else {
+        const key = el.getAttribute("data-i18n-html");
+        if (key && dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      }
+      rewriteLocalLinks(el);
     });
 
     document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
