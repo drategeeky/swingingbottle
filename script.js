@@ -705,6 +705,19 @@
   const waterRect = document.getElementById("waterRect");
   if (!logoCenter || !bottleRig || !waterRect) return;
 
+  const bottleFrame = bottleRig.querySelector(".bottle-frame");
+  if (bottleFrame) {
+    const revealBottle = () => bottleRig.classList.add("is-ready");
+    if (bottleFrame.complete) {
+      revealBottle();
+    } else {
+      bottleFrame.addEventListener("load", revealBottle, { once: true });
+      bottleFrame.addEventListener("error", revealBottle, { once: true });
+    }
+  } else {
+    bottleRig.classList.add("is-ready");
+  }
+
   // Exact normalized coordinates of the golden pivot node inside 814x1068 artwork
   const NODE_X_RATIO = 0.0989;
   const NODE_Y_RATIO = 0.0758;

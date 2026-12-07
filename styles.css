@@ -8,6 +8,11 @@
   padding: 0;
 }
 
+img {
+  color: transparent;
+  font-size: 0;
+}
+
 html,
 body {
   min-height: 100%;
@@ -1758,6 +1763,12 @@ body {
   transform-origin: 9.89% 7.58%;
   transform: rotate(34.01deg);
   will-change: transform;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.bottle-rig.is-ready {
+  opacity: 1;
 }
 
 .bottle-liquid,
