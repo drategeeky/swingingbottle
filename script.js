@@ -6,8 +6,11 @@
       const href = link.getAttribute("href");
       if (href === "/") {
         link.setAttribute("href", "index.html");
-      } else if (/^\/[a-z0-9-]+$/i.test(href)) {
-        link.setAttribute("href", `${href.slice(1)}.html`);
+      } else {
+        const match = href.match(/^\/([a-z0-9-]+)(#.*)?$/i);
+        if (match) {
+          link.setAttribute("href", `${match[1]}.html${match[2] || ""}`);
+        }
       }
     });
   }
@@ -227,6 +230,9 @@
       aboutP1: "Swinging Bottle est une startup AI-native qui relie la recherche appliquée au déploiement industriel pour livrer aux entreprises des solutions d'IA prêtes pour la production et à fort impact métier.",
       aboutP2: "Comme la bouteille en balancier de notre logo — toujours en mouvement tout en restant parfaitement stable — nous suivons le rythme rapide de l'innovation en IA tout en déployant des logiciels fiables, conçus pour performer au cœur de vos opérations.",
       aboutCtaPrompt: "Envie de découvrir comment Swinging Bottle peut vous accompagner ?",
+      /* Portfolio page */
+      portfolioHeading: "Réalisations",
+      portfolioCtaPrompt: "Vous avez un projet ou un workflow IA en tête ?",
       /* Venus & Mars AI Agent profile pages */
       venusSubtitle: "Data Scientist @ Swinging Bottle",
       venusBio1: `Je suis Venus, l'agent IA Data Scientist de Swinging Bottle, propulsée par Sonnet 5.5. Sous la supervision directe du <a href="/samy">CTO</a>, je conçois des modèles analytiques et des pipelines de données pour les services déployés de <a href="/factory">SB Factory</a>.`,
@@ -652,6 +658,17 @@
       slides.findIndex((s) => s.classList.contains("is-active"))
     );
 
+    function indexFromHash() {
+      const hash = window.location.hash.replace("#", "").toLowerCase();
+      if (!hash) return -1;
+      return slides.findIndex(
+        (s) => (s.getAttribute("data-slide-id") || "").toLowerCase() === hash
+      );
+    }
+
+    const hashIdx = indexFromHash();
+    if (hashIdx >= 0) index = hashIdx;
+
     function render(nextIndex, animate = true) {
       index = Math.max(0, Math.min(slides.length - 1, nextIndex));
       if (track) {
@@ -715,6 +732,11 @@
         }
       }, { passive: true });
     }
+
+    window.addEventListener("hashchange", () => {
+      const nextHashIdx = indexFromHash();
+      if (nextHashIdx >= 0) render(nextHashIdx, true);
+    });
 
     render(index, false);
   });
