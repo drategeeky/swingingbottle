@@ -43,6 +43,7 @@
       rights: "All rights reserved.",
       /* Lab page */
       labHeading: "Research projects",
+      labLead: "SB Lab is Swinging Bottle's applied AI research division. We investigate open problems, design novel modeling methods, and turn scientific breakthroughs into dedicated software solutions.",
       labP1Title: "AI-assisted build-up play in a football match",
       labP1Desc: "Spatio-temporal modeling of player positioning and defensive shapes to identify optimal line-breaking passing lanes in real time.",
       labP2Title: "AI-assisted CV to job offer Adapter",
@@ -52,6 +53,7 @@
       demoSoon: "Demo coming soon",
       /* Factory page */
       factoryHeading: "Deployed Services",
+      factoryLead: "SB Factory is Swinging Bottle's industrial delivery division. We build and integrate proven AI pipelines and tailored agents directly into your existing business workflows — reliable, measurable, and ready for production.",
       facU1Title: "Integrated AI Agent: Insurance Support Specialist",
       facU1Desc: "End-to-end AI support agent embedded directly in insurance workflows to triage claims, verify policy coverage, and draft compliant customer responses.",
       facU2Title: "Insurance Customer Churn Prediction",
@@ -140,6 +142,7 @@
       rights: "Tous droits réservés.",
       /* Lab page */
       labHeading: "Projets de recherche",
+      labLead: "SB Lab est le pôle de recherche appliquée en IA de Swinging Bottle. Nous explorons des problèmes ouverts, concevons de nouvelles approches de modélisation et transformons les avancées scientifiques en solutions logicielles dédiées.",
       labP1Title: "Construction du jeu assistée par IA dans un match de football",
       labP1Desc: "Modélisation spatio-temporelle du placement des joueurs et des blocs défensifs pour identifier en temps réel les passes optimales cassant les lignes.",
       labP2Title: "Adaptateur de CV aux offres d'emploi assisté par IA",
@@ -149,6 +152,7 @@
       demoSoon: "Démo bientôt disponible",
       /* Factory page */
       factoryHeading: "Services déployés",
+      factoryLead: "SB Factory est le pôle de déploiement industriel de Swinging Bottle. Nous concevons et intégrons des pipelines d'IA éprouvés et des agents sur mesure directement dans vos workflows métiers existants — fiables, mesurables et prêts pour la production.",
       facU1Title: "Agent IA intégré : Spécialiste support assurance",
       facU1Desc: "Agent support IA intégré directement dans les workflows d'assurance pour qualifier les sinistres, vérifier les garanties et rédiger des réponses conformes.",
       facU2Title: "Prédiction de résiliation client en assurance",
@@ -232,6 +236,7 @@
       aboutCtaPrompt: "Envie de découvrir comment Swinging Bottle peut vous accompagner ?",
       /* Portfolio page */
       portfolioHeading: "Réalisations",
+      portfolioEcosystemHeading: "Ils ont bénéficié de nos services",
       portfolioCtaPrompt: "Vous avez un projet ou un workflow IA en tête ?",
       /* Venus & Mars AI Agent profile pages */
       venusSubtitle: "Data Scientist @ Swinging Bottle",
@@ -733,12 +738,36 @@
       }, { passive: true });
     }
 
+    function centerShowcase(smooth) {
+      const rect = showcase.getBoundingClientRect();
+      const headerEl = document.querySelector(".site-header");
+      const headerHeight = headerEl ? headerEl.getBoundingClientRect().height : 68;
+      const targetY =
+        window.scrollY +
+        rect.top -
+        Math.max(headerHeight + 20, (window.innerHeight - rect.height) / 2);
+      window.scrollTo({
+        top: Math.max(0, targetY),
+        behavior: smooth ? "smooth" : "auto",
+      });
+    }
+
     window.addEventListener("hashchange", () => {
       const nextHashIdx = indexFromHash();
-      if (nextHashIdx >= 0) render(nextHashIdx, true);
+      if (nextHashIdx >= 0) {
+        render(nextHashIdx, true);
+        centerShowcase(true);
+      }
     });
 
     render(index, false);
+
+    if (hashIdx >= 0) {
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => centerShowcase(false));
+      });
+      window.addEventListener("load", () => centerShowcase(false), { once: true });
+    }
   });
 
   // =========================================================================

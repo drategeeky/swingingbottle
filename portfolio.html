@@ -61,68 +61,104 @@
 
   <main class="catalog-page">
     <div class="catalog-container">
-      <section class="catalog-hero">
-        <div class="catalog-hero__eyebrow">SB Portfolio</div>
-        <h1 class="catalog-hero__title" data-i18n="portfolioHeading">Selected Works</h1>
+      <!-- Section 1: Selected Works -->
+      <section class="team-section">
+        <div class="catalog-hero">
+          <div class="catalog-hero__eyebrow">SB Portfolio</div>
+          <h1 class="catalog-hero__title" data-i18n="portfolioHeading">Selected Works</h1>
+        </div>
+
+        <ul class="catalog-list">
+          <li class="catalog-item catalog-item--link">
+            <a class="catalog-item__link" href="/lab#cv-adapter">
+              <div class="catalog-item__body">
+                <div class="catalog-item__header">
+                  <h2 class="catalog-item__title" data-i18n="labP2Title">AI-assisted CV to job offer Adapter</h2>
+                  <span class="portfolio-division">SB Lab</span>
+                </div>
+                <p class="catalog-item__desc" data-i18n="labP2Desc">
+                  Adapts CV to job offer automatically from a detailed work experience.
+                </p>
+              </div>
+            </a>
+          </li>
+
+          <li class="catalog-item catalog-item--link">
+            <a class="catalog-item__link" href="/lab#football-buildup">
+              <div class="catalog-item__body">
+                <div class="catalog-item__header">
+                  <h2 class="catalog-item__title" data-i18n="labP1Title">AI-assisted build-up play in a football match</h2>
+                  <span class="portfolio-division">SB Lab</span>
+                </div>
+                <p class="catalog-item__desc" data-i18n="labP1Desc">
+                  Spatio-temporal modeling of player positioning and defensive shapes to identify optimal line-breaking passing lanes in real time.
+                </p>
+              </div>
+            </a>
+          </li>
+
+          <li class="catalog-item catalog-item--link">
+            <a class="catalog-item__link" href="/factory#insurance-agent">
+              <div class="catalog-item__body">
+                <div class="catalog-item__header">
+                  <h2 class="catalog-item__title" data-i18n="facU1Title">Integrated AI Agent: Insurance Support Specialist</h2>
+                  <span class="portfolio-division">SB Factory</span>
+                </div>
+                <p class="catalog-item__desc" data-i18n="facU1Desc">
+                  End-to-end AI support agent embedded directly in insurance workflows to triage claims, verify policy coverage, and draft compliant customer responses.
+                </p>
+              </div>
+            </a>
+          </li>
+
+          <li class="catalog-item catalog-item--link">
+            <a class="catalog-item__link" href="/factory#insurance-churn">
+              <div class="catalog-item__body">
+                <div class="catalog-item__header">
+                  <h2 class="catalog-item__title" data-i18n="facU2Title">Insurance Customer Churn Prediction</h2>
+                  <span class="portfolio-division">SB Factory</span>
+                </div>
+                <p class="catalog-item__desc" data-i18n="facU2Desc">
+                  Predictive modeling pipeline integrated into insurer CRM and retention workflows to flag at-risk policyholders early and guide proactive retention actions.
+                </p>
+              </div>
+            </a>
+          </li>
+        </ul>
       </section>
 
-      <ul class="catalog-list">
-        <li class="catalog-item catalog-item--link">
-          <a class="catalog-item__link" href="/lab#cv-adapter">
-            <div class="catalog-item__body">
-              <div class="catalog-item__header">
-                <h2 class="catalog-item__title" data-i18n="labP2Title">AI-assisted CV to job offer Adapter</h2>
-                <span class="portfolio-division">SB Lab</span>
-              </div>
-              <p class="catalog-item__desc" data-i18n="labP2Desc">
-                Adapts CV to job offer automatically from a detailed work experience.
-              </p>
-            </div>
-          </a>
-        </li>
+      <!-- Section 2: Organizations we've served -->
+      <section class="team-section">
+        <div class="catalog-hero">
+          <h2 class="catalog-hero__title" data-i18n="portfolioEcosystemHeading">Organizations We've Served</h2>
+        </div>
 
-        <li class="catalog-item catalog-item--link">
-          <a class="catalog-item__link" href="/lab#football-buildup">
-            <div class="catalog-item__body">
-              <div class="catalog-item__header">
-                <h2 class="catalog-item__title" data-i18n="labP1Title">AI-assisted build-up play in a football match</h2>
-                <span class="portfolio-division">SB Lab</span>
-              </div>
-              <p class="catalog-item__desc" data-i18n="labP1Desc">
-                Spatio-temporal modeling of player positioning and defensive shapes to identify optimal line-breaking passing lanes in real time.
-              </p>
-            </div>
+        <div class="logo-strip" aria-label="Organizations we have worked with">
+          <a class="logo-strip__item" href="https://www.foyer.lu/" target="_blank" rel="noopener noreferrer" aria-label="Foyer Group">
+            <img src="assets/logo-foyer.svg" alt="Foyer Group" />
           </a>
-        </li>
 
-        <li class="catalog-item catalog-item--link">
-          <a class="catalog-item__link" href="/factory#insurance-agent">
-            <div class="catalog-item__body">
-              <div class="catalog-item__header">
-                <h2 class="catalog-item__title" data-i18n="facU1Title">Integrated AI Agent: Insurance Support Specialist</h2>
-                <span class="portfolio-division">SB Factory</span>
-              </div>
-              <p class="catalog-item__desc" data-i18n="facU1Desc">
-                End-to-end AI support agent embedded directly in insurance workflows to triage claims, verify policy coverage, and draft compliant customer responses.
-              </p>
-            </div>
+          <a class="logo-strip__item" href="https://www.maif.fr/" target="_blank" rel="noopener noreferrer" aria-label="MAIF">
+            <img src="assets/logo-maif.svg" alt="MAIF" />
           </a>
-        </li>
 
-        <li class="catalog-item catalog-item--link">
-          <a class="catalog-item__link" href="/factory#insurance-churn">
-            <div class="catalog-item__body">
-              <div class="catalog-item__header">
-                <h2 class="catalog-item__title" data-i18n="facU2Title">Insurance Customer Churn Prediction</h2>
-                <span class="portfolio-division">SB Factory</span>
-              </div>
-              <p class="catalog-item__desc" data-i18n="facU2Desc">
-                Predictive modeling pipeline integrated into insurer CRM and retention workflows to flag at-risk policyholders early and guide proactive retention actions.
-              </p>
-            </div>
+          <a class="logo-strip__item" href="https://www.abelio.io/" target="_blank" rel="noopener noreferrer" aria-label="Abelio">
+            <img src="assets/logo-abelio.svg" alt="Abelio" />
           </a>
-        </li>
-      </ul>
+
+          <a class="logo-strip__item" href="https://www.inrae.fr/" target="_blank" rel="noopener noreferrer" aria-label="INRAE">
+            <img src="assets/logo-inrae.svg" alt="INRAE" />
+          </a>
+
+          <a class="logo-strip__item" href="https://wawagon.com/" target="_blank" rel="noopener noreferrer" aria-label="Wawagon">
+            <img src="assets/logo-wawagon.png" alt="Wawagon" />
+          </a>
+
+          <a class="logo-strip__item" href="https://didaskoo.com/" target="_blank" rel="noopener noreferrer" aria-label="Didaskoo">
+            <img src="assets/logo-didaskoo.png" alt="Didaskoo" />
+          </a>
+        </div>
+      </section>
 
       <div class="catalog-cta-bar">
         <p class="catalog-cta-bar__text" data-i18n="portfolioCtaPrompt">
@@ -137,6 +173,6 @@
     <p>&copy; <span id="year">2026</span> Swinging Bottle. <span data-i18n="rights">All rights reserved.</span></p>
   </footer>
 
-  <script src="script.js?v=42"></script>
+  <script src="script.js?v=47"></script>
 </body>
 </html>

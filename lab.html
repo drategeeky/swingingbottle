@@ -61,12 +61,24 @@
 
   <main class="catalog-page">
     <div class="catalog-container">
-      <section class="catalog-hero">
-        <div class="catalog-hero__eyebrow">SB Lab</div>
-        <h1 class="catalog-hero__title" data-i18n="labHeading">Research projects</h1>
+      <!-- Section 1: Overview -->
+      <section class="team-section">
+        <div class="catalog-hero">
+          <div class="catalog-hero__eyebrow">SB Lab</div>
+          <h1 class="catalog-hero__title" data-i18n="projOverview">Overview</h1>
+        </div>
+        <p class="profile-prose catalog-section__prose" data-i18n="labLead">
+          SB Lab is Swinging Bottle's applied AI research division. We investigate open problems, design novel modeling methods, and turn scientific breakthroughs into dedicated software solutions.
+        </p>
       </section>
 
-      <section class="project-showcase" data-showcase aria-label="SB Lab projects showcase">
+      <!-- Section 2: Research projects -->
+      <section class="team-section">
+        <div class="catalog-hero">
+          <h2 class="catalog-hero__title" data-i18n="labHeading">Research projects</h2>
+        </div>
+
+        <section class="project-showcase" data-showcase aria-label="SB Lab projects showcase">
         <button type="button" class="showcase-arrow showcase-arrow--prev is-hidden" data-showcase-prev aria-label="Previous project" disabled>
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M12.5 4.5L7 10L12.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
@@ -120,6 +132,7 @@
         </button>
 
         <span class="showcase-counter" data-showcase-counter aria-live="polite">1 / 2</span>
+        </section>
       </section>
 
       <div class="catalog-cta-bar">
@@ -135,6 +148,6 @@
     <p>&copy; <span id="year">2026</span> Swinging Bottle. <span data-i18n="rights">All rights reserved.</span></p>
   </footer>
 
-  <script src="script.js?v=42"></script>
+  <script src="script.js?v=45"></script>
 </body>
 </html>
