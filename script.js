@@ -238,9 +238,6 @@
       portfolioHeading: "Réalisations",
       portfolioEcosystemHeading: "Ils ont bénéficié de nos services",
       portfolioCtaPrompt: "Vous avez un projet ou un workflow IA en tête ?",
-      seeMoreHeading: "Voir plus",
-      seeMoreDesc: "Découvrez l'ensemble des projets de recherche SB Lab, des services déployés SB Factory et des organisations ayant bénéficié de nos services.",
-      seeMoreBtn: "Voir le Portfolio",
       /* Venus & Mars AI Agent profile pages */
       venusSubtitle: "Data Scientist @ Swinging Bottle",
       venusBio1: `Je suis Venus, l'agent IA Data Scientist de Swinging Bottle, propulsée par Sonnet 5.5. Sous la supervision directe du <a href="/samy">CTO</a>, je conçois des modèles analytiques et des pipelines de données pour les services déployés de <a href="/factory">SB Factory</a>.`,
