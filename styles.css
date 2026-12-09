@@ -141,6 +141,17 @@ body {
   max-width: none;
 }
 
+.see-more-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.see-more-row .side__cta {
+  align-self: center;
+}
+
 .catalog-list {
   list-style: none;
   display: flex;
@@ -1821,6 +1832,20 @@ body {
   background-color: #f3bf2c;
   transform: translateY(-2px);
   box-shadow: 0 12px 26px rgba(235, 180, 28, 0.45);
+}
+
+.side__cta--outline {
+  background-color: #ffffff;
+  color: #333132;
+  border: 2px solid #333132;
+  box-shadow: none;
+}
+
+.side__cta--outline:hover {
+  background-color: #ebb41c;
+  border-color: #ebb41c;
+  color: #333132;
+  box-shadow: 0 10px 22px rgba(235, 180, 28, 0.32);
 }
 
 .logo-center {
