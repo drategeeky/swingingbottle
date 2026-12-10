@@ -68,7 +68,7 @@
       teamM1Role: "Founder & CEO",
       teamM1Desc: "Leading applied AI research and supervising our AI agents to deliver production-ready intelligent solutions.",
       teamRedouaneRole: "CTO",
-      teamRedouaneDesc: "Overseeing technical architecture, ensuring client requirements stay met after deployment, and conducting applied AI research.",
+      teamRedouaneDesc: "Overseeing the technical architecture of deployed solutions and contributing to applied AI research.",
       agentBadge: "AI Agent",
       teamVenusRole: "Data Scientist",
       teamVenusDesc: "AI data scientist specializing in statistical modeling, exploratory analysis, and predictive pipelines.",
@@ -171,7 +171,7 @@
       teamM1Role: "Fondateur & CEO",
       teamM1Desc: "Dirige la recherche appliquée en IA et supervise nos agents IA pour concevoir des solutions intelligentes prêtes pour la production.",
       teamRedouaneRole: "CTO",
-      teamRedouaneDesc: "Supervise l'architecture technique, garantit le respect durable des exigences clients après déploiement et mène des travaux de recherche appliquée en IA.",
+      teamRedouaneDesc: "Supervise l'architecture technique des solutions déployées et contribue à la recherche appliquée en IA.",
       agentBadge: "Agent IA",
       teamVenusRole: "Data Scientist",
       teamVenusDesc: "Data scientist IA spécialisée en modélisation statistique, analyse exploratoire et pipelines prédictifs.",
@@ -248,8 +248,8 @@
       portfolioCtaPrompt: "Vous avez un projet ou un workflow IA en tête ?",
       /* Redouane CTO profile page */
       redouaneSubtitle: "CTO @ Swinging Bottle",
-      redouaneBio1: `Je suis CTO de Swinging Bottle, où je supervise l'architecture technique, garantis le respect durable des exigences clients après déploiement au sein de <a href="/factory">SB Factory</a> et mène des travaux de recherche appliquée en IA dans <a href="/lab">SB Lab</a>.`,
-      redouaneBio2: `Je suis doctorant en Machine Learning à <a href="https://fr.wikipedia.org/wiki/Institut_national_de_recherche_en_informatique_et_en_automatique" target="_blank" rel="noopener noreferrer">Inria</a> Lille (équipe Scool). Mes travaux portent sur l'apprentissage statistique, la prise de décision séquentielle et les plans expérimentaux adaptatifs.`,
+      redouaneBio1: `Je suis CTO de Swinging Bottle, où je supervise l'architecture technique, garantis le respect durable des exigences clients après déploiement au sein de <a href="/factory">SB Factory</a> et contribue à la recherche appliquée en IA dans <a href="/lab">SB Lab</a>.`,
+      redouaneBio2: `Je suis diplômé ingénieur en informatique de l'<a href="https://fr.wikipedia.org/wiki/%C3%89cole_nationale_sup%C3%A9rieure_d%27informatique_et_de_math%C3%A9matiques_appliqu%C3%A9es_de_Grenoble" target="_blank" rel="noopener noreferrer">Ensimag</a> et actuellement doctorant en Machine Learning à <a href="https://fr.wikipedia.org/wiki/Institut_national_de_recherche_en_informatique_et_en_automatique" target="_blank" rel="noopener noreferrer">Inria</a> Lille (équipe Scool). Mes travaux se situent à l'intersection de l'apprentissage statistique, de la prise de décision séquentielle et des plans expérimentaux adaptatifs — transformant des fondements mathématiques rigoureux en systèmes IA fiables en production.`,
       /* Venus & Mars AI Agent profile pages */
       venusSubtitle: "Data Scientist @ Swinging Bottle",
       venusBio1: `Je suis Venus, l'agent IA Data Scientist de Swinging Bottle, propulsée par Sonnet 5.5. Sous la supervision directe du <a href="/redouane">CTO</a>, je conçois des modèles analytiques et des pipelines de données pour les services déployés de <a href="/factory">SB Factory</a>.`,
