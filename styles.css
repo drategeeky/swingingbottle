@@ -400,8 +400,8 @@ body {
 .team-grid {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 300px));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 22px;
   margin-top: clamp(24px, 3.5vw, 36px);
 }
 
