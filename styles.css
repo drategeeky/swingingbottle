@@ -1609,6 +1609,10 @@ body {
   display: block;
 }
 
+.demo-desktop-only {
+  display: none;
+}
+
 .showcase-content {
   display: flex;
   flex-direction: column;
@@ -2357,6 +2361,20 @@ body {
   .showcase-demo {
     min-height: 180px;
     padding: 24px 16px;
+  }
+
+  .showcase-demo > :not(.demo-desktop-only),
+  .project-demo-box > :not(.demo-desktop-only) {
+    display: none;
+  }
+
+  .demo-desktop-only {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 10px;
   }
 
   .split {

@@ -53,6 +53,8 @@
       labCtaPrompt: "Interested in collaborating on applied AI research?",
       demoAvailable: "Demo available",
       demoSoon: "Demo coming soon",
+      demoDesktopOnlyTitle: "Available on desktop only",
+      demoDesktopOnlyDesc: "This interactive demo is available only on the desktop version of the website.",
       /* Factory page */
       factoryHeading: "Deployed Services",
       factoryLead: "SB Factory is Swinging Bottle's industrial delivery division. We build and integrate proven AI pipelines and tailored agents directly into your existing business workflows — reliable, measurable, and ready for production.",
@@ -271,6 +273,8 @@
       projOverview: "Présentation",
       projDemoHeading: "Démo interactive bientôt disponible",
       projDemoSoonDesc: "Une démonstration interactive et une présentation détaillée de ce projet seront publiées ici prochainement.",
+      demoDesktopOnlyTitle: "Disponible uniquement sur ordinateur",
+      demoDesktopOnlyDesc: "Cette démonstration interactive est disponible uniquement sur la version ordinateur du site.",
       labP1Detail1: "Modélisation spatio-temporelle du placement des joueurs et des blocs défensifs pour identifier en temps réel les passes optimales cassant les lignes.",
       labP1Detail2: "Lors des phases de construction, des décisions en une fraction de seconde déterminent si une équipe brise le pressing adverse ou concède le ballon dans une zone dangereuse. Ce projet de recherche analyse les configurations spatiales en temps réel pour évaluer les options de progression et enrichir l'analyse tactique.",
       labP1Card1Title: "Méthodologie",
@@ -329,6 +333,22 @@
       // Ignore storage errors
     }
   }
+
+  // Inject mobile "desktop-only" notice into every demo container before i18n snapshots
+  document.querySelectorAll(".showcase-demo, .project-demo-box").forEach((demoEl) => {
+    if (demoEl.querySelector(".demo-desktop-only")) return;
+    const notice = document.createElement("div");
+    notice.className = "demo-desktop-only";
+    notice.innerHTML = `
+      <svg class="project-demo-box__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="2" y="3" width="20" height="14" rx="2" />
+        <path d="M8 21h8M12 17v4" />
+      </svg>
+      <p class="project-demo-box__title" data-i18n="demoDesktopOnlyTitle">Available on desktop only</p>
+      <p class="project-demo-box__desc" data-i18n="demoDesktopOnlyDesc">This interactive demo is available only on the desktop version of the website.</p>
+    `;
+    demoEl.appendChild(notice);
+  });
 
   // Snapshot original English text/placeholders from the HTML so editing any HTML file directly always works
   document.querySelectorAll("[data-i18n]").forEach((el) => {
