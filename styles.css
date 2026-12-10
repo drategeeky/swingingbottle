@@ -2431,14 +2431,14 @@ body {
   .side__hover {
     position: absolute;
     left: 50%;
-    top: 30%;
+    top: 50%;
     width: 88%;
     gap: 12px;
   }
 
   .side--lab .side__hover,
   .side--factory .side__hover {
-    top: 30%;
+    top: 50%;
   }
 
   .side__text {
