@@ -805,8 +805,8 @@
       help.classList.add("is-peeking");
       hideTimer = window.setTimeout(() => {
         help.classList.remove("is-peeking");
-      }, 3200);
-    }, 550);
+      }, 1800);
+    }, 400);
 
     help.addEventListener("mouseenter", clearPeek, { once: true });
     help.addEventListener("focusin", clearPeek, { once: true });
