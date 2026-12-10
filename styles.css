@@ -151,6 +151,7 @@ body {
   font-weight: 700;
   line-height: 1;
   text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
   transition:
     background-color 0.2s ease,
     border-color 0.2s ease,
@@ -158,7 +159,7 @@ body {
     transform 0.2s ease;
 }
 
-.team-help:focus-within .team-help__trigger,
+.team-help.is-open .team-help__trigger,
 .team-help.is-peeking .team-help__trigger {
   border-color: #ebb41c;
   background-color: #ebb41c;
@@ -195,22 +196,12 @@ body {
     border-color 0.2s ease;
 }
 
-/* Invisible hover bridge across the 12px gap so moving from "?" to the bubble stays open */
-.team-help__tooltip::after {
-  content: "";
-  position: absolute;
-  top: -4px;
-  bottom: -4px;
-  left: 100%;
-  width: 16px;
-}
-
 .team-help__arrow {
   color: #ebb41c;
   transition: transform 0.2s ease;
 }
 
-.team-help:focus-within .team-help__tooltip,
+.team-help.is-open .team-help__tooltip,
 .team-help.is-peeking .team-help__tooltip {
   opacity: 1;
   visibility: visible;
@@ -218,18 +209,30 @@ body {
   transform: translateY(-50%) translateX(0);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .team-help:hover .team-help__trigger {
+@media (hover: hover) and (pointer: fine) and (min-width: 769px) {
+  .team-help:hover .team-help__trigger,
+  .team-help:focus-within .team-help__trigger {
     border-color: #ebb41c;
     background-color: #ebb41c;
     color: #ffffff;
   }
 
-  .team-help:hover .team-help__tooltip {
+  .team-help:hover .team-help__tooltip,
+  .team-help:focus-within .team-help__tooltip {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
     transform: translateY(-50%) translateX(0);
+  }
+
+  /* Invisible hover bridge across the 12px gap so moving from "?" to the bubble stays open */
+  .team-help__tooltip::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    bottom: -4px;
+    left: 100%;
+    width: 16px;
   }
 
   .team-help__tooltip:hover {
@@ -2246,16 +2249,7 @@ body {
     border-radius: 22px;
   }
 
-  .team-help__tooltip::after {
-    left: 0;
-    right: 0;
-    top: -12px;
-    bottom: auto;
-    width: auto;
-    height: 14px;
-  }
-
-  .team-help:focus-within .team-help__tooltip,
+  .team-help.is-open .team-help__tooltip,
   .team-help.is-peeking .team-help__tooltip {
     transform: translateY(0);
   }

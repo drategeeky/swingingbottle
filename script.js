@@ -425,10 +425,22 @@
     menuToggle.setAttribute("aria-expanded", "false");
   }
 
+  const helpWidgets = Array.from(document.querySelectorAll(".team-help"));
+
+  function closeHelpWidgets(except = null) {
+    helpWidgets.forEach((help) => {
+      if (help === except) return;
+      help.classList.remove("is-open");
+      const trigger = help.querySelector(".team-help__trigger");
+      if (trigger) trigger.setAttribute("aria-expanded", "false");
+    });
+  }
+
   if (menuToggle && siteNav) {
     menuToggle.addEventListener("click", (e) => {
       e.stopPropagation();
       closeLangMenu();
+      closeHelpWidgets();
       const willOpen = !siteNav.classList.contains("is-open");
       siteNav.classList.toggle("is-open", willOpen);
       menuToggle.setAttribute("aria-expanded", String(willOpen));
@@ -449,6 +461,7 @@
     langBtn.addEventListener("click", (e) => {
       e.stopPropagation();
       closeMobileNav();
+      closeHelpWidgets();
       const willOpen = !langSwitch.classList.contains("is-open");
       langSwitch.classList.toggle("is-open", willOpen);
       langBtn.setAttribute("aria-expanded", String(willOpen));
@@ -790,28 +803,89 @@
   });
 
   // =========================================================================
-  // Contextual "?" Help Peek on Page Load (index.html, team.html)
+  // Contextual "?" Help (index.html, team.html)
+  // Desktop: brief peek on page load + hover/click
+  // Mobile/touch: no auto-peek; tap "?" to toggle message, tap message to navigate
   // =========================================================================
-  document.querySelectorAll(".team-help").forEach((help) => {
-    let showTimer = null;
-    let hideTimer = null;
+  const mobileHelpQuery = window.matchMedia(
+    "(max-width: 768px), (hover: none), (pointer: coarse)"
+  );
 
-    const clearPeek = () => {
-      if (showTimer) clearTimeout(showTimer);
-      if (hideTimer) clearTimeout(hideTimer);
-      help.classList.remove("is-peeking");
-    };
+  if (helpWidgets.length) {
+    helpWidgets.forEach((help) => {
+      const trigger = help.querySelector(".team-help__trigger");
+      let showTimer = null;
+      let hideTimer = null;
 
-    showTimer = window.setTimeout(() => {
-      help.classList.add("is-peeking");
-      hideTimer = window.setTimeout(() => {
+      const clearPeek = () => {
+        if (showTimer) clearTimeout(showTimer);
+        if (hideTimer) clearTimeout(hideTimer);
+        showTimer = null;
+        hideTimer = null;
         help.classList.remove("is-peeking");
-      }, 1500);
-    }, 300);
+      };
 
-    help.addEventListener("mouseenter", clearPeek, { once: true });
-    help.addEventListener("focusin", clearPeek, { once: true });
-  });
+      if (!mobileHelpQuery.matches) {
+        showTimer = window.setTimeout(() => {
+          if (mobileHelpQuery.matches) return;
+          help.classList.add("is-peeking");
+          hideTimer = window.setTimeout(() => {
+            help.classList.remove("is-peeking");
+          }, 1500);
+        }, 300);
+
+        help.addEventListener("mouseenter", clearPeek, { once: true });
+        help.addEventListener("focusin", clearPeek, { once: true });
+      }
+
+      if (trigger) {
+        trigger.addEventListener("click", (e) => {
+          if (!mobileHelpQuery.matches) return;
+          e.preventDefault();
+          e.stopPropagation();
+          clearPeek();
+          closeLangMenu();
+          closeMobileNav();
+          const willOpen = !help.classList.contains("is-open");
+          closeHelpWidgets(help);
+          help.classList.toggle("is-open", willOpen);
+          trigger.setAttribute("aria-expanded", String(willOpen));
+          if (!willOpen && typeof trigger.blur === "function") {
+            trigger.blur();
+          }
+        });
+      }
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!mobileHelpQuery.matches) return;
+      helpWidgets.forEach((help) => {
+        if (!help.contains(e.target)) {
+          help.classList.remove("is-open");
+          const trigger = help.querySelector(".team-help__trigger");
+          if (trigger) trigger.setAttribute("aria-expanded", "false");
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeHelpWidgets();
+    });
+
+    window.addEventListener("pageshow", () => closeHelpWidgets());
+
+    const handleHelpMediaChange = () => {
+      closeHelpWidgets();
+      if (mobileHelpQuery.matches) {
+        helpWidgets.forEach((help) => help.classList.remove("is-peeking"));
+      }
+    };
+    if (typeof mobileHelpQuery.addEventListener === "function") {
+      mobileHelpQuery.addEventListener("change", handleHelpMediaChange);
+    } else if (typeof mobileHelpQuery.addListener === "function") {
+      mobileHelpQuery.addListener(handleHelpMediaChange);
+    }
+  }
 
   // =========================================================================
   // Swinging Bottle Pendulum Physics (homepage only)
@@ -944,6 +1018,7 @@
     clearActiveSides();
     closeLangMenu();
     closeMobileNav();
+    closeHelpWidgets();
     applyLanguage(getSavedLang());
     if (document.activeElement && typeof document.activeElement.blur === "function") {
       document.activeElement.blur();
@@ -957,7 +1032,8 @@
       clearActiveSides();
       return;
     }
-    if (e.target.closest(".side__cta")) return;
+    if (e.target.closest(".side__cta") || e.target.closest(".team-help")) return;
+    closeHelpWidgets();
     const tappedSide = e.target.closest(".side");
     if (tappedSide) {
       activateSide(tappedSide);
