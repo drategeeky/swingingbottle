@@ -789,6 +789,30 @@
   });
 
   // =========================================================================
+  // Contextual "?" Help Peek on Page Load (index.html, team.html)
+  // =========================================================================
+  document.querySelectorAll(".team-help").forEach((help) => {
+    let showTimer = null;
+    let hideTimer = null;
+
+    const clearPeek = () => {
+      if (showTimer) clearTimeout(showTimer);
+      if (hideTimer) clearTimeout(hideTimer);
+      help.classList.remove("is-peeking");
+    };
+
+    showTimer = window.setTimeout(() => {
+      help.classList.add("is-peeking");
+      hideTimer = window.setTimeout(() => {
+        help.classList.remove("is-peeking");
+      }, 3200);
+    }, 550);
+
+    help.addEventListener("mouseenter", clearPeek, { once: true });
+    help.addEventListener("focusin", clearPeek, { once: true });
+  });
+
+  // =========================================================================
   // Swinging Bottle Pendulum Physics (homepage only)
   // =========================================================================
   const logoCenter = document.getElementById("logoCenter");

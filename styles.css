@@ -158,7 +158,8 @@ body {
     transform 0.2s ease;
 }
 
-.team-help:focus-within .team-help__trigger {
+.team-help:focus-within .team-help__trigger,
+.team-help.is-peeking .team-help__trigger {
   border-color: #ebb41c;
   background-color: #ebb41c;
   color: #ffffff;
@@ -168,7 +169,7 @@ body {
   position: absolute;
   right: calc(100% + 12px);
   top: 50%;
-  transform: translateY(-50%) translateX(6px);
+  transform: translateY(-50%) translateX(18px);
   z-index: 20;
   display: inline-flex;
   align-items: center;
@@ -188,9 +189,9 @@ body {
   visibility: hidden;
   pointer-events: none;
   transition:
-    opacity 0.2s ease,
-    transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 0.2s ease,
+    opacity 0.34s ease,
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.34s ease,
     border-color 0.2s ease;
 }
 
@@ -209,7 +210,8 @@ body {
   transition: transform 0.2s ease;
 }
 
-.team-help:focus-within .team-help__tooltip {
+.team-help:focus-within .team-help__tooltip,
+.team-help.is-peeking .team-help__tooltip {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
@@ -2237,7 +2239,7 @@ body {
   .team-help__tooltip {
     right: 0;
     top: calc(100% + 10px);
-    transform: translateY(-4px);
+    transform: translateY(-10px);
     white-space: normal;
     width: max-content;
     max-width: min(280px, calc(100vw - 40px));
@@ -2252,7 +2254,8 @@ body {
     height: 14px;
   }
 
-  .team-help:focus-within .team-help__tooltip {
+  .team-help:focus-within .team-help__tooltip,
+  .team-help.is-peeking .team-help__tooltip {
     transform: translateY(0);
   }
 
