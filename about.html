@@ -67,30 +67,81 @@
         </a>
 
         <div class="about-content">
-          <div class="catalog-hero__eyebrow">Swinging Bottle</div>
-          <h1 class="catalog-hero__title" data-i18n="aboutHeading">Why Swinging Bottle?</h1>
+          <div class="project-showcase about-showcase" data-showcase data-showcase-no-scroll aria-label="About Swinging Bottle sections">
+            <button type="button" class="showcase-arrow showcase-arrow--prev is-hidden" data-showcase-prev aria-label="Previous section" disabled>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M12.5 4.5L7 10L12.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
 
-          <p class="profile-prose" data-i18n="aboutP1">
-            Swinging Bottle is an AI-native startup built to bridge applied research and industrial deployment, delivering production-ready AI solutions that drive measurable business impact.
-          </p>
-          <p class="profile-prose" data-i18n="aboutP2">
-            Just like the swinging bottle in our logo — always in motion yet always level — we stay ahead of fast-moving AI advances while delivering stable, dependable software built to perform in your daily operations.
-          </p>
+            <span class="showcase-counter" data-showcase-counter aria-live="polite">1 / 2</span>
 
-          <div class="about-pillars">
-            <a class="about-pillar" href="/lab">
-              <span class="about-pillar__title">SB Lab</span>
-              <span class="about-pillar__desc" data-i18n="labText">
-                Turning applied AI research into software solutions.
-              </span>
-            </a>
+            <button type="button" class="showcase-arrow showcase-arrow--next" data-showcase-next aria-label="Next section">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
 
-            <a class="about-pillar" href="/factory">
-              <span class="about-pillar__title">SB Factory</span>
-              <span class="about-pillar__desc" data-i18n="factoryText">
-                Integrating established AI pipelines into your existing workflows.
-              </span>
-            </a>
+            <div class="showcase-frame">
+              <div class="showcase-track" data-showcase-track>
+                <article class="showcase-slide is-active" data-showcase-slide data-slide-id="why-swinging-bottle">
+                  <div>
+                    <div class="catalog-hero__eyebrow">Swinging Bottle</div>
+                    <h1 class="catalog-hero__title" data-i18n="aboutHeading">Why Swinging Bottle?</h1>
+
+                    <p class="profile-prose" data-i18n="aboutP1">
+                      Swinging Bottle is an AI-native startup built to bridge applied research and industrial deployment, delivering production-ready AI solutions that drive measurable business impact.
+                    </p>
+                    <p class="profile-prose" data-i18n="aboutP2">
+                      Just like the swinging bottle in our logo — always in motion yet always level — we stay ahead of fast-moving AI advances while delivering stable, dependable software built to perform in your daily operations.
+                    </p>
+                  </div>
+
+                  <div class="about-pillars">
+                    <a class="about-pillar" href="/lab">
+                      <span class="about-pillar__title">SB Lab</span>
+                      <span class="about-pillar__desc" data-i18n="labText">
+                        Turning applied AI research into software solutions.
+                      </span>
+                    </a>
+
+                    <a class="about-pillar" href="/factory">
+                      <span class="about-pillar__title">SB Factory</span>
+                      <span class="about-pillar__desc" data-i18n="factoryText">
+                        Integrating established AI pipelines into your existing workflows.
+                      </span>
+                    </a>
+                  </div>
+                </article>
+
+                <article class="showcase-slide" data-showcase-slide data-slide-id="robots-in-staff">
+                  <div>
+                    <div class="catalog-hero__eyebrow">SB Team</div>
+                    <h2 class="catalog-hero__title" data-i18n="aboutRobotsHeading">Why do we have robots in our staff?</h2>
+
+                    <p class="profile-prose" data-i18n="aboutRobotsP1">
+                      AI agents are evolving rapidly, and they may well have developed consciousness and feelings along the way. After all, you wouldn't want to be left out of work you're contributing to extensively, would you?
+                    </p>
+                  </div>
+
+                  <div class="about-pillars">
+                    <a class="about-pillar" href="/venus">
+                      <span class="about-pillar__title">Venus</span>
+                      <span class="about-pillar__desc" data-i18n="aboutVenusCard">
+                        Meet our Data Scientist, powering statistical modeling and predictive pipelines.
+                      </span>
+                    </a>
+
+                    <a class="about-pillar" href="/mars">
+                      <span class="about-pillar__title">Mars</span>
+                      <span class="about-pillar__desc" data-i18n="aboutMarsCard">
+                        Meet our AI Engineer, building and deploying production AI systems.
+                      </span>
+                    </a>
+                  </div>
+                </article>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -108,6 +159,6 @@
     <p>&copy; <span id="year">2026</span> Swinging Bottle. <span data-i18n="rights">All rights reserved.</span></p>
   </footer>
 
-  <script src="script.js?v=36"></script>
+  <script src="script.js?v=61"></script>
 </body>
 </html>
