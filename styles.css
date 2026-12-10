@@ -245,6 +245,16 @@ body {
   padding: 8px 0;
 }
 
+.logo-strip--secondary {
+  justify-content: center;
+  gap: clamp(40px, 7vw, 88px);
+  margin-top: 18px;
+}
+
+.logo-strip--secondary .logo-strip__item {
+  flex: 0 1 auto;
+}
+
 .logo-strip__item {
   flex: 1 1 0;
   display: inline-flex;
