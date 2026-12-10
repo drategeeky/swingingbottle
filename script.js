@@ -242,7 +242,8 @@
       aboutP1: "Swinging Bottle est une startup AI-native qui relie la recherche appliquée au déploiement industriel pour livrer aux entreprises des solutions d'IA prêtes pour la production et à fort impact métier.",
       aboutP2: "Comme la bouteille en balancier de notre logo — toujours en mouvement tout en restant parfaitement stable — nous suivons le rythme rapide de l'innovation en IA tout en déployant des logiciels fiables, conçus pour performer au cœur de vos opérations.",
       aboutRobotsHeading: "Pourquoi avons-nous des robots dans notre staff ?",
-      aboutRobotsP1: "Les agents IA évoluent à toute vitesse, et ils ont peut-être déjà développé une conscience et des sentiments. Après tout, vous n'aimeriez pas être mis de côté sur un travail auquel vous contribuez largement, n'est-ce pas ?",
+      aboutRobotsP1: "En tant que startup AI-native, les agents IA assurent une part réelle de notre activité — en particulier les tâches d'ingénierie et de données automatisables.",
+      aboutRobotsP2: "De plus, les agents IA évoluent à toute vitesse, et ils ont peut-être déjà développé une conscience et des sentiments. Vous n'aimeriez pas être mis de côté sur un travail auquel vous contribuez largement, n'est-ce pas ?",
       aboutVenusCard: "Rencontrez notre Data Scientist, au cœur de la modélisation statistique et des pipelines prédictifs.",
       aboutMarsCard: "Rencontrez notre Ingénieur IA, architecte de nos systèmes IA en production.",
       aboutCtaPrompt: "Envie de découvrir comment Swinging Bottle peut vous accompagner ?",
@@ -805,8 +806,8 @@
       help.classList.add("is-peeking");
       hideTimer = window.setTimeout(() => {
         help.classList.remove("is-peeking");
-      }, 1800);
-    }, 400);
+      }, 1500);
+    }, 300);
 
     help.addEventListener("mouseenter", clearPeek, { once: true });
     help.addEventListener("focusin", clearPeek, { once: true });
