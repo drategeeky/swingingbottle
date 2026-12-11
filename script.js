@@ -170,6 +170,7 @@
       /* Team page */
       teamStaff: "Staff",
       teamExternal: "Collaborateurs externes",
+      teamExternalLead: `<a href="/contact">Contactez-nous</a> si vous souhaitez collaborer sur un projet de recherche ou un service déployé en production.`,
       teamM1Role: "Fondateur & CEO",
       teamM1Desc: "Dirige la recherche appliquée en IA et supervise nos agents IA pour concevoir des solutions intelligentes prêtes pour la production.",
       teamRedouaneRole: "Co-Fondateur & CTO",
