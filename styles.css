@@ -426,6 +426,10 @@ body {
   opacity: 0.82;
 }
 
+.logo-strip__item--wide img {
+  max-width: 146px;
+}
+
 .logo-strip__item--wordmark {
   gap: 7px;
 }
@@ -1132,14 +1136,16 @@ body {
   margin-top: 16px;
 }
 
-.profile-prose a {
+.profile-prose a,
+.catalog-hero__lead a {
   color: #ebb41c;
   font-weight: 700;
   text-decoration: none;
   transition: opacity 0.2s ease, text-decoration-color 0.2s ease;
 }
 
-.profile-prose a:hover {
+.profile-prose a:hover,
+.catalog-hero__lead a:hover {
   color: #d49e10;
   text-decoration: underline;
   text-underline-offset: 3px;
