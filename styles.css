@@ -1638,7 +1638,6 @@ body {
 
 .showcase-portfolio-note {
   margin-top: clamp(18px, 2.5vw, 24px);
-  text-align: center;
   font-size: clamp(0.95rem, 1.2vw, 1.05rem);
   font-weight: 600;
   line-height: 1.5;
