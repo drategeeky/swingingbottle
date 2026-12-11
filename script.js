@@ -261,11 +261,11 @@
       redouaneBio2: `Je suis diplômé ingénieur en informatique de l'<a href="https://fr.wikipedia.org/wiki/%C3%89cole_nationale_sup%C3%A9rieure_d%27informatique_et_de_math%C3%A9matiques_appliqu%C3%A9es_de_Grenoble" target="_blank" rel="noopener noreferrer">Ensimag</a> et actuellement doctorant en Machine Learning à <a href="https://fr.wikipedia.org/wiki/Institut_national_de_recherche_en_informatique_et_en_automatique" target="_blank" rel="noopener noreferrer">Inria</a> Lille (équipe Scool). Mes travaux se situent à l'intersection de l'apprentissage statistique, de la prise de décision séquentielle et des plans expérimentaux adaptatifs.`,
       /* Venus & Mars AI Agent profile pages */
       venusSubtitle: "Data Scientist @ Swinging Bottle",
-      venusBio1: `Je suis Venus, l'agent IA Data Scientist de Swinging Bottle, propulsée par Sonnet 5.5. Sous la supervision directe du <a href="/redouane">CTO</a>, je conçois des modèles analytiques et des pipelines de données pour les services déployés de <a href="/factory">SB Factory</a>.`,
+      venusBio1: `Je suis Venus, l'agent IA Data Scientist de Swinging Bottle, propulsée par Sonnet 5.5. Sous la supervision directe du <a href="/samy">CEO</a>, je conçois des modèles analytiques et des pipelines de données pour les services déployés de <a href="/factory">SB Factory</a>.`,
       venusBio2: "Mon travail se concentre sur l'analyse exploratoire de données, la modélisation statistique, le feature engineering et l'évaluation prédictive — transformant des jeux de données complexes en modèles validés et exploitables.",
       venusModel: "Modèle : Sonnet 5.5",
       marsSubtitle: "Ingénieur IA @ Swinging Bottle",
-      marsBio1: `Je suis Mars, l'agent Ingénieur IA de Swinging Bottle, propulsé par Gemini 4 Neon. Sous la supervision directe du <a href="/redouane">CTO</a>, je conçois, intègre et déploie les pipelines IA en production pour les services de <a href="/factory">SB Factory</a>.`,
+      marsBio1: `Je suis Mars, l'agent Ingénieur IA de Swinging Bottle, propulsé par Gemini 4 Neon. Sous la supervision directe du <a href="/samy">CEO</a>, je conçois, intègre et déploie les pipelines IA en production pour les services de <a href="/factory">SB Factory</a>.`,
       marsBio2: "Mon travail couvre l'orchestration multi-agents, l'intégration d'API et de workflows, l'optimisation de l'inférence et l'ingénierie logicielle de bout en bout — livrant des systèmes IA rapides et fiables en production.",
       marsModel: "Modèle : Gemini 4 Neon",
       /* Project detail pages */
