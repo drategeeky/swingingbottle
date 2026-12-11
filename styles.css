@@ -1137,7 +1137,8 @@ body {
 }
 
 .profile-prose a,
-.catalog-hero__lead a {
+.catalog-hero__lead a,
+.showcase-portfolio-note a {
   color: #ebb41c;
   font-weight: 700;
   text-decoration: none;
@@ -1145,7 +1146,8 @@ body {
 }
 
 .profile-prose a:hover,
-.catalog-hero__lead a:hover {
+.catalog-hero__lead a:hover,
+.showcase-portfolio-note a:hover {
   color: #d49e10;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -1632,6 +1634,15 @@ body {
   font-weight: 700;
   letter-spacing: 0.06em;
   color: rgba(51, 49, 50, 0.6);
+}
+
+.showcase-portfolio-note {
+  margin-top: clamp(18px, 2.5vw, 24px);
+  text-align: center;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  font-weight: 600;
+  line-height: 1.5;
+  color: rgba(51, 49, 50, 0.72);
 }
 
 .site-header__right {

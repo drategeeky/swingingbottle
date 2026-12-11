@@ -254,6 +254,7 @@
       portfolioEcosystemHeading: "Écosystèmes connus",
       portfolioEcosystemLead: `Les membres de notre <a href="/team">équipe</a> ont collaboré avec les entités suivantes, y ont travaillé ou y ont fourni des projets et/ou services.`,
       portfolioCtaPrompt: "Vous avez un projet ou un workflow IA en tête ?",
+      seeFullPortfolio: `Découvrez notre <a href="/portfolio">portfolio</a> complet pour voir toutes nos réalisations.`,
       /* Redouane CTO profile page */
       redouaneSubtitle: "Co-Fondateur & CTO @ Swinging Bottle",
       websiteLabel: "Site web",
