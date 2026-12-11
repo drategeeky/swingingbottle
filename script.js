@@ -252,7 +252,7 @@
       /* Portfolio page */
       portfolioHeading: "Réalisations",
       portfolioEcosystemHeading: "Écosystèmes connus",
-      portfolioEcosystemLead: `Les membres de notre <a href="/team">équipe</a> ont collaboré avec les entités suivantes, y ont travaillé ou y ont fourni des services et projets.`,
+      portfolioEcosystemLead: `Les membres de notre <a href="/team">équipe</a> ont collaboré avec les entités suivantes, y ont travaillé ou y ont fourni des projets et/ou services.`,
       portfolioCtaPrompt: "Vous avez un projet ou un workflow IA en tête ?",
       /* Redouane CTO profile page */
       redouaneSubtitle: "Co-Fondateur & CTO @ Swinging Bottle",
