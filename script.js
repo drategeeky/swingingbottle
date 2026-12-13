@@ -60,8 +60,8 @@
       factoryLead: "SB Factory is Swinging Bottle's industrial delivery division. We build and integrate proven AI pipelines and tailored agents directly into your existing business workflows — reliable, measurable, and ready for production.",
       facU1Title: "Integrated AI Agent: Insurance Support Specialist",
       facU1Desc: "End-to-end AI support agent embedded directly in insurance workflows to triage claims, verify policy coverage, and draft compliant customer responses.",
-      facU2Title: "Insurance Customer Churn Prediction",
-      facU2Desc: "Predictive modeling pipeline integrated into insurer CRM and retention workflows to flag at-risk policyholders early and guide proactive retention actions.",
+      facU2Title: "Health Insurance Cost Prediction",
+      facU2Desc: "Predictive modeling pipeline integrated into health insurer underwriting and pricing workflows to forecast individual medical costs and support accurate, transparent risk assessment.",
       factoryCtaPrompt: "Have a workflow ready for production AI?",
       ctaContact: "Get in touch",
       /* Team page */
@@ -163,8 +163,8 @@
       factoryLead: "SB Factory est le pôle de déploiement industriel de Swinging Bottle. Nous concevons et intégrons des pipelines d'IA éprouvés et des agents sur mesure directement dans vos workflows métiers existants — fiables, mesurables et prêts pour la production.",
       facU1Title: "Agent IA intégré : Spécialiste support assurance",
       facU1Desc: "Agent support IA intégré directement dans les workflows d'assurance pour qualifier les sinistres, vérifier les garanties et rédiger des réponses conformes.",
-      facU2Title: "Prédiction de résiliation client en assurance",
-      facU2Desc: "Pipeline de modélisation prédictive intégré aux workflows CRM et de rétention des assureurs pour détecter tôt les assurés à risque et guider des actions de fidélisation proactives.",
+      facU2Title: "Prédiction des coûts d'assurance santé",
+      facU2Desc: "Pipeline de modélisation prédictive intégré aux workflows de souscription et de tarification des assureurs santé pour estimer les dépenses médicales individuelles et soutenir une évaluation précise et transparente des risques.",
       factoryCtaPrompt: "Vous avez un workflow prêt à intégrer l'IA en production ?",
       ctaContact: "Nous contacter",
       /* Team page */
