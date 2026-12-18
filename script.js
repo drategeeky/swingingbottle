@@ -60,6 +60,7 @@
       /* Factory page */
       factoryHeading: "Deployed Services",
       factoryLead: "SB Factory is Swinging Bottle's industrial delivery division. We build and integrate proven AI pipelines and tailored agents directly into your existing business workflows — reliable, measurable, and ready for production.",
+      factoryEmptyLead: `No deployed services yet. <a href="/contact">Contact us</a> to deploy an AI service in your workflows.`,
       facU1Title: "Integrated AI Agent: Insurance Support Specialist",
       facU1Desc: "End-to-end AI support agent embedded directly in insurance workflows to triage claims, verify policy coverage, and draft compliant customer responses.",
       facU2Title: "Health Insurance Cost Prediction",
@@ -165,6 +166,7 @@
       /* Factory page */
       factoryHeading: "Services déployés",
       factoryLead: "SB Factory est le pôle de déploiement industriel de Swinging Bottle. Nous concevons et intégrons des pipelines d'IA éprouvés et des agents sur mesure directement dans vos workflows métiers existants — fiables, mesurables et prêts pour la production.",
+      factoryEmptyLead: `Aucun service déployé pour le moment. <a href="/contact">Contactez-nous</a> pour déployer un service IA dans vos workflows.`,
       facU1Title: "Agent IA intégré : Spécialiste support assurance",
       facU1Desc: "Agent support IA intégré directement dans les workflows d'assurance pour qualifier les sinistres, vérifier les garanties et rédiger des réponses conformes.",
       facU2Title: "Prédiction des coûts d'assurance santé",
