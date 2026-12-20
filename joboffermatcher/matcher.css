@@ -494,6 +494,42 @@
   margin-top: 6px;
 }
 
+.jm-sources-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--jm-surface);
+  border: 1px solid var(--jm-border);
+}
+
+.jm-sources-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.jm-source-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid var(--jm-border);
+  color: var(--jm-ink);
+}
+
+.jm-board-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #eef2ff;
+  border: 1px solid #c7d2fe;
+  color: #3730a3;
+}
+
 /* Buttons */
 .jm-actions-stack {
   display: flex;

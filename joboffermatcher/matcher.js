@@ -43,15 +43,15 @@
   const SEARCH_PRESETS = {
     mlops: {
       jobTitle: "MLOps Engineer",
-      location: "Remote",
+      location: "France",
     },
     platform: {
       jobTitle: "ML Platform Engineer",
-      location: "France",
+      location: "Paris",
     },
     ds: {
       jobTitle: "Senior Data Scientist",
-      location: "Remote",
+      location: "France",
     },
     edge: {
       jobTitle: "Embedded AI & Computer Vision Engineer",
@@ -59,7 +59,7 @@
     },
     llm: {
       jobTitle: "AI Engineer RAG & LLM",
-      location: "Remote",
+      location: "Lyon",
     },
   };
 
@@ -460,7 +460,8 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       jobTitlePlaceholder: "e.g. MLOps Engineer, Senior Data Scientist, AI Engineer",
       quickPresets: "Quick job titles:",
       maxOffersLabel: "Number of most relevant offers",
-      locationLabel: "Location (optional)",
+      locationLabel: "Location in France",
+      sourcesLabel: "Sources (France only):",
       offerTitleLabel: "Job Title (optional)",
       offerCompanyLabel: "Company (optional)",
       offerTextLabel: "Job Offer Description",
@@ -538,7 +539,8 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       jobTitlePlaceholder: "ex. MLOps Engineer, Data Scientist Senior, Ingénieur IA",
       quickPresets: "Postes rapides :",
       maxOffersLabel: "Nombre d'offres les plus pertinentes",
-      locationLabel: "Localisation (optionnelle)",
+      locationLabel: "Localisation en France",
+      sourcesLabel: "Sources (France uniquement) :",
       offerTitleLabel: "Intitulé du poste (optionnel)",
       offerCompanyLabel: "Entreprise (optionnel)",
       offerTextLabel: "Texte de l'offre d'emploi",
@@ -918,7 +920,7 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       endpoint = "/jobs/adapt";
       payload = {
         job_title: jobTitle,
-        location: (document.getElementById("locationInput").value || "").trim(),
+        location: (document.getElementById("locationInput").value || "France").trim(),
         max_offers: requestedOffers,
         include_complementary: includeComp,
         min_rag_score: parseFloat(minRagInput.value) || 0.2,
@@ -1049,6 +1051,11 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
         <div class="jm-detail-badges">
           <span class="jm-rank-pill">#${idx + 1}</span>
           <span class="jm-company-pill">${escapeHtml(spec.company || item.offer.company || "Company")}</span>
+          ${
+            item.offer?.source && !["sample", "manual", "search"].includes(item.offer.source)
+              ? `<span class="jm-board-pill">${escapeHtml(item.offer.source)}</span>`
+              : ""
+          }
           <span class="jm-rag-pill">RAG ${(item.rag_score ?? 0).toFixed(3)}</span>
           ${item.llm_model ? `<span class="jm-model-pill">${escapeHtml(item.llm_model)}</span>` : ""}
           ${

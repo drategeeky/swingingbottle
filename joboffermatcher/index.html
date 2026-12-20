@@ -14,7 +14,7 @@
 
   <!-- Swinging Bottle base styles + Job Offer Matcher workbench styles -->
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="matcher.css?v=2" />
+  <link rel="stylesheet" href="matcher.css?v=3" />
 </head>
 <body class="jm-body">
   <header class="site-header">
@@ -137,8 +137,18 @@
             </div>
 
             <div class="jm-field">
-              <label for="locationInput" data-jm-i18n="locationLabel">Location (optional)</label>
-              <input id="locationInput" type="text" class="jm-input jm-input--sm" value="Remote" placeholder="Remote, France, Toulouse…" />
+              <label for="locationInput" data-jm-i18n="locationLabel">Location in France</label>
+              <input id="locationInput" type="text" class="jm-input jm-input--sm" value="France" placeholder="France, Paris, Toulouse, Lyon…" />
+            </div>
+
+            <div class="jm-sources-strip" aria-label="Allowed job board sources">
+              <span class="jm-presets__label" data-jm-i18n="sourcesLabel">Sources (France only):</span>
+              <div class="jm-sources-badges">
+                <span class="jm-source-tag">Indeed</span>
+                <span class="jm-source-tag">LinkedIn</span>
+                <span class="jm-source-tag">HelloWork</span>
+                <span class="jm-source-tag">Welcome to the Jungle</span>
+              </div>
             </div>
           </div>
 
@@ -341,6 +351,6 @@
   <!-- Toast notification -->
   <div class="jm-toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="matcher.js?v=4"></script>
+  <script src="matcher.js?v=5"></script>
 </body>
 </html>
