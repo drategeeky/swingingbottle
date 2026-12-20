@@ -42,19 +42,23 @@
 
   const SEARCH_PRESETS = {
     mlops: {
-      keywords: "MLOps Engineer, Kubernetes, MLflow, FastAPI, CI/CD",
+      jobTitle: "MLOps Engineer",
       location: "Remote",
     },
     platform: {
-      keywords: "ML Platform Engineer, Airflow, Spark, Feast, Delta Lake",
+      jobTitle: "ML Platform Engineer",
       location: "France",
     },
+    ds: {
+      jobTitle: "Senior Data Scientist",
+      location: "Remote",
+    },
     edge: {
-      keywords: "Computer Vision Engineer, TensorRT, ONNX, PyTorch, Embedded AI",
+      jobTitle: "Embedded AI & Computer Vision Engineer",
       location: "Toulouse",
     },
     llm: {
-      keywords: "AI Engineer, RAG, LangGraph, FastAPI, ChromaDB, vLLM",
+      jobTitle: "AI Engineer RAG & LLM",
       location: "Remote",
     },
   };
@@ -442,7 +446,7 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       navContact: "Contact",
       appTitle: "Job Offer Matcher",
       appSubtitle:
-        "Enter your target keywords and how many of the most relevant job offers to retrieve. Each offer is ranked by hybrid RAG and paired with its strictly grounded adapted CV.",
+        "Enter a job title and how many of the most relevant job offers to retrieve. Each offer is ranked by hybrid RAG and paired with its strictly grounded adapted CV.",
       apiChecking: "Connecting…",
       apiOnline: "API Ready",
       apiOffline: "Waking / Offline",
@@ -452,9 +456,9 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       testConn: "Test Connection",
       modeSearch: "Search Offers",
       modePaste: "Paste Offer",
-      keywordsLabel: "Keywords (comma-separated)",
-      keywordsPlaceholder: "e.g. MLOps, Kubeflow, PyTorch, CI/CD",
-      quickPresets: "Quick presets:",
+      jobTitleLabel: "Job Title",
+      jobTitlePlaceholder: "e.g. MLOps Engineer, Senior Data Scientist, AI Engineer",
+      quickPresets: "Quick job titles:",
       maxOffersLabel: "Number of most relevant offers",
       locationLabel: "Location (optional)",
       offerTitleLabel: "Job Title (optional)",
@@ -474,7 +478,7 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       emptyRunBtn: "Run Live Search Now",
       emptyTitle: "Find the most relevant offers and get a tailored CV for each",
       emptyDesc:
-        "Enter your keywords and the number of most relevant offers on the left. We search live postings via Tavily, rank them against 254 atomic catalog experiences with Gemini embeddings, and generate a zero-invention adapted CV for every matched offer using Groq.",
+        "Enter a job title and the number of most relevant offers on the left. We search live postings via Tavily, rank them against 254 atomic catalog experiences with Gemini embeddings, and generate a zero-invention adapted CV for every matched offer using Groq.",
       step1Title: "Tavily Discovery & JobSpec",
       step1Desc:
         "Searches live job postings, deduplicates by URL & (company, title), and extracts must-have skills, tools, responsibilities, and ATS wording.",
@@ -508,19 +512,19 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       noGaps: "No major gaps detected for this offer.",
       copiedToast: "Tailored CV Markdown copied to clipboard!",
       shortOfferErr: "Please paste at least 30 characters of job description text.",
-      missingKeywordsErr: "Please enter at least one search keyword.",
+      missingJobTitleErr: "Please enter a job title to search.",
       stageSearch: "Searching Tavily, ranking via Gemini RAG & adapting CVs with Groq…",
       stagePaste: "Extracting JobSpec, running Gemini RAG & adapting CV with Groq…",
       stageHint: "First request after Render sleep may take ~25–50s (cold start + embeddings).",
       noResultsMsg:
-        "No offers matched above the minimum RAG threshold. Try broader keywords or lowering the Min RAG filter in Advanced Settings.",
+        "No offers matched above the minimum RAG threshold. Try a broader job title or lowering the Min RAG filter in Advanced Settings.",
     },
     fr: {
       navTeam: "Équipe",
       navContact: "Contact",
       appTitle: "Job Offer Matcher",
       appSubtitle:
-        "Saisissez vos mots-clés et le nombre d'offres les plus pertinentes souhaitées. Chaque offre est classée par RAG hybride et présentée avec son CV adapté sans hallucination.",
+        "Saisissez un intitulé de poste et le nombre d'offres les plus pertinentes souhaitées. Chaque offre est classée par RAG hybride et présentée avec son CV adapté sans hallucination.",
       apiChecking: "Connexion…",
       apiOnline: "API Prête",
       apiOffline: "Réveil / Hors ligne",
@@ -530,9 +534,9 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       testConn: "Tester la connexion",
       modeSearch: "Rechercher",
       modePaste: "Coller une offre",
-      keywordsLabel: "Mots-clés (séparés par virgules)",
-      keywordsPlaceholder: "ex. MLOps, Kubeflow, PyTorch, CI/CD",
-      quickPresets: "Préréglages rapides :",
+      jobTitleLabel: "Intitulé du poste",
+      jobTitlePlaceholder: "ex. MLOps Engineer, Data Scientist Senior, Ingénieur IA",
+      quickPresets: "Postes rapides :",
       maxOffersLabel: "Nombre d'offres les plus pertinentes",
       locationLabel: "Localisation (optionnelle)",
       offerTitleLabel: "Intitulé du poste (optionnel)",
@@ -552,7 +556,7 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       emptyRunBtn: "Lancer une recherche réelle",
       emptyTitle: "Trouvez les offres les plus pertinentes avec un CV adapté pour chacune",
       emptyDesc:
-        "Indiquez vos mots-clés et le nombre d'offres souhaité à gauche. Nous recherchons des offres via Tavily, les classons par pertinence sur 254 bullets atomiques via Gemini Embeddings et générons un CV adapté sans invention pour chaque offre avec Groq.",
+        "Indiquez un intitulé de poste et le nombre d'offres souhaité à gauche. Nous recherchons des offres via Tavily, les classons par pertinence sur 254 bullets atomiques via Gemini Embeddings et générons un CV adapté sans invention pour chaque offre avec Groq.",
       step1Title: "Recherche Tavily & JobSpec",
       step1Desc:
         "Recherche des annonces web, déduplique par URL et (entreprise, titre), puis extrait compétences, outils, missions et wording ATS.",
@@ -586,12 +590,12 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       noGaps: "Aucun écart majeur détecté pour cette offre.",
       copiedToast: "CV adapté (Markdown) copié dans le presse-papiers !",
       shortOfferErr: "Veuillez coller au moins 30 caractères de description d'offre.",
-      missingKeywordsErr: "Veuillez saisir au moins un mot-clé de recherche.",
+      missingJobTitleErr: "Veuillez saisir un intitulé de poste à rechercher.",
       stageSearch: "Recherche Tavily, classement RAG Gemini & adaptation des CV avec Groq…",
       stagePaste: "Extraction JobSpec, RAG Gemini & adaptation du CV avec Groq…",
       stageHint: "La première requête après mise en veille Render peut prendre ~25–50 s.",
       noResultsMsg:
-        "Aucune offre n'a dépassé le seuil RAG minimum. Essayez des mots-clés plus larges ou réduisez le seuil dans Paramètres avancés.",
+        "Aucune offre n'a dépassé le seuil RAG minimum. Essayez un intitulé plus large ou réduisez le seuil dans Paramètres avancés.",
     },
   };
 
@@ -838,7 +842,7 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
     btn.addEventListener("click", () => {
       const p = SEARCH_PRESETS[btn.getAttribute("data-preset")];
       if (!p) return;
-      document.getElementById("keywordsInput").value = p.keywords;
+      document.getElementById("jobTitleInput").value = p.jobTitle;
       document.getElementById("locationInput").value = p.location;
     });
   });
@@ -902,13 +906,9 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
     let stageText = "";
 
     if (currentMode === "search") {
-      const keywords = document
-        .getElementById("keywordsInput")
-        .value.split(",")
-        .map((k) => k.trim())
-        .filter(Boolean);
-      if (!keywords.length) {
-        showError(t("missingKeywordsErr"));
+      const jobTitle = (document.getElementById("jobTitleInput").value || "").trim();
+      if (!jobTitle) {
+        showError(t("missingJobTitleErr"));
         return;
       }
       const requestedOffers = Math.max(
@@ -917,7 +917,7 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       );
       endpoint = "/jobs/adapt";
       payload = {
-        keywords,
+        job_title: jobTitle,
         location: (document.getElementById("locationInput").value || "").trim(),
         max_offers: requestedOffers,
         include_complementary: includeComp,
