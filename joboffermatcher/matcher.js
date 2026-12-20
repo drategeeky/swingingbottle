@@ -460,6 +460,12 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       jobTitlePlaceholder: "e.g. MLOps Engineer, Senior Data Scientist, AI Engineer",
       quickPresets: "Quick job titles:",
       maxOffersLabel: "Number of most relevant offers",
+      timeRangeLabel: "Posted within",
+      timeDay: "< 1 day",
+      timeWeek: "< 1 week",
+      timeMonth: "< 1 month",
+      timeYear: "< 1 year",
+      timeAny: "Any",
       locationLabel: "Location in France",
       sourcesLabel: "Sources (France only):",
       offerTitleLabel: "Job Title (optional)",
@@ -539,6 +545,12 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       jobTitlePlaceholder: "ex. MLOps Engineer, Data Scientist Senior, Ingénieur IA",
       quickPresets: "Postes rapides :",
       maxOffersLabel: "Nombre d'offres les plus pertinentes",
+      timeRangeLabel: "Publiée depuis",
+      timeDay: "< 1 jour",
+      timeWeek: "< 1 sem.",
+      timeMonth: "< 1 mois",
+      timeYear: "< 1 an",
+      timeAny: "Toutes",
       locationLabel: "Localisation en France",
       sourcesLabel: "Sources (France uniquement) :",
       offerTitleLabel: "Intitulé du poste (optionnel)",
@@ -606,6 +618,7 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
   // =========================================================================
   let currentLang = localStorage.getItem("sb-lang") === "fr" ? "fr" : "en";
   let currentMode = "search";
+  let currentTimeRange = "week";
   let currentResponse = null;
   let isSampleMode = false;
   let catalogBulletsById = {};
@@ -864,6 +877,17 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
   });
   maxOffersInput.addEventListener("input", syncQuickNumBtns);
 
+  document.querySelectorAll("[data-time-range]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      currentTimeRange = btn.getAttribute("data-time-range") || "week";
+      document.querySelectorAll("[data-time-range]").forEach((b) => {
+        const active = b.getAttribute("data-time-range") === currentTimeRange;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-checked", String(active));
+      });
+    });
+  });
+
   document.getElementById("fillExampleOfferBtn").addEventListener("click", () => {
     document.getElementById("pasteTitleInput").value = "Senior MLOps Engineer";
     document.getElementById("pasteCompanyInput").value = "AeroCloud AI";
@@ -921,6 +945,7 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       payload = {
         job_title: jobTitle,
         location: (document.getElementById("locationInput").value || "France").trim(),
+        time_range: currentTimeRange,
         max_offers: requestedOffers,
         include_complementary: includeComp,
         min_rag_score: parseFloat(minRagInput.value) || 0.2,

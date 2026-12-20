@@ -14,7 +14,7 @@
 
   <!-- Swinging Bottle base styles + Job Offer Matcher workbench styles -->
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="matcher.css?v=3" />
+  <link rel="stylesheet" href="matcher.css?v=4" />
 </head>
 <body class="jm-body">
   <header class="site-header">
@@ -134,6 +134,17 @@
                 </div>
               </div>
               <input id="maxOffersInput" type="number" min="1" max="10" value="3" class="jm-input jm-input--sm" />
+            </div>
+
+            <div class="jm-field">
+              <label data-jm-i18n="timeRangeLabel">Posted within</label>
+              <div class="jm-time-pills" id="timeRangeGroup" role="radiogroup" aria-label="Posted within">
+                <button type="button" class="jm-time-pill" data-time-range="day" role="radio" aria-checked="false" data-jm-i18n="timeDay">&lt; 1 day</button>
+                <button type="button" class="jm-time-pill is-active" data-time-range="week" role="radio" aria-checked="true" data-jm-i18n="timeWeek">&lt; 1 week</button>
+                <button type="button" class="jm-time-pill" data-time-range="month" role="radio" aria-checked="false" data-jm-i18n="timeMonth">&lt; 1 month</button>
+                <button type="button" class="jm-time-pill" data-time-range="year" role="radio" aria-checked="false" data-jm-i18n="timeYear">&lt; 1 year</button>
+                <button type="button" class="jm-time-pill" data-time-range="any" role="radio" aria-checked="false" data-jm-i18n="timeAny">Any</button>
+              </div>
             </div>
 
             <div class="jm-field">
@@ -351,6 +362,6 @@
   <!-- Toast notification -->
   <div class="jm-toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="matcher.js?v=5"></script>
+  <script src="matcher.js?v=6"></script>
 </body>
 </html>

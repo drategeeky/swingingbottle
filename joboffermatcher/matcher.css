@@ -461,6 +461,39 @@
   color: var(--jm-ink);
 }
 
+.jm-time-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.jm-time-pill {
+  flex: 1 1 auto;
+  border: 1px solid var(--jm-border);
+  background: #ffffff;
+  color: var(--jm-muted);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.jm-time-pill:hover {
+  border-color: var(--jm-gold);
+  color: var(--jm-ink);
+}
+
+.jm-time-pill.is-active {
+  background: var(--jm-gold);
+  border-color: var(--jm-gold);
+  color: var(--jm-ink);
+  font-weight: 700;
+}
+
 .jm-cards-stack {
   display: flex;
   flex-direction: column;
