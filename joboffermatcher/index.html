@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#ffffff" />
   <title>Swinging Bottle Lab — Job Offer Matcher</title>
-  <meta name="description" content="MLOps CV RAG Assistant: discover job offers, retrieve atomic catalog experiences via hybrid vector+tool search, and synthesize strictly grounded tailored CVs." />
+  <meta name="description" content="MLOps CV RAG Assistant: enter keywords and the number of most relevant job offers to discover offers and synthesize strictly grounded adapted CVs." />
   <link rel="icon" type="image/png" href="../assets/favicon.png?v=2" />
   <link rel="apple-touch-icon" href="../assets/favicon.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,7 +14,7 @@
 
   <!-- Swinging Bottle base styles + Job Offer Matcher workbench styles -->
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="matcher.css?v=1" />
+  <link rel="stylesheet" href="matcher.css?v=2" />
 </head>
 <body class="jm-body">
   <header class="site-header">
@@ -71,7 +71,7 @@
         <section class="jm-panel jm-panel--intro">
           <div class="jm-title-row">
             <div>
-              <span class="jm-eyebrow">SB Lab · Hybrid RAG + LLM</span>
+              <span class="jm-eyebrow">SB Lab · Hybrid RAG + Groq</span>
               <h1 class="jm-title" data-jm-i18n="appTitle">Job Offer Matcher</h1>
             </div>
             <span class="jm-status-pill jm-status-pill--checking" id="apiStatusPill" title="Render FastAPI Backend Status">
@@ -80,64 +80,18 @@
             </span>
           </div>
           <p class="jm-subtitle" data-jm-i18n="appSubtitle">
-            Discover MLOps &amp; AI offers or paste a job description to match atomic catalog experiences with hybrid vector+tool RAG and zero-hallucination CV tailoring.
+            Enter your target keywords and how many of the most relevant job offers to retrieve. Each offer is ranked by hybrid RAG and paired with its strictly grounded adapted CV.
           </p>
           <div class="jm-catalog-bar" id="catalogBar" hidden>
             <span id="catalogBarText">254 atomic bullets · 6 experiences</span>
           </div>
         </section>
 
-        <!-- API Connection Settings -->
-        <section class="jm-panel">
-          <details class="jm-details" id="connectionDetails">
-            <summary>
-              <span data-jm-i18n="connSettings">API Connection (Render)</span>
-              <span class="jm-key-badge" id="keyBadge">Key needed</span>
-            </summary>
-            <div class="jm-stack-sm">
-              <div class="jm-field">
-                <label for="apiUrlInput" data-jm-i18n="apiUrlLabel">Backend Base URL</label>
-                <input
-                  id="apiUrlInput"
-                  type="url"
-                  class="jm-input jm-input--sm"
-                  placeholder="https://joboffermatcher.onrender.com"
-                />
-              </div>
-              <div class="jm-field">
-                <label for="apiKeyInput" data-jm-i18n="apiKeyLabel">API Key (x-api-key)</label>
-                <div class="jm-input-secret">
-                  <input
-                    id="apiKeyInput"
-                    type="password"
-                    class="jm-input jm-input--sm"
-                    autocomplete="off"
-                    data-jm-placeholder="apiKeyPlaceholder"
-                    placeholder="Enter API_ACCESS_KEY…"
-                  />
-                  <button type="button" class="jm-secret-toggle" id="toggleKeyBtn" aria-label="Show or hide API key">
-                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                      <path d="M2.5 10s3-5.5 7.5-5.5S17.5 10 17.5 10s-3 5.5-7.5 5.5S2.5 10 2.5 10Z" />
-                      <circle cx="10" cy="10" r="2.2" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-              <div class="jm-conn-actions">
-                <button type="button" class="jm-btn jm-btn--secondary jm-btn--sm" id="testConnBtn" data-jm-i18n="testConn">
-                  Test &amp; Sync Catalog
-                </button>
-                <span class="jm-conn-hint" id="connFeedback"></span>
-              </div>
-            </div>
-          </details>
-        </section>
-
-        <!-- Mode Switcher & Inputs -->
+        <!-- Mode Switcher & Primary Inputs -->
         <section class="jm-panel">
           <div class="jm-tabs" role="tablist" aria-label="Input mode">
             <button type="button" class="jm-tab is-active" role="tab" aria-selected="true" data-mode="search" id="tabSearch" data-jm-i18n="modeSearch">
-              Web Search
+              Search Offers
             </button>
             <button type="button" class="jm-tab" role="tab" aria-selected="false" data-mode="paste" id="tabPaste" data-jm-i18n="modePaste">
               Paste Offer
@@ -168,15 +122,22 @@
               </div>
             </div>
 
-            <div class="jm-grid-2">
-              <div class="jm-field">
-                <label for="locationInput" data-jm-i18n="locationLabel">Location</label>
-                <input id="locationInput" type="text" class="jm-input jm-input--sm" value="Remote" placeholder="Remote, France, Toulouse…" />
+            <div class="jm-field">
+              <div class="jm-label-row">
+                <label for="maxOffersInput" data-jm-i18n="maxOffersLabel">Number of most relevant offers</label>
+                <div class="jm-quick-nums" role="group" aria-label="Quick offer count">
+                  <button type="button" class="jm-num-btn" data-num-offers="1">1</button>
+                  <button type="button" class="jm-num-btn is-active" data-num-offers="3">3</button>
+                  <button type="button" class="jm-num-btn" data-num-offers="5">5</button>
+                  <button type="button" class="jm-num-btn" data-num-offers="8">8</button>
+                </div>
               </div>
-              <div class="jm-field">
-                <label for="maxOffersInput" data-jm-i18n="maxOffersLabel">Max offers</label>
-                <input id="maxOffersInput" type="number" min="1" max="15" value="5" class="jm-input jm-input--sm" />
-              </div>
+              <input id="maxOffersInput" type="number" min="1" max="10" value="3" class="jm-input jm-input--sm" />
+            </div>
+
+            <div class="jm-field">
+              <label for="locationInput" data-jm-i18n="locationLabel">Location (optional)</label>
+              <input id="locationInput" type="text" class="jm-input jm-input--sm" value="Remote" placeholder="Remote, France, Toulouse…" />
             </div>
           </div>
 
@@ -207,9 +168,9 @@
             </div>
           </div>
 
-          <!-- Advanced RAG & LLM Parameters -->
-          <details class="jm-details">
-            <summary data-jm-i18n="pipelineParams">RAG &amp; Tailoring Parameters</summary>
+          <!-- Advanced RAG & API Settings -->
+          <details class="jm-details" id="advancedDetails">
+            <summary data-jm-i18n="pipelineParams">Advanced &amp; API Settings</summary>
             <div class="jm-stack-sm">
               <div class="jm-grid-2">
                 <div class="jm-field">
@@ -227,14 +188,51 @@
               <div class="jm-field">
                 <div class="jm-label-row">
                   <label for="minRagInput" data-jm-i18n="minRagLabel">Min RAG relevance filter</label>
-                  <strong class="jm-val-pill" id="minRagVal">0.25</strong>
+                  <strong class="jm-val-pill" id="minRagVal">0.20</strong>
                 </div>
-                <input id="minRagInput" type="range" min="0" max="0.9" step="0.05" value="0.25" class="jm-range" />
+                <input id="minRagInput" type="range" min="0" max="0.9" step="0.05" value="0.20" class="jm-range" />
               </div>
               <label class="jm-checkbox">
                 <input type="checkbox" id="includeCompCheckbox" checked />
                 <span data-jm-i18n="includeCompLabel">Include [+] complementary catalog bullets</span>
               </label>
+
+              <hr class="jm-divider" />
+
+              <div class="jm-field">
+                <label for="apiUrlInput" data-jm-i18n="apiUrlLabel">Backend URL</label>
+                <input
+                  id="apiUrlInput"
+                  type="url"
+                  class="jm-input jm-input--sm"
+                  placeholder="https://joboffermatcher.onrender.com"
+                />
+              </div>
+              <div class="jm-field">
+                <label for="apiKeyInput" data-jm-i18n="apiKeyLabel">Optional x-api-key</label>
+                <div class="jm-input-secret">
+                  <input
+                    id="apiKeyInput"
+                    type="password"
+                    class="jm-input jm-input--sm"
+                    autocomplete="off"
+                    data-jm-placeholder="apiKeyPlaceholder"
+                    placeholder="Not needed in public mode"
+                  />
+                  <button type="button" class="jm-secret-toggle" id="toggleKeyBtn" aria-label="Show or hide API key">
+                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                      <path d="M2.5 10s3-5.5 7.5-5.5S17.5 10 17.5 10s-3 5.5-7.5 5.5S2.5 10 2.5 10Z" />
+                      <circle cx="10" cy="10" r="2.2" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+              <div class="jm-conn-actions">
+                <button type="button" class="jm-btn jm-btn--secondary jm-btn--sm" id="testConnBtn" data-jm-i18n="testConn">
+                  Test Connection
+                </button>
+                <span class="jm-conn-hint" id="connFeedback"></span>
+              </div>
             </div>
           </details>
 
@@ -245,7 +243,7 @@
                 <circle cx="9" cy="9" r="6" />
                 <path d="M13.5 13.5L17.5 17.5" />
               </svg>
-              <span id="runBtnLabel" data-jm-i18n="runSearchBtn">Search &amp; Tailor CV</span>
+              <span id="runBtnLabel" data-jm-i18n="runSearchBtn">Find Most Relevant Offers &amp; Adapt CVs</span>
             </button>
 
             <button type="button" class="jm-btn jm-btn--secondary jm-btn--full" id="loadSampleBtn">
@@ -272,154 +270,66 @@
     </aside>
 
     <!-- Right Main Workspace -->
-    <section class="jm-main" aria-label="Tailored CV Results Workspace">
-      <div class="jm-main__scroll">
+    <section class="jm-main" aria-label="Matched Offers and Tailored CVs">
+      <div class="jm-main__scroll" id="mainScroll">
         <!-- Empty State -->
         <div class="jm-empty" id="emptyState">
           <div class="jm-empty__hero">
             <span class="jm-eyebrow">Anti-Hallucination CV Adaptation</span>
-            <h2 class="jm-empty__title" data-jm-i18n="emptyTitle">Ground every CV bullet in verified catalog evidence</h2>
+            <h2 class="jm-empty__title" data-jm-i18n="emptyTitle">Find the most relevant offers and get a tailored CV for each</h2>
             <p class="jm-empty__desc" data-jm-i18n="emptyDesc">
-              Connect your Render FastAPI service to search live offers or paste a job description, or load the interactive sample to inspect the hybrid RAG retrieval and source-bullet traceability.
+              Enter your keywords and the number of most relevant offers on the left. We search live postings via Tavily, rank them against 254 atomic catalog experiences with Gemini embeddings, and generate a zero-invention adapted CV for every matched offer using Groq.
             </p>
             <div class="jm-empty__ctas">
-              <button type="button" class="jm-btn jm-btn--primary" id="emptySampleBtn" data-jm-i18n="loadSampleBtn">Load Interactive Sample</button>
-              <button type="button" class="jm-btn jm-btn--secondary" id="emptyPasteBtn" data-jm-i18n="tryPasteBtn">Paste a Job Offer</button>
+              <button type="button" class="jm-btn jm-btn--primary" id="emptyRunBtn" data-jm-i18n="emptyRunBtn">Run Live Search Now</button>
+              <button type="button" class="jm-btn jm-btn--secondary" id="emptySampleBtn" data-jm-i18n="loadSampleBtn">Load Interactive Sample</button>
             </div>
           </div>
 
           <div class="jm-arch-grid">
             <article class="jm-arch-card">
               <span class="jm-arch-card__step">01</span>
-              <h3 data-jm-i18n="step1Title">JobSpec Extraction</h3>
-              <p data-jm-i18n="step1Desc">Deduplicates offers via URL &amp; (company, title) hashes and extracts must-have skills, tools, responsibilities, and exact ATS wording.</p>
+              <h3 data-jm-i18n="step1Title">Tavily Discovery &amp; JobSpec</h3>
+              <p data-jm-i18n="step1Desc">Searches live job postings, deduplicates by URL &amp; (company, title), and extracts must-have skills, tools, responsibilities, and ATS wording.</p>
             </article>
             <article class="jm-arch-card">
               <span class="jm-arch-card__step">02</span>
-              <h3 data-jm-i18n="step2Title">Hybrid Multi-Query RAG</h3>
-              <p data-jm-i18n="step2Desc">Queries an L2-normalized .npz embedding index of 254 atomic catalog bullets with max-similarity scoring plus exact tool overlap bonuses.</p>
+              <h3 data-jm-i18n="step2Title">Gemini Hybrid RAG Ranking</h3>
+              <p data-jm-i18n="step2Desc">Ranks offers by relevance against 254 atomic catalog bullets (gemini-embedding-2-preview + exact tool overlap bonus) to keep only the top N offers.</p>
             </article>
             <article class="jm-arch-card">
               <span class="jm-arch-card__step">03</span>
-              <h3 data-jm-i18n="step3Title">Zero-Invention Synthesis</h3>
-              <p data-jm-i18n="step3Desc">Rewrites concise bullets strictly bound to source IDs, preserves non-interchangeable tools, and surfaces honest missing skill gaps.</p>
+              <h3 data-jm-i18n="step3Title">Groq Zero-Invention CVs</h3>
+              <p data-jm-i18n="step3Desc">Rotates across Groq LLMs to tailor concise, traceable CV bullets bound to source IDs and transparently flags any missing skill gaps.</p>
             </article>
           </div>
         </div>
 
-        <!-- Results Workspace -->
+        <!-- Results Workspace (ALL offers shown with their adapted CVs) -->
         <div class="jm-results" id="resultsWorkspace" hidden>
           <!-- Sample Mode Notice -->
           <div class="jm-sample-banner" id="sampleBanner" hidden>
-            <span data-jm-i18n="sampleBannerText">Viewing interactive sample grounded in real Catalog.txt bullet IDs. Enter your Render API URL &amp; key on the left to run live searches.</span>
+            <span data-jm-i18n="sampleBannerText">Viewing interactive sample grounded in real Catalog.txt bullet IDs. Click "Find Most Relevant Offers &amp; Adapt CVs" on the left to run a live search.</span>
           </div>
 
-          <!-- Offers Selector Strip -->
+          <!-- Summary Header & Quick Jump Strip -->
           <div class="jm-offers-header">
             <div class="jm-offers-meta">
-              <h2 class="jm-section-title" data-jm-i18n="matchedOffersHeading">Matched Offers</h2>
+              <h2 class="jm-section-title" data-jm-i18n="matchedOffersHeading">Most Relevant Offers &amp; Adapted CVs</h2>
               <span class="jm-count-pill" id="offersCountPill">0 offers</span>
               <span class="jm-count-pill jm-count-pill--muted" id="filteredCountPill" hidden>0 filtered</span>
             </div>
           </div>
-          <div class="jm-offers-strip" id="offersStrip" role="listbox" aria-label="Matched job offers"></div>
 
-          <!-- Selected Offer Detail Card -->
-          <article class="jm-detail-card" id="detailCard">
-            <header class="jm-detail-header">
-              <div class="jm-detail-header__info">
-                <div class="jm-detail-badges">
-                  <span class="jm-company-pill" id="detailCompany">Company</span>
-                  <span class="jm-rag-pill" id="detailRagScore">RAG 0.00</span>
-                  <a class="jm-link-pill" id="detailOfferLink" href="#" target="_blank" rel="noopener noreferrer" hidden data-jm-i18n="viewPosting">View posting ↗</a>
-                </div>
-                <h2 class="jm-detail-role" id="detailRole">Target Role</h2>
-              </div>
+          <!-- Quick Jump Cards -->
+          <div class="jm-offers-strip" id="offersStrip" aria-label="Jump to matched offer"></div>
 
-              <div class="jm-gauge-wrap" title="Overall Match Score">
-                <svg class="jm-gauge" viewBox="0 0 88 88" aria-hidden="true">
-                  <circle class="jm-gauge__track" cx="44" cy="44" r="36" />
-                  <circle class="jm-gauge__fill" id="gaugeCircle" cx="44" cy="44" r="36" stroke-dasharray="226.19" stroke-dashoffset="226.19" />
-                </svg>
-                <div class="jm-gauge__text">
-                  <strong id="detailMatchScore">0</strong>
-                  <span>/100</span>
-                </div>
-              </div>
-            </header>
-
-            <!-- Export & Sub-navigation Bar -->
-            <div class="jm-detail-toolbar">
-              <div class="jm-subtabs" role="tablist">
-                <button type="button" class="jm-subtab is-active" data-view="cv" role="tab" aria-selected="true" data-jm-i18n="tabTailoredCv">Tailored CV</button>
-                <button type="button" class="jm-subtab" data-view="spec" role="tab" aria-selected="false" data-jm-i18n="tabJobSpec">JobSpec Analysis</button>
-                <button type="button" class="jm-subtab" data-view="rag" role="tab" aria-selected="false" data-jm-i18n="tabRagEvidence">RAG Evidence</button>
-              </div>
-              <div class="jm-export-group">
-                <button type="button" class="jm-mini-btn" id="copyMdBtn" data-jm-i18n="copyMd">Copy Markdown</button>
-                <button type="button" class="jm-mini-btn" id="exportJsonBtn">JSON</button>
-                <button type="button" class="jm-mini-btn jm-mini-btn--gold" id="printPdfBtn" data-jm-i18n="printPdf">Print / PDF</button>
-              </div>
-            </div>
-
-            <!-- View 1: Tailored CV -->
-            <div id="viewCv" class="jm-subview">
-              <section class="jm-cv-summary">
-                <h3 class="jm-block-label" data-jm-i18n="summaryHeading">Tailored Profile Summary</h3>
-                <p id="detailSummary"></p>
-              </section>
-
-              <section class="jm-cv-bullets">
-                <div class="jm-block-header">
-                  <h3 class="jm-block-label" data-jm-i18n="bulletsHeading">Grounded Experience Bullets</h3>
-                  <span class="jm-block-hint" data-jm-i18n="clickIdHint">Click any source ID to inspect original catalog evidence</span>
-                </div>
-                <div id="adaptedBulletsList" class="jm-bullets-list"></div>
-              </section>
-
-              <section class="jm-cv-gaps">
-                <h3 class="jm-block-label" data-jm-i18n="gapsHeading">Missing Gaps (Zero-Invention Guardrail)</h3>
-                <p class="jm-gaps-note" data-jm-i18n="gapsNote">
-                  Required tools or skills absent from catalog.yaml are never fabricated or substituted—they are listed transparently here.
-                </p>
-                <div id="missingGapsList" class="jm-chips-wrap"></div>
-              </section>
-            </div>
-
-            <!-- View 2: JobSpec Analysis -->
-            <div id="viewSpec" class="jm-subview" hidden>
-              <div class="jm-spec-grid">
-                <section class="jm-spec-box">
-                  <h3 class="jm-block-label" data-jm-i18n="specTools">Detected Tools (Matched vs Missing)</h3>
-                  <div id="specToolsList" class="jm-chips-wrap"></div>
-                </section>
-                <section class="jm-spec-box">
-                  <h3 class="jm-block-label" data-jm-i18n="specWording">Exact Offer Wording (ATS)</h3>
-                  <div id="specWordingList" class="jm-chips-wrap"></div>
-                </section>
-                <section class="jm-spec-box">
-                  <h3 class="jm-block-label" data-jm-i18n="specSkills">Must-Have Skills</h3>
-                  <ul id="specSkillsList" class="jm-plain-list"></ul>
-                </section>
-                <section class="jm-spec-box">
-                  <h3 class="jm-block-label" data-jm-i18n="specResp">Key Responsibilities</h3>
-                  <ul id="specRespList" class="jm-plain-list"></ul>
-                </section>
-              </div>
-            </div>
-
-            <!-- View 3: RAG Evidence -->
-            <div id="viewRag" class="jm-subview" hidden>
-              <p class="jm-gaps-note" data-jm-i18n="ragNote">
-                Top atomic bullets retrieved by multi-query cosine similarity + exact tool overlap bonus (+0.08 per matched tool).
-              </p>
-              <div id="ragEvidenceList" class="jm-rag-list"></div>
-            </div>
-          </article>
+          <!-- All Offer + Adapted CV Cards -->
+          <div class="jm-cards-stack" id="offersCardsContainer"></div>
 
           <!-- Skipped Offers Collapsible -->
           <details class="jm-details jm-skipped-box" id="skippedDetails" hidden>
-            <summary id="skippedSummary">Filtered / Skipped Offers</summary>
+            <summary id="skippedSummary">Filtered / Lower-Relevance Offers</summary>
             <div id="skippedList" class="jm-skipped-list"></div>
           </details>
         </div>
@@ -430,6 +340,6 @@
   <!-- Toast notification -->
   <div class="jm-toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="matcher.js?v=2"></script>
+  <script src="matcher.js?v=3"></script>
 </body>
 </html>

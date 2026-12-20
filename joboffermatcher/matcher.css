@@ -427,6 +427,73 @@
   height: 15px;
 }
 
+.jm-divider {
+  border: none;
+  border-top: 1px solid var(--jm-border);
+  margin: 4px 0;
+}
+
+.jm-quick-nums {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.jm-num-btn {
+  min-width: 26px;
+  height: 24px;
+  border: 1px solid var(--jm-border);
+  background: #ffffff;
+  color: var(--jm-ink);
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.jm-num-btn:hover {
+  border-color: var(--jm-gold);
+}
+
+.jm-num-btn.is-active {
+  background: var(--jm-gold);
+  border-color: var(--jm-gold);
+  color: var(--jm-ink);
+}
+
+.jm-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.jm-rank-pill {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--jm-gold);
+  color: var(--jm-ink);
+}
+
+.jm-model-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--jm-surface);
+  border: 1px solid var(--jm-border);
+  color: var(--jm-muted);
+}
+
+.jm-offer-snippet {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--jm-muted);
+  margin-top: 6px;
+}
+
 /* Buttons */
 .jm-actions-stack {
   display: flex;
@@ -1350,14 +1417,19 @@
     border: none !important;
     box-shadow: none !important;
     padding: 0 !important;
+    page-break-after: always;
   }
 
-  #viewCv {
+  body.is-printing-single .jm-detail-card:not(.is-print-target) {
+    display: none !important;
+  }
+
+  .jm-detail-card .jm-subview--cv {
     display: flex !important;
   }
 
-  #viewSpec,
-  #viewRag {
+  .jm-detail-card .jm-subview--spec,
+  .jm-detail-card .jm-subview--rag {
     display: none !important;
   }
 }
