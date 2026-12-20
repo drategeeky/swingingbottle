@@ -18,7 +18,7 @@
 
   <!-- Swinging Bottle base styles + Solar Prospector workbench styles -->
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="solar.css?v=1" />
+  <link rel="stylesheet" href="solar.css?v=2" />
 </head>
 <body class="sp-body">
   <header class="site-header">
@@ -128,17 +128,23 @@
           </div>
 
           <div class="sp-draw-actions">
+            <button type="button" class="sp-btn sp-btn--secondary" id="drawSquareBtn">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                <rect x="4" y="4" width="12" height="12" rx="1" />
+              </svg>
+              <span data-sp-i18n="drawSquare">Square</span>
+            </button>
+            <button type="button" class="sp-btn sp-btn--secondary" id="drawRectBtn">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                <rect x="2.5" y="5" width="15" height="10" rx="1" />
+              </svg>
+              <span data-sp-i18n="drawRectangle">Rectangle</span>
+            </button>
             <button type="button" class="sp-btn sp-btn--secondary" id="drawPolygonBtn">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
                 <polygon points="4,15 6,5 15,4 16,13" />
               </svg>
               <span data-sp-i18n="drawPolygon">Polygon</span>
-            </button>
-            <button type="button" class="sp-btn sp-btn--secondary" id="drawRectBtn">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
-                <rect x="3.5" y="4.5" width="13" height="11" rx="1" />
-              </svg>
-              <span data-sp-i18n="drawRectangle">Rectangle</span>
             </button>
             <button type="button" class="sp-btn sp-btn--ghost" id="clearZoneBtn" disabled>
               <span data-sp-i18n="clearZone">Clear</span>
@@ -267,15 +273,22 @@
         </div>
       </div>
 
+      <!-- Floating Draw Banner (visible while drawing) -->
+      <div class="sp-draw-banner" id="drawBanner" hidden>
+        <span id="drawBannerText">Click and drag on the map to draw a square</span>
+        <span class="sp-draw-banner__dims" id="drawLiveDims" hidden></span>
+        <button type="button" class="sp-draw-banner__cancel" id="cancelDrawBtn" data-sp-i18n="cancelDraw">Cancel (Esc)</button>
+      </div>
+
       <!-- Empty-state hint overlay on map -->
       <div class="sp-map-hint" id="mapHint">
-        <span data-sp-i18n="mapHint">Pick a demo zone or draw a polygon on the map to launch GPU solar analysis.</span>
+        <span data-sp-i18n="mapHint">Pick a demo zone or draw a square/polygon on the map to launch solar analysis.</span>
       </div>
     </section>
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js" crossorigin=""></script>
-  <script src="solar.js?v=1"></script>
+  <script src="solar.js?v=2"></script>
 </body>
 </html>

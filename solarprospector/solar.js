@@ -62,9 +62,14 @@
       searchPlaceholder: "e.g. Toulouse, Rue de Metz, Lyon…",
       quickZones: "Quick demo zones:",
       zoneLabel: "1. Target Zone (EPSG:4326)",
+      drawSquare: "Square",
       drawPolygon: "Polygon",
       drawRectangle: "Rectangle",
       clearZone: "Clear",
+      cancelDraw: "Cancel (Esc)",
+      drawSquareHint: "Click & drag on the map to draw a square",
+      drawRectHint: "Click & drag on the map to draw a rectangle (Shift = square)",
+      drawPolyHint: "Click corners on the map, then click the first point to finish",
       advancedOptions: "PV & Pipeline Parameters",
       optEfficiency: "Panel efficiency (η)",
       optMinArea: "Min roof area",
@@ -114,9 +119,14 @@
       searchPlaceholder: "ex. Toulouse, Rue de Metz, Lyon…",
       quickZones: "Zones de démo rapides :",
       zoneLabel: "1. Zone cible (EPSG:4326)",
+      drawSquare: "Carré",
       drawPolygon: "Polygone",
       drawRectangle: "Rectangle",
       clearZone: "Effacer",
+      cancelDraw: "Annuler (Échap)",
+      drawSquareHint: "Cliquez-glissez sur la carte pour tracer un carré",
+      drawRectHint: "Cliquez-glissez pour tracer un rectangle (Maj = carré)",
+      drawPolyHint: "Cliquez pour placer les sommets puis fermez sur le premier point",
       advancedOptions: "Paramètres PV & Pipeline",
       optEfficiency: "Rendement panneau (η)",
       optMinArea: "Surface toit min.",
@@ -400,34 +410,173 @@
     hideError();
   }
 
+  const drawBanner = document.getElementById("drawBanner");
+  const drawBannerText = document.getElementById("drawBannerText");
+  const drawLiveDims = document.getElementById("drawLiveDims");
+  const mapContainer = map.getContainer();
+
+  let boxDrawState = null; // { mode: 'square' | 'rect', startLatLng, previewLayer }
+
+  function computeBoxBounds(start, curr, forceSquare) {
+    const dLat = curr.lat - start.lat;
+    const dLng = curr.lng - start.lng;
+    if (!forceSquare) {
+      return L.latLngBounds(start, curr);
+    }
+    // Convert lat/lng delta to meters using local cos(lat) so the drawn box is a true metric square
+    const metersPerDegLat = 111_320;
+    const cosLat = Math.max(0.1, Math.cos((start.lat * Math.PI) / 180));
+    const metersPerDegLng = metersPerDegLat * cosLat;
+
+    const dyM = dLat * metersPerDegLat;
+    const dxM = dLng * metersPerDegLng;
+    const sideM = Math.max(Math.abs(dxM), Math.abs(dyM));
+    const signX = dxM >= 0 ? 1 : -1;
+    const signY = dyM >= 0 ? 1 : -1;
+
+    const endLat = start.lat + (signY * sideM) / metersPerDegLat;
+    const endLng = start.lng + (signX * sideM) / metersPerDegLng;
+    return L.latLngBounds(start, L.latLng(endLat, endLng));
+  }
+
+  function updateLiveBoxDimensions(bounds) {
+    const sw = bounds.getSouthWest();
+    const ne = bounds.getNorthEast();
+    const metersPerDegLat = 111_320;
+    const meanLat = (sw.lat + ne.lat) / 2;
+    const metersPerDegLng = metersPerDegLat * Math.cos((meanLat * Math.PI) / 180);
+    const widthM = Math.abs(ne.lng - sw.lng) * metersPerDegLng;
+    const heightM = Math.abs(ne.lat - sw.lat) * metersPerDegLat;
+    const areaM2 = widthM * heightM;
+
+    drawLiveDims.hidden = false;
+    drawLiveDims.textContent = `${Math.round(widthM)} m × ${Math.round(heightM)} m · ${formatArea(areaM2)}`;
+    drawLiveDims.classList.toggle("is-warn", areaM2 > MAX_ZONE_AREA_M2);
+  }
+
+  function onBoxMouseDown(e) {
+    if (!boxDrawState) return;
+    if (e.originalEvent && e.originalEvent.button !== 0) return;
+
+    // Support both click-drag-release AND click-move-click
+    if (!boxDrawState.startLatLng) {
+      boxDrawState.startLatLng = e.latlng;
+      boxDrawState.startedAt = Date.now();
+      boxDrawState.moved = false;
+      const bounds = L.latLngBounds(e.latlng, e.latlng);
+      boxDrawState.previewLayer = L.rectangle(bounds, drawStyle).addTo(map);
+    } else {
+      // Second click finishes click-move-click mode
+      finishBoxDraw(e.latlng, Boolean(e.originalEvent && e.originalEvent.shiftKey));
+    }
+  }
+
+  function onBoxMouseMove(e) {
+    if (!boxDrawState || !boxDrawState.startLatLng) return;
+    boxDrawState.moved = true;
+    const forceSquare =
+      boxDrawState.mode === "square" || Boolean(e.originalEvent && e.originalEvent.shiftKey);
+    const bounds = computeBoxBounds(boxDrawState.startLatLng, e.latlng, forceSquare);
+    boxDrawState.previewLayer.setBounds(bounds);
+    updateLiveBoxDimensions(bounds);
+  }
+
+  function onBoxMouseUp(e) {
+    if (!boxDrawState || !boxDrawState.startLatLng) return;
+    const draggedEnough =
+      boxDrawState.moved &&
+      map.latLngToContainerPoint(boxDrawState.startLatLng).distanceTo(
+        map.latLngToContainerPoint(e.latlng)
+      ) > 10;
+    if (draggedEnough) {
+      finishBoxDraw(e.latlng, Boolean(e.originalEvent && e.originalEvent.shiftKey));
+    }
+  }
+
+  function finishBoxDraw(endLatLng, shiftHeld) {
+    if (!boxDrawState || !boxDrawState.startLatLng) return;
+    const forceSquare = boxDrawState.mode === "square" || shiftHeld;
+    const bounds = computeBoxBounds(boxDrawState.startLatLng, endLatLng, forceSquare);
+    stopActiveDraw();
+    const finalRect = L.rectangle(bounds, drawStyle);
+    setZoneLayer(finalRect);
+  }
+
+  function startBoxDraw(mode) {
+    const alreadyActive = boxDrawState && boxDrawState.mode === mode;
+    stopActiveDraw();
+    if (alreadyActive) return;
+
+    boxDrawState = { mode, startLatLng: null, previewLayer: null, moved: false };
+    map.dragging.disable();
+    map.doubleClickZoom.disable();
+    mapContainer.classList.add("is-drawing");
+
+    map.on("mousedown", onBoxMouseDown);
+    map.on("mousemove", onBoxMouseMove);
+    map.on("mouseup", onBoxMouseUp);
+
+    document.getElementById(mode === "square" ? "drawSquareBtn" : "drawRectBtn").classList.add("is-active");
+    drawBannerText.textContent = t(mode === "square" ? "drawSquareHint" : "drawRectHint");
+    drawLiveDims.hidden = true;
+    drawBanner.hidden = false;
+    document.getElementById("mapHint").hidden = true;
+  }
+
   function stopActiveDraw() {
+    if (boxDrawState) {
+      if (boxDrawState.previewLayer) {
+        map.removeLayer(boxDrawState.previewLayer);
+      }
+      map.off("mousedown", onBoxMouseDown);
+      map.off("mousemove", onBoxMouseMove);
+      map.off("mouseup", onBoxMouseUp);
+      map.dragging.enable();
+      map.doubleClickZoom.enable();
+      mapContainer.classList.remove("is-drawing");
+      boxDrawState = null;
+    }
     if (activeDrawHandler) {
       activeDrawHandler.disable();
       activeDrawHandler = null;
     }
-    document.getElementById("drawPolygonBtn").classList.remove("is-active");
+    drawBanner.hidden = true;
+    drawLiveDims.hidden = true;
+    document.getElementById("drawSquareBtn").classList.remove("is-active");
     document.getElementById("drawRectBtn").classList.remove("is-active");
+    document.getElementById("drawPolygonBtn").classList.remove("is-active");
   }
 
-  document.getElementById("drawPolygonBtn").addEventListener("click", () => {
-    stopActiveDraw();
-    activeDrawHandler = new L.Draw.Polygon(map, {
-      shapeOptions: drawStyle,
-      allowIntersection: false,
-      showArea: true,
-    });
-    activeDrawHandler.enable();
-    document.getElementById("drawPolygonBtn").classList.add("is-active");
+  document.getElementById("drawSquareBtn").addEventListener("click", () => {
+    startBoxDraw("square");
   });
 
   document.getElementById("drawRectBtn").addEventListener("click", () => {
+    startBoxDraw("rect");
+  });
+
+  document.getElementById("drawPolygonBtn").addEventListener("click", () => {
+    const alreadyPoly = Boolean(activeDrawHandler);
     stopActiveDraw();
-    activeDrawHandler = new L.Draw.Rectangle(map, {
+    if (alreadyPoly) return;
+
+    // showArea MUST be false to avoid Leaflet.Draw 1.0.4's strict-mode `type is not defined` bug
+    activeDrawHandler = new L.Draw.Polygon(map, {
       shapeOptions: drawStyle,
-      showArea: true,
+      allowIntersection: false,
+      showArea: false,
     });
     activeDrawHandler.enable();
-    document.getElementById("drawRectBtn").classList.add("is-active");
+    document.getElementById("drawPolygonBtn").classList.add("is-active");
+    drawBannerText.textContent = t("drawPolyHint");
+    drawLiveDims.hidden = true;
+    drawBanner.hidden = false;
+    document.getElementById("mapHint").hidden = true;
+  });
+
+  document.getElementById("cancelDrawBtn").addEventListener("click", stopActiveDraw);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") stopActiveDraw();
   });
 
   document.getElementById("clearZoneBtn").addEventListener("click", () => {
@@ -441,8 +590,10 @@
   });
 
   map.on(L.Draw.Event.DRAWSTOP, () => {
-    document.getElementById("drawPolygonBtn").classList.remove("is-active");
-    document.getElementById("drawRectBtn").classList.remove("is-active");
+    if (!boxDrawState) {
+      drawBanner.hidden = true;
+      document.getElementById("drawPolygonBtn").classList.remove("is-active");
+    }
   });
 
   // Preset demo zones

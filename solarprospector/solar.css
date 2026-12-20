@@ -286,7 +286,7 @@
 /* Buttons */
 .sp-draw-actions {
   display: grid;
-  grid-template-columns: 1fr 1fr auto;
+  grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
 
@@ -337,10 +337,16 @@
   border-color: var(--sp-border);
 }
 
-.sp-btn--secondary:hover:not(:disabled),
-.sp-btn--secondary.is-active {
+.sp-btn--secondary:hover:not(:disabled) {
   border-color: var(--sp-ink);
   background: var(--sp-surface);
+}
+
+.sp-btn--secondary.is-active {
+  border-color: var(--sp-gold);
+  background: var(--sp-gold-soft);
+  color: #1f1d1e;
+  box-shadow: 0 0 0 2px rgba(235, 180, 28, 0.25);
 }
 
 .sp-btn--ghost {
@@ -735,6 +741,65 @@
   width: 10px;
   height: 10px;
   border-radius: 3px;
+}
+
+.sp-map.is-drawing {
+  cursor: crosshair !important;
+}
+
+.sp-map.is-drawing .leaflet-grab,
+.sp-map.is-drawing .leaflet-interactive {
+  cursor: crosshair !important;
+}
+
+.sp-draw-banner {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 550;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(51, 49, 50, 0.95);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 600;
+  box-shadow: 0 10px 24px -6px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+  max-width: calc(100% - 28px);
+}
+
+.sp-draw-banner__dims {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--sp-gold);
+  color: #1f1d1e;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.sp-draw-banner__dims.is-warn {
+  background: #ef4444;
+  color: #ffffff;
+}
+
+.sp-draw-banner__cancel {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.sp-draw-banner__cancel:hover {
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .sp-map-hint {
