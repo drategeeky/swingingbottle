@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Swinging Bottle Lab — Solar Prospector</title>
+  <meta name="description" content="AI & GPU-accelerated rooftop photovoltaic prospection across France powered by IGN Géoplateforme and Modal." />
+  <link rel="icon" type="image/png" href="../assets/favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet & Leaflet.Draw -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css" crossorigin="" />
+
+  <!-- Swinging Bottle base styles + Solar Prospector workbench styles -->
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="solar.css?v=1" />
+</head>
+<body class="sp-body">
+  <header class="site-header">
+    <a class="site-brand" href="/">
+      <img src="../assets/favicon.png?v=2" alt="Swinging Bottle" class="site-brand__logo" />
+      <span class="site-brand__name">Swinging Bottle</span>
+      <span class="site-brand__page">Solar Prospector</span>
+    </a>
+
+    <div class="site-header__right">
+      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+        <a href="/lab" class="is-active" aria-current="page">Lab</a>
+        <a href="/factory">Factory</a>
+        <a href="/portfolio">Portfolio</a>
+        <a href="/team" data-sp-i18n="navTeam">Team</a>
+        <a href="/contact" data-sp-i18n="navContact">Contact</a>
+        <a href="/about" aria-label="About Swinging Bottle">?</a>
+      </nav>
+
+      <div class="lang-switch" id="langSwitch">
+        <button type="button" class="lang-switch__btn" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Language: English">
+          <span class="lang-switch__flag" id="langFlag">
+            <svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#ffffff" stroke-width="7"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V40 M0,20 H60" stroke="#ffffff" stroke-width="11"/><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="6.5"/></svg>
+          </span>
+          <svg class="lang-switch__arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <div class="lang-switch__menu" role="menu">
+          <button type="button" class="lang-switch__option is-active" role="menuitemradio" aria-checked="true" data-lang-option="en">
+            <span class="lang-switch__flag"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#ffffff" stroke-width="7"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V40 M0,20 H60" stroke="#ffffff" stroke-width="11"/><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="6.5"/></svg></span>
+            <span>English</span>
+          </button>
+          <button type="button" class="lang-switch__option" role="menuitemradio" aria-checked="false" data-lang-option="fr">
+            <span class="lang-switch__flag"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#002395"/><rect x="20" width="20" height="40" fill="#ffffff"/><rect x="40" width="20" height="40" fill="#ED2939"/></svg></span>
+            <span>Français</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="siteNav">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M2.5 4.5H15.5M2.5 9H15.5M2.5 13.5H15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="sp-workspace">
+    <!-- Left Sidebar -->
+    <aside class="sp-sidebar" id="spSidebar" aria-label="Solar Prospector controls and results">
+      <div class="sp-sidebar__scroll">
+        <!-- Intro & API Health -->
+        <section class="sp-panel sp-panel--intro">
+          <div class="sp-title-row">
+            <div>
+              <span class="sp-eyebrow">SB Lab · France IGN + GPU</span>
+              <h1 class="sp-title" data-sp-i18n="appTitle">Solar Prospector</h1>
+            </div>
+            <span class="sp-status-pill sp-status-pill--checking" id="apiStatusPill" title="Modal GPU Backend Status">
+              <span class="sp-status-dot"></span>
+              <span id="apiStatusText" data-sp-i18n="apiChecking">Connecting…</span>
+            </span>
+          </div>
+          <p class="sp-subtitle" data-sp-i18n="appSubtitle">
+            Draw a zone anywhere in France to segment roof planes, subtract obstacles, compute 3D tilt &amp; shading on GPU, and score PV yield.
+          </p>
+        </section>
+
+        <!-- Address Search -->
+        <section class="sp-panel">
+          <label class="sp-label" for="addressInput" data-sp-i18n="searchLabel">Search a French address or city</label>
+          <div class="sp-search-wrap">
+            <input
+              id="addressInput"
+              type="text"
+              class="sp-input"
+              autocomplete="off"
+              data-sp-placeholder="searchPlaceholder"
+              placeholder="e.g. Toulouse, Rue de Metz, Lyon…"
+            />
+            <button type="button" class="sp-icon-btn" id="searchBtn" aria-label="Search">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="9" cy="9" r="6" />
+                <path d="M13.5 13.5L17.5 17.5" />
+              </svg>
+            </button>
+            <ul class="sp-search-results" id="searchResults" hidden></ul>
+          </div>
+
+          <div class="sp-presets">
+            <span class="sp-presets__label" data-sp-i18n="quickZones">Quick demo zones:</span>
+            <div class="sp-presets__chips">
+              <button type="button" class="sp-chip" data-preset="toulouse">Toulouse</button>
+              <button type="button" class="sp-chip" data-preset="lyon">Lyon</button>
+              <button type="button" class="sp-chip" data-preset="bordeaux">Bordeaux</button>
+              <button type="button" class="sp-chip" data-preset="paris">Boulogne (Paris)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Zone Selection & Run -->
+        <section class="sp-panel">
+          <div class="sp-label-row">
+            <span class="sp-label" data-sp-i18n="zoneLabel">1. Target Zone (EPSG:4326)</span>
+            <span class="sp-area-badge" id="zoneAreaBadge" hidden>0 m²</span>
+          </div>
+
+          <div class="sp-draw-actions">
+            <button type="button" class="sp-btn sp-btn--secondary" id="drawPolygonBtn">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                <polygon points="4,15 6,5 15,4 16,13" />
+              </svg>
+              <span data-sp-i18n="drawPolygon">Polygon</span>
+            </button>
+            <button type="button" class="sp-btn sp-btn--secondary" id="drawRectBtn">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round">
+                <rect x="3.5" y="4.5" width="13" height="11" rx="1" />
+              </svg>
+              <span data-sp-i18n="drawRectangle">Rectangle</span>
+            </button>
+            <button type="button" class="sp-btn sp-btn--ghost" id="clearZoneBtn" disabled>
+              <span data-sp-i18n="clearZone">Clear</span>
+            </button>
+          </div>
+
+          <!-- Advanced Settings -->
+          <details class="sp-details">
+            <summary data-sp-i18n="advancedOptions">PV &amp; Pipeline Parameters</summary>
+            <div class="sp-options-grid">
+              <div class="sp-field">
+                <label for="efficiencyInput" data-sp-i18n="optEfficiency">Panel efficiency (η)</label>
+                <div class="sp-input-unit">
+                  <input id="efficiencyInput" type="number" min="12" max="28" step="0.5" value="20" class="sp-input sp-input--sm" />
+                  <span>%</span>
+                </div>
+              </div>
+              <div class="sp-field">
+                <label for="minAreaInput" data-sp-i18n="optMinArea">Min roof area</label>
+                <div class="sp-input-unit">
+                  <input id="minAreaInput" type="number" min="4" max="100" step="1" value="8" class="sp-input sp-input--sm" />
+                  <span>m²</span>
+                </div>
+              </div>
+            </div>
+          </details>
+
+          <button type="button" class="sp-btn sp-btn--primary sp-btn--full" id="analyzeBtn" disabled>
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 2a1 1 0 0 1 1 1v1.5a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 12.5a1 1 0 0 1 1 1V17a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1ZM4.34 4.34a1 1 0 0 1 1.42 0l1.06 1.06a1 1 0 0 1-1.42 1.42L4.34 5.76a1 1 0 0 1 0-1.42Zm8.84 8.84a1 1 0 0 1 1.42 0l1.06 1.06a1 1 0 1 1-1.42 1.42l-1.06-1.06a1 1 0 0 1 0-1.42ZM2 10a1 1 0 0 1 1-1h1.5a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm12.5 0a1 1 0 0 1 1-1H17a1 1 0 1 1 0 2h-1.5a1 1 0 0 1-1-1ZM6.82 13.18a1 1 0 0 1 0 1.42l-1.06 1.06a1 1 0 1 1-1.42-1.42l1.06-1.06a1 1 0 0 1 1.42 0Zm8.84-8.84a1 1 0 0 1 0 1.42l-1.06 1.06a1 1 0 1 1-1.42-1.42l1.06-1.06a1 1 0 0 1 1.42 0ZM10 6.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" />
+            </svg>
+            <span id="analyzeBtnLabel" data-sp-i18n="analyzeBtn">Analyze Solar Potential</span>
+          </button>
+
+          <!-- Progress Card -->
+          <div class="sp-progress" id="progressCard" hidden>
+            <div class="sp-progress__top">
+              <span class="sp-progress__stage" id="progressStage">Queued…</span>
+              <span class="sp-progress__pct" id="progressPct">0%</span>
+            </div>
+            <div class="sp-progress__bar">
+              <div class="sp-progress__fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <p class="sp-progress__msg" id="progressMsg"></p>
+          </div>
+
+          <!-- Error Banner -->
+          <div class="sp-alert sp-alert--error" id="errorBanner" hidden></div>
+        </section>
+
+        <!-- Results Dashboard -->
+        <section class="sp-panel sp-results" id="resultsSection" hidden>
+          <div class="sp-label-row">
+            <span class="sp-label" data-sp-i18n="resultsHeading">2. Prospection Results</span>
+            <div class="sp-export-btns">
+              <button type="button" class="sp-mini-btn" id="exportGeojsonBtn" title="Download GeoJSON">GeoJSON</button>
+              <button type="button" class="sp-mini-btn" id="exportCsvBtn" title="Download CSV">CSV</button>
+            </div>
+          </div>
+
+          <div class="sp-kpi-grid">
+            <div class="sp-kpi sp-kpi--highlight">
+              <span class="sp-kpi__label" data-sp-i18n="kpiYield">Annual Yield</span>
+              <strong class="sp-kpi__value" id="kpiYield">—</strong>
+              <span class="sp-kpi__sub" id="kpiPower">— kWp</span>
+            </div>
+            <div class="sp-kpi">
+              <span class="sp-kpi__label" data-sp-i18n="kpiNetArea">Net Usable Area</span>
+              <strong class="sp-kpi__value" id="kpiNetArea">—</strong>
+              <span class="sp-kpi__sub" id="kpiObstacles">— m² obs.</span>
+            </div>
+            <div class="sp-kpi">
+              <span class="sp-kpi__label" data-sp-i18n="kpiRoofs">Roof Planes</span>
+              <strong class="sp-kpi__value" id="kpiRoofs">—</strong>
+              <span class="sp-kpi__sub" id="kpiHighPot">— high-score</span>
+            </div>
+            <div class="sp-kpi">
+              <span class="sp-kpi__label" data-sp-i18n="kpiCo2">CO₂ Avoided</span>
+              <strong class="sp-kpi__value" id="kpiCo2">—</strong>
+              <span class="sp-kpi__sub" id="kpiAvgScore">Avg —/100</span>
+            </div>
+          </div>
+
+          <div class="sp-meta-strip" id="metaStrip"></div>
+
+          <!-- Score filter -->
+          <div class="sp-filter-row">
+            <label for="scoreFilter" class="sp-filter-label">
+              <span data-sp-i18n="filterMinScore">Min score:</span>
+              <strong id="scoreFilterVal">0</strong>/100
+            </label>
+            <input id="scoreFilter" type="range" min="0" max="95" step="5" value="0" class="sp-range" />
+          </div>
+
+          <!-- Ranked roof list -->
+          <div class="sp-roof-list" id="roofList"></div>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Map Canvas -->
+    <section class="sp-map-wrap" aria-label="Interactive aerial map">
+      <div id="map" class="sp-map"></div>
+
+      <!-- Floating Basemap Switcher -->
+      <div class="sp-map-controls">
+        <div class="sp-basemap-bar" role="group" aria-label="Basemap">
+          <button type="button" class="sp-basemap-btn is-active" data-basemap="ortho" data-sp-i18n="mapOrtho">IGN Ortho 20cm</button>
+          <button type="button" class="sp-basemap-btn" data-basemap="plan" data-sp-i18n="mapPlan">IGN Plan</button>
+          <button type="button" class="sp-basemap-btn" data-basemap="osm">OSM</button>
+        </div>
+        <label class="sp-cadastre-toggle">
+          <input type="checkbox" id="cadastreToggle" />
+          <span data-sp-i18n="mapCadastre">Cadastre</span>
+        </label>
+      </div>
+
+      <!-- Floating Score Legend -->
+      <div class="sp-legend" aria-label="Solar potential score legend">
+        <div class="sp-legend__title" data-sp-i18n="legendTitle">Solar Score (/100)</div>
+        <div class="sp-legend__scale">
+          <span class="sp-legend__item"><i style="background:#16a34a"></i> 80–100</span>
+          <span class="sp-legend__item"><i style="background:#84cc16"></i> 65–79</span>
+          <span class="sp-legend__item"><i style="background:#ebb41c"></i> 45–64</span>
+          <span class="sp-legend__item"><i style="background:#ef4444"></i> 0–44</span>
+        </div>
+      </div>
+
+      <!-- Empty-state hint overlay on map -->
+      <div class="sp-map-hint" id="mapHint">
+        <span data-sp-i18n="mapHint">Pick a demo zone or draw a polygon on the map to launch GPU solar analysis.</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js" crossorigin=""></script>
+  <script src="solar.js?v=1"></script>
+</body>
+</html>
