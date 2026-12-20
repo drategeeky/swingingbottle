@@ -55,6 +55,7 @@
       labCtaPrompt: "Interested in collaborating on applied AI research?",
       demoAvailable: "Demo available",
       demoSoon: "Demo coming soon",
+      tryDemo: "Try Demo",
       demoDesktopOnlyTitle: "Available on desktop only",
       demoDesktopOnlyDesc: "This interactive demo is available only on the desktop version of the website.",
       /* Factory page */
@@ -163,6 +164,7 @@
       labCtaPrompt: "Envie de collaborer sur un projet de recherche appliquée en IA ?",
       demoAvailable: "Démo disponible",
       demoSoon: "Démo bientôt disponible",
+      tryDemo: "Essayer la démo",
       /* Factory page */
       factoryHeading: "Services déployés",
       factoryLead: "SB Factory est le pôle de déploiement industriel de Swinging Bottle. Nous concevons et intégrons des pipelines d'IA éprouvés et des agents sur mesure directement dans vos workflows métiers existants — fiables, mesurables et prêts pour la production.",

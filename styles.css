@@ -1607,6 +1607,40 @@ body {
   overflow: hidden;
 }
 
+.showcase-demo__launch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 440px;
+  padding: 18px 32px;
+  border-radius: 999px;
+  background-color: #ebb41c;
+  color: #333132;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow: 0 10px 26px rgba(235, 180, 28, 0.34);
+  transition:
+    background-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.showcase-demo__launch:hover {
+  background-color: #f3bf2c;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(235, 180, 28, 0.46);
+}
+
+.showcase-demo__play-icon {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
 .showcase-demo iframe,
 .showcase-demo video,
 .showcase-demo img {
