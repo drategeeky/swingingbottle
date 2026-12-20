@@ -365,6 +365,12 @@
   width: 100%;
 }
 
+.sp-area-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
 .sp-area-badge {
   font-size: 0.74rem;
   font-weight: 700;
@@ -377,6 +383,28 @@
 .sp-area-badge--warn {
   background: rgba(220, 38, 38, 0.1);
   color: #b91c1c;
+}
+
+.sp-area-clear {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--sp-border);
+  background: #ffffff;
+  color: var(--sp-muted);
+  font-size: 0.95rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.sp-area-clear:hover {
+  border-color: rgba(220, 38, 38, 0.4);
+  color: var(--sp-red);
+  background: rgba(220, 38, 38, 0.06);
 }
 
 /* Details / Options */

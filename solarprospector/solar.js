@@ -62,14 +62,9 @@
       searchPlaceholder: "e.g. Toulouse, Rue de Metz, Lyon…",
       quickZones: "Quick demo zones:",
       zoneLabel: "1. Target Zone (EPSG:4326)",
-      drawSquare: "Square",
-      drawPolygon: "Polygon",
-      drawRectangle: "Rectangle",
-      clearZone: "Clear",
+      selectZone: "Select",
       cancelDraw: "Cancel (Esc)",
-      drawSquareHint: "Click & drag on the map to draw a square",
-      drawRectHint: "Click & drag on the map to draw a rectangle (Shift = square)",
-      drawPolyHint: "Click corners on the map, then click the first point to finish",
+      selectHint: "Click & drag on the map to select a zone (Shift = square)",
       advancedOptions: "PV & Pipeline Parameters",
       optEfficiency: "Panel efficiency (η)",
       optMinArea: "Min roof area",
@@ -85,7 +80,7 @@
       mapPlan: "IGN Plan",
       mapCadastre: "Cadastre",
       legendTitle: "Solar Score (/100)",
-      mapHint: "Pick a demo zone or draw a polygon on the map to launch GPU solar analysis.",
+      mapHint: "Click Select and drag on the map to choose a zone for solar analysis.",
       stageQueued: "Queued on Modal",
       stageStarting: "Warming GPU worker",
       stageAcquisition: "IGN Géoplateforme",
@@ -119,14 +114,9 @@
       searchPlaceholder: "ex. Toulouse, Rue de Metz, Lyon…",
       quickZones: "Zones de démo rapides :",
       zoneLabel: "1. Zone cible (EPSG:4326)",
-      drawSquare: "Carré",
-      drawPolygon: "Polygone",
-      drawRectangle: "Rectangle",
-      clearZone: "Effacer",
+      selectZone: "Sélectionner",
       cancelDraw: "Annuler (Échap)",
-      drawSquareHint: "Cliquez-glissez sur la carte pour tracer un carré",
-      drawRectHint: "Cliquez-glissez pour tracer un rectangle (Maj = carré)",
-      drawPolyHint: "Cliquez pour placer les sommets puis fermez sur le premier point",
+      selectHint: "Cliquez-glissez sur la carte pour sélectionner une zone (Maj = carré)",
       advancedOptions: "Paramètres PV & Pipeline",
       optEfficiency: "Rendement panneau (η)",
       optMinArea: "Surface toit min.",
@@ -142,7 +132,7 @@
       mapPlan: "Plan IGN",
       mapCadastre: "Cadastre",
       legendTitle: "Score Solaire (/100)",
-      mapHint: "Choisissez une zone démo ou tracez un polygone sur la carte pour lancer l'analyse GPU.",
+      mapHint: "Cliquez sur Sélectionner puis glissez sur la carte pour choisir une zone.",
       stageQueued: "En file sur Modal",
       stageStarting: "Démarrage GPU",
       stageAcquisition: "IGN Géoplateforme",
@@ -333,7 +323,6 @@
     dashArray: "6 5",
   };
 
-  let activeDrawHandler = null;
   let currentPolygonGeoJSON = null;
   let currentZoneAreaM2 = 0;
   let lastResult = null;
@@ -374,13 +363,12 @@
     currentPolygonGeoJSON = layer.toGeoJSON().geometry;
 
     const badge = document.getElementById("zoneAreaBadge");
-    badge.hidden = false;
+    document.getElementById("zoneAreaWrap").hidden = false;
     badge.textContent = formatArea(currentZoneAreaM2);
     const invalid =
       currentZoneAreaM2 > MAX_ZONE_AREA_M2 || currentZoneAreaM2 < MIN_ZONE_AREA_M2;
     badge.classList.toggle("sp-area-badge--warn", invalid);
 
-    document.getElementById("clearZoneBtn").disabled = false;
     document.getElementById("analyzeBtn").disabled = invalid || isRunning;
     document.getElementById("mapHint").hidden = true;
 
@@ -401,8 +389,7 @@
     lastResult = null;
     selectedRoofId = null;
 
-    document.getElementById("zoneAreaBadge").hidden = true;
-    document.getElementById("clearZoneBtn").disabled = true;
+    document.getElementById("zoneAreaWrap").hidden = true;
     document.getElementById("analyzeBtn").disabled = true;
     document.getElementById("resultsSection").hidden = true;
     document.getElementById("progressCard").hidden = true;
@@ -502,12 +489,12 @@
     setZoneLayer(finalRect);
   }
 
-  function startBoxDraw(mode) {
-    const alreadyActive = boxDrawState && boxDrawState.mode === mode;
+  function startBoxDraw() {
+    const alreadyActive = Boolean(boxDrawState);
     stopActiveDraw();
     if (alreadyActive) return;
 
-    boxDrawState = { mode, startLatLng: null, previewLayer: null, moved: false };
+    boxDrawState = { mode: "rect", startLatLng: null, previewLayer: null, moved: false };
     map.dragging.disable();
     map.doubleClickZoom.disable();
     mapContainer.classList.add("is-drawing");
@@ -516,8 +503,8 @@
     map.on("mousemove", onBoxMouseMove);
     map.on("mouseup", onBoxMouseUp);
 
-    document.getElementById(mode === "square" ? "drawSquareBtn" : "drawRectBtn").classList.add("is-active");
-    drawBannerText.textContent = t(mode === "square" ? "drawSquareHint" : "drawRectHint");
+    document.getElementById("selectZoneBtn").classList.add("is-active");
+    drawBannerText.textContent = t("selectHint");
     drawLiveDims.hidden = true;
     drawBanner.hidden = false;
     document.getElementById("mapHint").hidden = true;
@@ -536,42 +523,13 @@
       mapContainer.classList.remove("is-drawing");
       boxDrawState = null;
     }
-    if (activeDrawHandler) {
-      activeDrawHandler.disable();
-      activeDrawHandler = null;
-    }
     drawBanner.hidden = true;
     drawLiveDims.hidden = true;
-    document.getElementById("drawSquareBtn").classList.remove("is-active");
-    document.getElementById("drawRectBtn").classList.remove("is-active");
-    document.getElementById("drawPolygonBtn").classList.remove("is-active");
+    document.getElementById("selectZoneBtn").classList.remove("is-active");
   }
 
-  document.getElementById("drawSquareBtn").addEventListener("click", () => {
-    startBoxDraw("square");
-  });
-
-  document.getElementById("drawRectBtn").addEventListener("click", () => {
-    startBoxDraw("rect");
-  });
-
-  document.getElementById("drawPolygonBtn").addEventListener("click", () => {
-    const alreadyPoly = Boolean(activeDrawHandler);
-    stopActiveDraw();
-    if (alreadyPoly) return;
-
-    // showArea MUST be false to avoid Leaflet.Draw 1.0.4's strict-mode `type is not defined` bug
-    activeDrawHandler = new L.Draw.Polygon(map, {
-      shapeOptions: drawStyle,
-      allowIntersection: false,
-      showArea: false,
-    });
-    activeDrawHandler.enable();
-    document.getElementById("drawPolygonBtn").classList.add("is-active");
-    drawBannerText.textContent = t("drawPolyHint");
-    drawLiveDims.hidden = true;
-    drawBanner.hidden = false;
-    document.getElementById("mapHint").hidden = true;
+  document.getElementById("selectZoneBtn").addEventListener("click", () => {
+    startBoxDraw();
   });
 
   document.getElementById("cancelDrawBtn").addEventListener("click", stopActiveDraw);
@@ -582,18 +540,6 @@
   document.getElementById("clearZoneBtn").addEventListener("click", () => {
     stopActiveDraw();
     clearZone();
-  });
-
-  map.on(L.Draw.Event.CREATED, (e) => {
-    stopActiveDraw();
-    setZoneLayer(e.layer);
-  });
-
-  map.on(L.Draw.Event.DRAWSTOP, () => {
-    if (!boxDrawState) {
-      drawBanner.hidden = true;
-      document.getElementById("drawPolygonBtn").classList.remove("is-active");
-    }
   });
 
   // Preset demo zones
