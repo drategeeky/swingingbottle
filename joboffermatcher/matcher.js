@@ -2,7 +2,7 @@
   // =========================================================================
   // Configuration
   // =========================================================================
-  const DEFAULT_API_BASE = "https://mlops-cv-assistant.onrender.com";
+  const DEFAULT_API_BASE = "https://joboffermatcher.onrender.com";
   const urlParams = new URLSearchParams(window.location.search);
   const STORAGE_API_KEY = "jm-api-url";
   const SESSION_KEY_STORAGE = "jm-x-api-key";
@@ -772,8 +772,12 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
   const apiUrlInput = document.getElementById("apiUrlInput");
   const apiKeyInput = document.getElementById("apiKeyInput");
 
+  const savedApiUrl = localStorage.getItem(STORAGE_API_KEY);
   apiUrlInput.value =
-    urlParams.get("api") || localStorage.getItem(STORAGE_API_KEY) || DEFAULT_API_BASE;
+    urlParams.get("api") ||
+    (savedApiUrl && !savedApiUrl.includes("mlops-cv-assistant.onrender.com")
+      ? savedApiUrl
+      : DEFAULT_API_BASE);
   apiKeyInput.value = sessionStorage.getItem(SESSION_KEY_STORAGE) || "";
 
   function updateKeyBadge() {
