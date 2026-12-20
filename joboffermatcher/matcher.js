@@ -972,11 +972,14 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
     }
 
     setLoading(true, stageText);
+    const ctrl = new AbortController();
+    const reqTimeout = setTimeout(() => ctrl.abort(), 95000);
     try {
       const resp = await fetch(`${getApiBase()}${endpoint}`, {
         method: "POST",
         headers: buildAuthHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify(payload),
+        signal: ctrl.signal,
       });
 
       const body = await resp.json().catch(() => ({}));
@@ -993,8 +996,13 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       }
       renderResponse(body);
     } catch (err) {
-      showError(err.message || "Request failed. The Render backend may be waking up—please retry.");
+      if (err && err.name === "AbortError") {
+        showError("Request timed out after 95s. Please try again with fewer offers.");
+      } else {
+        showError(err.message || "Request failed. The Render backend may be waking up—please retry.");
+      }
     } finally {
+      clearTimeout(reqTimeout);
       setLoading(false);
     }
   }
