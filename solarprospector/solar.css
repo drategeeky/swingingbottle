@@ -589,6 +589,66 @@
   padding-top: 2px;
 }
 
+.sp-type-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-border);
+}
+
+.sp-type-tab {
+  border: none;
+  background: transparent;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--sp-muted);
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.sp-type-tab.is-active {
+  background: #ffffff;
+  color: var(--sp-ink);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.sp-surface-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  flex: none;
+}
+
+.sp-surface-tag--roof {
+  background: rgba(235, 180, 28, 0.16);
+  color: #8a6400;
+}
+
+.sp-surface-tag--parking {
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+
+.sp-roof-card__heading {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
 .sp-filter-label {
   font-size: 0.78rem;
   color: var(--sp-ink);

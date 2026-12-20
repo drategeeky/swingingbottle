@@ -73,9 +73,15 @@
       resultsHeading: "2. Prospection Results",
       kpiYield: "Annual Yield",
       kpiNetArea: "Net Usable Area",
-      kpiRoofs: "Roof Planes",
+      kpiRoofs: "Detected Surfaces",
       kpiCo2: "CO₂ Avoided",
       filterMinScore: "Min score:",
+      filterAll: "All",
+      filterRoofs: "Roofs",
+      filterParkings: "Parkings",
+      typeRoof: "Roof",
+      typeParking: "Parking",
+      surfaceTypeLabel: "Surface Type",
       mapOrtho: "IGN Ortho 20cm",
       mapPlan: "IGN Plan",
       mapCadastre: "Cadastre",
@@ -125,9 +131,15 @@
       resultsHeading: "2. Résultats de Prospection",
       kpiYield: "Production Annuelle",
       kpiNetArea: "Surface Nette Utile",
-      kpiRoofs: "Pans de Toits",
+      kpiRoofs: "Surfaces Détectées",
       kpiCo2: "CO₂ Évité",
       filterMinScore: "Score min. :",
+      filterAll: "Tout",
+      filterRoofs: "Toits",
+      filterParkings: "Parkings",
+      typeRoof: "Toit",
+      typeParking: "Parking",
+      surfaceTypeLabel: "Type de surface",
       mapOrtho: "IGN Ortho 20cm",
       mapPlan: "Plan IGN",
       mapCadastre: "Cadastre",
@@ -328,6 +340,7 @@
   let lastResult = null;
   let roofLayerById = new Map();
   let selectedRoofId = null;
+  let activeTypeFilter = "all";
   let isRunning = false;
 
   // Geodesic polygon area approximation in m² (Shoelace on local equirectangular projection)
@@ -760,21 +773,34 @@
   function styleRoofFeature(feature) {
     const score = feature.properties.potential_score || 0;
     const isSel = feature.properties.roof_id === selectedRoofId;
+    const isParking = feature.properties.surface_type === "parking";
     const color = scoreColor(score);
     return {
-      color: isSel ? "#111111" : color,
-      weight: isSel ? 3.5 : 2,
+      color: isSel ? "#111111" : isParking ? "#1d4ed8" : color,
+      weight: isSel ? 3.5 : isParking ? 2.5 : 2,
+      dashArray: isParking ? "6 4" : null,
       fillColor: color,
-      fillOpacity: isSel ? 0.72 : 0.48,
+      fillOpacity: isSel ? 0.72 : isParking ? 0.42 : 0.48,
     };
+  }
+
+  function surfaceTagHtml(surfaceType) {
+    const isParking = surfaceType === "parking";
+    const cls = isParking ? "sp-surface-tag--parking" : "sp-surface-tag--roof";
+    const label = isParking ? t("typeParking") : t("typeRoof");
+    return `<span class="sp-surface-tag ${cls}">${escapeHtml(label)}</span>`;
   }
 
   function buildPopupHtml(p) {
     const color = scoreColor(p.potential_score);
+    const sType = p.surface_type || "roof";
     return `
       <div class="sp-popup">
         <div class="sp-popup__header">
-          <span class="sp-popup__title">${escapeHtml(p.building_usage || t("roofPlane"))}</span>
+          <div class="sp-roof-card__heading">
+            <span class="sp-popup__title">${escapeHtml(p.building_usage || t("roofPlane"))}</span>
+            ${surfaceTagHtml(sType)}
+          </div>
           <span class="sp-score-badge" style="background:${color}">${p.potential_score}/100</span>
         </div>
         <div class="sp-popup__grid">
@@ -831,8 +857,18 @@
     document.getElementById("kpiObstacles").textContent = `-${Math.round(
       s.total_surface_obstacles_m2
     ).toLocaleString()} m² obs.`;
+    const roofCount =
+      s.roof_count ??
+      collection.features.filter((f) => (f.properties.surface_type || "roof") === "roof").length;
+    const parkingCount =
+      s.parking_count ??
+      collection.features.filter((f) => f.properties.surface_type === "parking").length;
+
     document.getElementById("kpiRoofs").textContent = String(s.roof_planes_detected);
-    document.getElementById("kpiHighPot").textContent = `${s.high_potential_count} ≥ 75/100`;
+    document.getElementById("kpiHighPot").textContent = `${roofCount} ${t("filterRoofs")} · ${parkingCount} ${t("filterParkings")}`;
+    document.getElementById("tabFilterAll").textContent = `${t("filterAll")} (${s.roof_planes_detected})`;
+    document.getElementById("tabFilterRoof").textContent = `${t("filterRoofs")} (${roofCount})`;
+    document.getElementById("tabFilterParking").textContent = `${t("filterParkings")} (${parkingCount})`;
     document.getElementById("kpiCo2").textContent = `${(
       s.total_co2_avoided_kg_year / 1000
     ).toFixed(1)} t/yr`;
@@ -852,9 +888,12 @@
     const minScore = parseInt(document.getElementById("scoreFilter").value, 10) || 0;
     document.getElementById("scoreFilterVal").textContent = String(minScore);
 
-    const filtered = lastResult.features.filter(
-      (f) => (f.properties.potential_score || 0) >= minScore
-    );
+    const filtered = lastResult.features.filter((f) => {
+      const scoreOk = (f.properties.potential_score || 0) >= minScore;
+      const sType = f.properties.surface_type || "roof";
+      const typeOk = activeTypeFilter === "all" || sType === activeTypeFilter;
+      return scoreOk && typeOk;
+    });
 
     roofsLayer.clearLayers();
     roofLayerById.clear();
@@ -870,14 +909,18 @@
 
     filtered.forEach((f, idx) => {
       const p = f.properties;
+      const sType = p.surface_type || "roof";
       const card = document.createElement("div");
       card.className = "sp-roof-card" + (p.roof_id === selectedRoofId ? " is-selected" : "");
       card.dataset.roofId = p.roof_id;
       card.innerHTML = `
         <div class="sp-roof-card__top">
-          <span class="sp-roof-card__title">#${idx + 1} · ${escapeHtml(
+          <div class="sp-roof-card__heading">
+            <span class="sp-roof-card__title">#${idx + 1} · ${escapeHtml(
         p.building_usage || t("roofPlane")
       )}</span>
+            ${surfaceTagHtml(sType)}
+          </div>
           <span class="sp-score-badge" style="background:${scoreColor(p.potential_score)}">${
         p.potential_score
       }/100</span>
@@ -893,6 +936,16 @@
       listEl.appendChild(card);
     });
   }
+
+  document.querySelectorAll("[data-type-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      activeTypeFilter = btn.getAttribute("data-type-filter") || "all";
+      document.querySelectorAll("[data-type-filter]").forEach((b) =>
+        b.classList.toggle("is-active", b === btn)
+      );
+      applyScoreFilter();
+    });
+  });
 
   document.getElementById("scoreFilter").addEventListener("input", applyScoreFilter);
 
@@ -922,6 +975,7 @@
     if (!lastResult) return;
     const cols = [
       "roof_id",
+      "surface_type",
       "building_id",
       "building_usage",
       "potential_score",
