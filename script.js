@@ -211,6 +211,11 @@
       aboutHeading: "Pourquoi Swinging Bottle ?",
       aboutP1: "Swinging Bottle est une startup AI-native qui relie la recherche appliquée au déploiement industriel pour livrer aux entreprises des solutions d'IA prêtes pour la production et à fort impact métier.",
       aboutP2: "Comme la bouteille en balancier de notre logo — toujours en mouvement tout en restant parfaitement stable — nous suivons le rythme rapide de l'innovation en IA tout en déployant des logiciels fiables, conçus pour performer au cœur de vos opérations.",
+      aboutWhoHeading: "Qui sommes-nous ?",
+      aboutWhoP1: "Nous sommes un studio d'IA appliquée dédié à accompagner les organisations dans leur transition écologique grâce à l'intelligence artificielle — en transformant la recherche et les données en outils concrets pour optimiser les ressources, réduire l'impact environnemental et accélérer les technologies propres.",
+      aboutWhoP2: "De la prospection de toitures photovoltaïques par imagerie aérienne à l'optimisation opérationnelle par la donnée, nous concevons des systèmes d'IA pragmatiques et mesurables pour aider les entreprises et les territoires à réussir leur transition écologique.",
+      aboutFounderCard: "Rencontrez notre fondateur, alliant recherche appliquée en IA et déploiement industriel.",
+      aboutPortfolioCard: "Découvrez nos projets et solutions d'IA appliquée, dont la prospection solaire.",
       aboutCtaPrompt: "Envie de découvrir comment Swinging Bottle peut vous accompagner ?",
       /* Portfolio page */
       portfolioHeading: "Réalisations",
@@ -800,7 +805,7 @@
           help.classList.add("is-peeking");
           hideTimer = window.setTimeout(() => {
             help.classList.remove("is-peeking");
-          }, 1500);
+          }, 2000);
         }, 300);
 
         help.addEventListener("mouseenter", clearPeek, { once: true });

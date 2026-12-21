@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <header class="site-header">
@@ -66,31 +66,85 @@
           <img src="assets/logo.png" alt="Swinging Bottle Logo" />
         </a>
 
-        <div class="about-content" id="why-swinging-bottle">
-          <div class="catalog-hero__eyebrow">Swinging Bottle</div>
-          <h1 class="catalog-hero__title" data-i18n="aboutHeading">Why Swinging Bottle?</h1>
+        <div class="about-content">
+          <div class="project-showcase about-showcase" data-showcase data-showcase-no-scroll aria-label="About Swinging Bottle sections">
+            <button type="button" class="showcase-arrow showcase-arrow--prev is-hidden" data-showcase-prev aria-label="Previous section" disabled>
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M12.5 4.5L7 10L12.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
 
-          <p class="profile-prose" data-i18n="aboutP1">
-            Swinging Bottle is an AI-native startup built to bridge applied research and industrial deployment, delivering production-ready AI solutions that drive measurable business impact.
-          </p>
-          <p class="profile-prose" data-i18n="aboutP2">
-            Just like the swinging bottle in our logo — always in motion yet always level — we stay ahead of fast-moving AI advances while delivering stable, dependable software built to perform in your daily operations.
-          </p>
+            <span class="showcase-counter" data-showcase-counter aria-live="polite">1 / 2</span>
 
-          <div class="about-pillars">
-            <a class="about-pillar" href="/lab">
-              <span class="about-pillar__title">SB Lab</span>
-              <span class="about-pillar__desc" data-i18n="labText">
-                Turning applied AI research into software solutions.
-              </span>
-            </a>
+            <button type="button" class="showcase-arrow showcase-arrow--next" data-showcase-next aria-label="Next section">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
 
-            <a class="about-pillar" href="/factory">
-              <span class="about-pillar__title">SB Factory</span>
-              <span class="about-pillar__desc" data-i18n="factoryText">
-                Integrating established AI pipelines into your existing workflows.
-              </span>
-            </a>
+            <div class="showcase-frame">
+              <div class="showcase-track" data-showcase-track>
+                <article class="showcase-slide is-active" data-showcase-slide data-slide-id="why-swinging-bottle">
+                  <div>
+                    <div class="catalog-hero__eyebrow">Swinging Bottle</div>
+                    <h1 class="catalog-hero__title" data-i18n="aboutHeading">Why Swinging Bottle?</h1>
+
+                    <p class="profile-prose" data-i18n="aboutP1">
+                      Swinging Bottle is an AI-native startup built to bridge applied research and industrial deployment, delivering production-ready AI solutions that drive measurable business impact.
+                    </p>
+                    <p class="profile-prose" data-i18n="aboutP2">
+                      Just like the swinging bottle in our logo — always in motion yet always level — we stay ahead of fast-moving AI advances while delivering stable, dependable software built to perform in your daily operations.
+                    </p>
+                  </div>
+
+                  <div class="about-pillars">
+                    <a class="about-pillar" href="/lab">
+                      <span class="about-pillar__title">SB Lab</span>
+                      <span class="about-pillar__desc" data-i18n="labText">
+                        Turning applied AI research into software solutions.
+                      </span>
+                    </a>
+
+                    <a class="about-pillar" href="/factory">
+                      <span class="about-pillar__title">SB Factory</span>
+                      <span class="about-pillar__desc" data-i18n="factoryText">
+                        Integrating established AI pipelines into your existing workflows.
+                      </span>
+                    </a>
+                  </div>
+                </article>
+
+                <article class="showcase-slide" data-showcase-slide data-slide-id="who-are-we">
+                  <div>
+                    <div class="catalog-hero__eyebrow">Swinging Bottle</div>
+                    <h2 class="catalog-hero__title" data-i18n="aboutWhoHeading">Who are we?</h2>
+
+                    <p class="profile-prose" data-i18n="aboutWhoP1">
+                      We are an applied AI studio dedicated to helping organizations navigate the ecological transition using artificial intelligence — turning research and data into concrete tools that optimize resources, reduce environmental impact, and accelerate clean technologies.
+                    </p>
+                    <p class="profile-prose" data-i18n="aboutWhoP2">
+                      From aerial photovoltaic rooftop prospecting to data-driven operational optimization, we build pragmatic, measurable AI systems that empower businesses and territories to move smoothly through the ecological transition.
+                    </p>
+                  </div>
+
+                  <div class="about-pillars">
+                    <a class="about-pillar" href="/founder">
+                      <span class="about-pillar__title" data-i18n="navFounder">Founder</span>
+                      <span class="about-pillar__desc" data-i18n="aboutFounderCard">
+                        Meet our founder, combining applied AI research with industrial execution.
+                      </span>
+                    </a>
+
+                    <a class="about-pillar" href="/portfolio">
+                      <span class="about-pillar__title">Portfolio</span>
+                      <span class="about-pillar__desc" data-i18n="aboutPortfolioCard">
+                        Explore our applied AI projects and solutions, including solar prospecting.
+                      </span>
+                    </a>
+                  </div>
+                </article>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -108,6 +162,6 @@
     <p>&copy; <span id="year">2026</span> Swinging Bottle. <span data-i18n="rights">All rights reserved.</span></p>
   </footer>
 
-  <script src="script.js?v=80"></script>
+  <script src="script.js?v=81"></script>
 </body>
 </html>

@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <header class="site-header">
@@ -111,11 +111,17 @@
     </div>
 
     <div class="team-help landing-help">
-      <a class="team-help__trigger" href="/about#why-swinging-bottle" aria-label="Why Swinging Bottle?">?</a>
-      <a class="team-help__tooltip" href="/about#why-swinging-bottle">
-        <span data-i18n="aboutHeading">Why Swinging Bottle?</span>
-        <span class="team-help__arrow" aria-hidden="true">&rarr;</span>
-      </a>
+      <a class="team-help__trigger" href="/about#why-swinging-bottle" aria-label="About Swinging Bottle">?</a>
+      <div class="team-help__tooltips">
+        <a class="team-help__tooltip" href="/about#why-swinging-bottle">
+          <span data-i18n="aboutHeading">Why Swinging Bottle?</span>
+          <span class="team-help__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="team-help__tooltip" href="/about#who-are-we">
+          <span data-i18n="aboutWhoHeading">Who are we?</span>
+          <span class="team-help__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
     </div>
   </main>
 
@@ -123,6 +129,6 @@
     <p>&copy; <span id="year">2026</span> Swinging Bottle. <span data-i18n="rights">All rights reserved.</span></p>
   </footer>
 
-  <script src="script.js?v=80"></script>
+  <script src="script.js?v=81"></script>
 </body>
 </html>
