@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#ffffff" />
-  <title>Redouane — Swinging Bottle</title>
+  <title>Swinging Bottle Founder</title>
   <link rel="icon" type="image/png" href="assets/favicon.png?v=2" />
   <link rel="apple-touch-icon" href="assets/favicon.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -12,12 +12,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
+<body data-title-key="pageFounder">
   <header class="site-header">
     <a class="site-brand" href="/">
       <img src="assets/favicon.png?v=2" alt="Swinging Bottle" class="site-brand__logo" />
       <span class="site-brand__name">Swinging Bottle</span>
-      <span class="site-brand__page" data-i18n="pageTeam">Team</span>
+      <span class="site-brand__page" data-i18n="pageFounder">Founder</span>
     </a>
 
     <div class="site-header__right">
@@ -25,7 +25,7 @@
         <a href="/lab">Lab</a>
         <a href="/factory">Factory</a>
         <a href="/portfolio">Portfolio</a>
-        <a href="/team" class="is-active" aria-current="page" data-i18n="navTeam">Team</a>
+        <a href="/founder" class="is-active" aria-current="page" data-i18n="navFounder">Founder</a>
         <a href="/contact" data-i18n="navContact">Contact</a>
         <a href="/about" aria-label="About Swinging Bottle">?</a>
       </nav>
@@ -61,16 +61,11 @@
 
   <main class="profile-page">
     <div class="profile-container">
-      <a class="profile-back" href="/team">
-        <span aria-hidden="true">&larr;</span>
-        <span data-i18n="samyBack">Back to Team</span>
-      </a>
-
       <section class="profile-layout">
         <!-- Left column: Photo -->
         <aside class="profile-sidebar">
           <div class="profile-photo-wrap">
-            <img src="assets/redouane.jpg" alt="Portrait of Redouane" class="profile-photo" />
+            <img src="assets/samy.jpeg" alt="Portrait of Samy" class="profile-photo" />
           </div>
         </aside>
 
@@ -79,41 +74,36 @@
           <article class="profile-panel is-active">
             <p class="profile-eyebrow" data-i18n="samyTabAbout">About</p>
             <h1 class="profile-heading">
-              <span>Redouane</span>
+              <span>Samy</span>
+              <span class="team-card__badge">Ph. D.</span>
             </h1>
-            <p class="profile-subtitle" data-i18n="redouaneSubtitle">Co-Founder @ Swinging Bottle</p>
+            <p class="profile-subtitle" data-i18n="samySubtitle">Founder, CEO &amp; CTO @ Swinging Bottle</p>
 
-            <p class="profile-prose" data-i18n-html="redouaneBio1">
-              I am a Co-Founder of Swinging Bottle, focused on prospecting growth opportunities — identifying new business avenues, strategic partnerships, and collaborations to expand the reach of <a href="/lab">SB Lab</a> and <a href="/factory">SB Factory</a>.
+            <p class="profile-prose" data-i18n-html="samyBio1">
+              I am the Founder, CEO &amp; CTO of Swinging Bottle, where I lead strategic direction, operations, applied AI research, technical architecture, and production delivery across <a href="/lab">SB Lab</a> and <a href="/factory">SB Factory</a>.
             </p>
-            <p class="profile-prose" data-i18n-html="redouaneBio2">
-              I hold an M.Sc. in Computer Science from <a href="https://en.wikipedia.org/wiki/%C3%89cole_nationale_sup%C3%A9rieure_d%27informatique_et_de_math%C3%A9matiques_appliqu%C3%A9es_de_Grenoble" target="_blank" rel="noopener noreferrer">Ensimag</a> and am currently pursuing a Ph.D. in Machine Learning at <a href="https://en.wikipedia.org/wiki/Inria" target="_blank" rel="noopener noreferrer">Inria</a> Lille (Scool team). My work sits at the intersection of statistical learning, sequential decision-making, and adaptive experimental design.
+            <p class="profile-prose" data-i18n-html="samyBio2">
+              I hold an M.Sc. in Computer Science from <a href="https://en.wikipedia.org/wiki/%C3%89cole_nationale_sup%C3%A9rieure_d%27informatique_et_de_math%C3%A9matiques_appliqu%C3%A9es_de_Grenoble" target="_blank" rel="noopener noreferrer">Ensimag</a> and a Ph.D. in applied AI at <a href="https://en.wikipedia.org/wiki/INRAE" target="_blank" rel="noopener noreferrer">INRAE</a>. Combining scientific rigor with end-to-end technical and executive leadership, I oversee client alignment, priorities, and delivery from research to reliable, real-world production systems.
             </p>
 
             <div class="profile-badges">
-              <a class="profile-badge" href="https://www.linkedin.com/in/redouane-yagouti-9478a614a/" target="_blank" rel="noopener noreferrer">
+              <a class="profile-badge" href="https://www.linkedin.com/in/samybenlink/" target="_blank" rel="noopener noreferrer">
                 <svg class="profile-badge__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z" />
                 </svg>
                 <span>LinkedIn</span>
               </a>
-              <a class="profile-badge" href="https://scholar.google.com/citations?user=Whm8KYUAAAAJ&amp;hl=en&amp;oi=ao" target="_blank" rel="noopener noreferrer">
+              <a class="profile-badge" href="https://scholar.google.com/citations?hl=fr&amp;user=O49n5N5jRqAC" target="_blank" rel="noopener noreferrer">
                 <svg class="profile-badge__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M12 3L1 9L12 15L21 10.09V17H23V9L12 3ZM5 13.18V17.18L12 21L19 17.18V13.18L12 17L5 13.18Z" />
                 </svg>
                 <span>Google Scholar</span>
               </a>
-              <a class="profile-badge" href="mailto:redouane.yagouti@inria.fr">
+              <a class="profile-badge" href="mailto:samulational@gmail.com">
                 <svg class="profile-badge__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z" />
                 </svg>
                 <span>Email</span>
-              </a>
-              <a class="profile-badge" href="https://ryagouti.github.io/" target="_blank" rel="noopener noreferrer">
-                <svg class="profile-badge__icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2s.06 1.34.14 2H4.26zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A7.987 7.987 0 0 1 5.07 16zm2.95-8H5.07a7.987 7.987 0 0 1 4.33-3.56A15.65 15.65 0 0 0 8.02 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2s.07-1.35.16-2h4.68c.09.65.16 1.32.16 2s-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95a8.03 8.03 0 0 1-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2s-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z" />
-                </svg>
-                <span data-i18n="websiteLabel">Website</span>
               </a>
             </div>
           </article>
@@ -126,6 +116,6 @@
     <p>&copy; <span id="year">2026</span> Swinging Bottle. <span data-i18n="rights">All rights reserved.</span></p>
   </footer>
 
-  <script src="script.js?v=78"></script>
+  <script src="script.js?v=80"></script>
 </body>
 </html>

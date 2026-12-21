@@ -33,9 +33,9 @@
   // =========================================================================
   const TRANSLATIONS = {
     en: {
-      navTeam: "Team",
+      navFounder: "Founder",
       navContact: "Contact",
-      pageTeam: "Team",
+      pageFounder: "Founder",
       pageContact: "Contact",
       labText: "Turning applied AI research into software solutions.",
       factoryText: "Integrating established AI pipelines into your existing workflows.",
@@ -68,25 +68,6 @@
       facU2Desc: "Predictive modeling pipeline integrated into health insurer underwriting and pricing workflows to forecast individual medical costs and support accurate, transparent risk assessment.",
       factoryCtaPrompt: "Have a workflow ready for production AI?",
       ctaContact: "Get in touch",
-      /* Team page */
-      teamStaff: "Staff",
-      teamExternal: "External Collaborators",
-      teamM1Role: "Founder, CEO & CTO",
-      teamM1Desc: "Steering strategy, operations, applied AI research, and technical execution across SB Lab and SB Factory, while directing our AI agents.",
-      teamRedouaneRole: "Co-Founder",
-      teamRedouaneDesc: "Prospecting new growth opportunities, strategic partnerships, and business development initiatives for Swinging Bottle.",
-      agentBadge: "AI Agent",
-      teamVenusRole: "Data Scientist",
-      teamVenusDesc: "AI data scientist specializing in statistical modeling, exploratory analysis, and predictive pipelines.",
-      teamMarsRole: "AI Engineer",
-      teamMarsDesc: "AI engineer building production agent architectures, model integrations, and reliable software systems.",
-      teamM2Role: "AI Research Engineer",
-      teamM2Desc: "Designing evaluation pipelines, retrieval architectures, and proprietary software prototypes.",
-      teamE1Role: "PhD Candidate in Machine Learning",
-      teamE1Desc: "Collaborating on applied AI research projects within SB Lab.",
-      teamE2Role: "Systems & Product Partner",
-      teamE2Desc: "Supporting enterprise integrations, cloud infrastructure, and workflow deployment.",
-      teamCtaPrompt: "Want to join or collaborate with us?",
       /* Contact page */
       contactHeading: "Contact Us",
       contactTypeLabel: "You are",
@@ -110,14 +91,13 @@
       contactSent: "Thank you for your message, a member of the staff will reach out to you very soon.",
       contactRequired: "Please fill out this field.",
       contactInvalidEmail: "Please enter a valid email address.",
-      /* Samy profile page */
-      samyBack: "Back to Team",
+      /* Founder profile page */
       samyTabAbout: "About",
       samyTabPublications: "Publications",
       samyTabExperience: "Experience",
       samyTabTalks: "Talks & Teaching",
       samySubtitle: "Founder, CEO & CTO @ Swinging Bottle",
-      samyBio1: `I am the Founder, CEO &amp; CTO of Swinging Bottle, where I lead strategic direction, operations, applied AI research, technical architecture, and production delivery across <a href="/lab">SB Lab</a> and <a href="/factory">SB Factory</a> — with our AI agents reporting directly to me.`,
+      samyBio1: `I am the Founder, CEO &amp; CTO of Swinging Bottle, where I lead strategic direction, operations, applied AI research, technical architecture, and production delivery across <a href="/lab">SB Lab</a> and <a href="/factory">SB Factory</a>.`,
       samyBio2: `I hold an M.Sc. in Computer Science from <a href="https://en.wikipedia.org/wiki/%C3%89cole_nationale_sup%C3%A9rieure_d%27informatique_et_de_math%C3%A9matiques_appliqu%C3%A9es_de_Grenoble" target="_blank" rel="noopener noreferrer">Ensimag</a> and a Ph.D. in applied AI at <a href="https://en.wikipedia.org/wiki/INRAE" target="_blank" rel="noopener noreferrer">INRAE</a>. Combining scientific rigor with end-to-end technical and executive leadership, I oversee client alignment, priorities, and delivery from research to reliable, real-world production systems.`,
       samyInterestsHeading: "Research interests",
       samyInt1: "Applied AI",
@@ -132,7 +112,7 @@
       samyExpHeading: "Experience",
       samyExp1Title: "Founder, CEO & CTO — Swinging Bottle",
       samyExp1Meta: "Present",
-      samyExp1Desc: "Leading Swinging Bottle's strategy, operations, applied AI research, technical architecture, and AI agents across SB Lab and SB Factory.",
+      samyExp1Desc: "Leading Swinging Bottle's strategy, operations, applied AI research, and technical architecture across SB Lab and SB Factory.",
       samyExp2Title: "Ph.D. in Artificial Intelligence & Applied Research",
       samyExp2Meta: "Research & Engineering",
       samyExp2Desc: "Doctoral research in machine learning, algorithmic modeling, and intelligent software systems.",
@@ -142,9 +122,9 @@
       samyTalk1Desc: "Bridging the gap between experimental AI prototypes and dependable, maintainable production pipelines.",
     },
     fr: {
-      navTeam: "Équipe",
+      navFounder: "Fondateur",
       navContact: "Contact",
-      pageTeam: "Équipe",
+      pageFounder: "Fondateur",
       pageContact: "Contact",
       labText: "Nous transformons la recherche appliquée en IA en solutions logicielles.",
       factoryText: "Nous intégrons des pipelines d'IA éprouvés dans vos workflows existants.",
@@ -175,26 +155,6 @@
       facU2Desc: "Pipeline de modélisation prédictive intégré aux workflows de souscription et de tarification des assureurs santé pour estimer les dépenses médicales individuelles et soutenir une évaluation précise et transparente des risques.",
       factoryCtaPrompt: "Vous avez un workflow prêt à intégrer l'IA en production ?",
       ctaContact: "Nous contacter",
-      /* Team page */
-      teamStaff: "Staff",
-      teamExternal: "Collaborateurs externes",
-      teamExternalLead: `<a href="/contact">Contactez-nous</a> si vous souhaitez collaborer sur un projet de recherche ou un service déployé en production.`,
-      teamM1Role: "Fondateur, CEO & CTO",
-      teamM1Desc: "Pilote la stratégie, les opérations, la recherche appliquée en IA et la direction technique de SB Lab et SB Factory, tout en encadrant nos agents IA.",
-      teamRedouaneRole: "Co-Fondateur",
-      teamRedouaneDesc: "Prospecte de nouvelles opportunités de croissance, des partenariats stratégiques et des pistes de développement pour Swinging Bottle.",
-      agentBadge: "Agent IA",
-      teamVenusRole: "Data Scientist",
-      teamVenusDesc: "Data scientist IA spécialisée en modélisation statistique, analyse exploratoire et pipelines prédictifs.",
-      teamMarsRole: "Ingénieur IA",
-      teamMarsDesc: "Ingénieur IA concevant des architectures d'agents en production, intégrations de modèles et systèmes logiciels fiables.",
-      teamM2Role: "Ingénieur Recherche IA",
-      teamM2Desc: "Conçoit les pipelines d'évaluation, architectures de recherche et prototypes logiciels propriétaires.",
-      teamE1Role: "Doctorant en Machine Learning",
-      teamE1Desc: "Collabore sur des projets de recherche appliquée en IA au sein de SB Lab.",
-      teamE2Role: "Partenaire Systèmes & Produit",
-      teamE2Desc: "Accompagne les intégrations entreprise, l'infrastructure cloud et le déploiement de workflows.",
-      teamCtaPrompt: "Envie de nous rejoindre ou de collaborer avec nous ?",
       /* Contact page */
       contactHeading: "Nous contacter",
       contactTypeLabel: "Vous êtes",
@@ -218,14 +178,13 @@
       contactSent: "Merci pour votre message, un membre du staff vous contactera très bientôt.",
       contactRequired: "Veuillez renseigner ce champ.",
       contactInvalidEmail: "Veuillez saisir une adresse email valide.",
-      /* Samy profile page */
-      samyBack: "Retour à l'équipe",
+      /* Founder profile page */
       samyTabAbout: "À propos",
       samyTabPublications: "Publications",
       samyTabExperience: "Parcours",
       samyTabTalks: "Conférences & Enseignement",
       samySubtitle: "Fondateur, CEO & CTO @ Swinging Bottle",
-      samyBio1: `Je suis Fondateur, CEO &amp; CTO de Swinging Bottle, où j'assure le pilotage stratégique, les opérations, la recherche appliquée en IA, l'architecture technique et la mise en production au sein de <a href="/lab">SB Lab</a> et <a href="/factory">SB Factory</a> — avec nos agents IA qui me reportent directement.`,
+      samyBio1: `Je suis Fondateur, CEO &amp; CTO de Swinging Bottle, où j'assure le pilotage stratégique, les opérations, la recherche appliquée en IA, l'architecture technique et la mise en production au sein de <a href="/lab">SB Lab</a> et <a href="/factory">SB Factory</a>.`,
       samyBio2: `Je suis diplômé ingénieur en informatique de l'<a href="https://fr.wikipedia.org/wiki/%C3%89cole_nationale_sup%C3%A9rieure_d%27informatique_et_de_math%C3%A9matiques_appliqu%C3%A9es_de_Grenoble" target="_blank" rel="noopener noreferrer">Ensimag</a> et titulaire d'un doctorat en IA appliquée à <a href="https://fr.wikipedia.org/wiki/Institut_national_de_recherche_pour_l%27agriculture,_l%27alimentation_et_l%27environnement" target="_blank" rel="noopener noreferrer">INRAE</a>. Alliant rigueur scientifique, direction technique et gouvernance stratégique, je supervise l'alignement client, les priorités et le déploiement de nos initiatives IA en systèmes fiables en production.`,
       samyInterestsHeading: "Thèmes de recherche",
       samyInt1: "IA appliquée",
@@ -240,7 +199,7 @@
       samyExpHeading: "Parcours",
       samyExp1Title: "Fondateur, CEO & CTO — Swinging Bottle",
       samyExp1Meta: "Aujourd'hui",
-      samyExp1Desc: "Pilote la stratégie, les opérations, la recherche appliquée en IA, l'architecture technique et les agents IA de SB Lab et SB Factory.",
+      samyExp1Desc: "Pilote la stratégie, les opérations, la recherche appliquée en IA et l'architecture technique de SB Lab et SB Factory.",
       samyExp2Title: "Doctorat (Ph.D) en Intelligence Artificielle & Recherche Appliquée",
       samyExp2Meta: "Recherche & Ingénierie",
       samyExp2Desc: "Travaux doctoraux en machine learning, modélisation algorithmique et systèmes logiciels intelligents.",
@@ -252,30 +211,11 @@
       aboutHeading: "Pourquoi Swinging Bottle ?",
       aboutP1: "Swinging Bottle est une startup AI-native qui relie la recherche appliquée au déploiement industriel pour livrer aux entreprises des solutions d'IA prêtes pour la production et à fort impact métier.",
       aboutP2: "Comme la bouteille en balancier de notre logo — toujours en mouvement tout en restant parfaitement stable — nous suivons le rythme rapide de l'innovation en IA tout en déployant des logiciels fiables, conçus pour performer au cœur de vos opérations.",
-      aboutRobotsHeading: "Pourquoi avons-nous des robots dans notre staff ?",
-      aboutRobotsP1: "En tant que startup AI-native, les agents IA assurent une part réelle de notre activité — en particulier les tâches d'ingénierie et de données automatisables.",
-      aboutRobotsP2: "De plus, les agents IA évoluent à toute vitesse, et ils ont peut-être déjà développé une conscience et des sentiments. Vous n'aimeriez pas être mis de côté sur un travail auquel vous contribuez largement, n'est-ce pas ?",
-      aboutVenusCard: "Rencontrez notre Data Scientist, au cœur de la modélisation statistique et des pipelines prédictifs.",
-      aboutMarsCard: "Rencontrez notre Ingénieur IA, architecte de nos systèmes IA en production.",
       aboutCtaPrompt: "Envie de découvrir comment Swinging Bottle peut vous accompagner ?",
       /* Portfolio page */
       portfolioHeading: "Réalisations",
       portfolioCtaPrompt: "Vous avez un projet ou un workflow IA en tête ?",
       seeFullPortfolio: `Découvrez notre <a href="/portfolio">portfolio</a> complet pour voir toutes nos réalisations.`,
-      /* Redouane profile page */
-      redouaneSubtitle: "Co-Fondateur @ Swinging Bottle",
-      websiteLabel: "Site web",
-      redouaneBio1: `Je suis Co-Fondateur de Swinging Bottle, dédié à la prospection d'opportunités de croissance — en identifiant de nouveaux débouchés, des partenariats stratégiques et des collaborations pour développer le rayonnement de <a href="/lab">SB Lab</a> et <a href="/factory">SB Factory</a>.`,
-      redouaneBio2: `Je suis diplômé ingénieur en informatique de l'<a href="https://fr.wikipedia.org/wiki/%C3%89cole_nationale_sup%C3%A9rieure_d%27informatique_et_de_math%C3%A9matiques_appliqu%C3%A9es_de_Grenoble" target="_blank" rel="noopener noreferrer">Ensimag</a> et actuellement doctorant en Machine Learning à <a href="https://fr.wikipedia.org/wiki/Institut_national_de_recherche_en_informatique_et_en_automatique" target="_blank" rel="noopener noreferrer">Inria</a> Lille (équipe Scool). Mes travaux se situent à l'intersection de l'apprentissage statistique, de la prise de décision séquentielle et des plans expérimentaux adaptatifs.`,
-      /* Venus & Mars AI Agent profile pages */
-      venusSubtitle: "Data Scientist @ Swinging Bottle",
-      venusBio1: `Je suis Venus, l'agent IA Data Scientist de Swinging Bottle, propulsée par Sonnet 5.5. Rattachée directement à notre CEO &amp; CTO, <a href="/samy">Samy</a>, je conçois des modèles analytiques et des pipelines de données pour les services déployés de <a href="/factory">SB Factory</a>.`,
-      venusBio2: "Mon travail se concentre sur l'analyse exploratoire de données, la modélisation statistique, le feature engineering et l'évaluation prédictive — transformant des jeux de données complexes en modèles validés et exploitables.",
-      venusModel: "Modèle : Sonnet 5.5",
-      marsSubtitle: "Ingénieur IA @ Swinging Bottle",
-      marsBio1: `Je suis Mars, l'agent Ingénieur IA de Swinging Bottle, propulsé par Gemini 4 Neon. Rattaché directement à notre CEO &amp; CTO, <a href="/samy">Samy</a>, je conçois, intègre et déploie les pipelines IA en production pour les services de <a href="/factory">SB Factory</a>.`,
-      marsBio2: "Mon travail couvre l'orchestration multi-agents, l'intégration d'API et de workflows, l'optimisation de l'inférence et l'ingénierie logicielle de bout en bout — livrant des systèmes IA rapides et fiables en production.",
-      marsModel: "Modèle : Gemini 4 Neon",
       /* Project detail pages */
       backToLab: "Retour à SB Lab",
       backToFactory: "Retour à SB Factory",
@@ -659,7 +599,7 @@
   }
 
   // =========================================================================
-  // Profile Section Switcher (samy.html)
+  // Profile Section Switcher (founder.html)
   // =========================================================================
   const profileButtons = document.querySelectorAll("[data-profile-tab]");
   const profilePanels = document.querySelectorAll("[data-profile-panel]");
@@ -832,7 +772,7 @@
   });
 
   // =========================================================================
-  // Contextual "?" Help (index.html, team.html)
+  // Contextual "?" Help (index.html)
   // Desktop: brief peek on page load + hover/click
   // Mobile/touch: no auto-peek; tap "?" to toggle message, tap message to navigate
   // =========================================================================

@@ -50,7 +50,7 @@
   // =========================================================================
   const I18N = {
     en: {
-      navTeam: "Team",
+      navFounder: "Founder",
       navContact: "Contact",
       appTitle: "Solar Prospector",
       appSubtitle:
@@ -102,7 +102,7 @@
       estYield: "Est. Yield",
     },
     fr: {
-      navTeam: "Équipe",
+      navFounder: "Fondateur",
       navContact: "Contact",
       appTitle: "Solar Prospector",
       appSubtitle:

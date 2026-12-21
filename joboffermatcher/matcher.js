@@ -442,7 +442,7 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
   // =========================================================================
   const I18N = {
     en: {
-      navTeam: "Team",
+      navFounder: "Founder",
       navContact: "Contact",
       appTitle: "Job Offer Matcher",
       appSubtitle:
@@ -527,7 +527,7 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
         "No offers matched above the minimum RAG threshold. Try a broader job title or lowering the Min RAG filter in Advanced Settings.",
     },
     fr: {
-      navTeam: "Équipe",
+      navFounder: "Fondateur",
       navContact: "Contact",
       appTitle: "Job Offer Matcher",
       appSubtitle:
