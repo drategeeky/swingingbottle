@@ -1512,6 +1512,20 @@ body {
   margin-top: clamp(20px, 3vw, 30px);
 }
 
+.project-showcase.is-single {
+  grid-template-columns: 1fr;
+  grid-template-areas: "frame";
+}
+
+.project-showcase.is-single .showcase-arrow,
+.project-showcase.is-single .showcase-counter {
+  display: none;
+}
+
+.showcase-slide[hidden] {
+  display: none;
+}
+
 .showcase-arrow {
   display: inline-flex;
   align-items: center;

@@ -656,28 +656,59 @@
   // =========================================================================
   document.querySelectorAll("[data-showcase]").forEach((showcase) => {
     const track = showcase.querySelector("[data-showcase-track]");
-    const slides = Array.from(showcase.querySelectorAll("[data-showcase-slide]"));
+    const allSlides = Array.from(showcase.querySelectorAll("[data-showcase-slide]"));
+    const publicSlides = allSlides.filter((s) => !s.hasAttribute("data-slide-hidden"));
     const prevBtn = showcase.querySelector("[data-showcase-prev]");
     const nextBtn = showcase.querySelector("[data-showcase-next]");
     const counter = showcase.querySelector("[data-showcase-counter]");
     const frame = showcase.querySelector(".showcase-frame");
 
-    if (!slides.length) return;
-    let index = Math.max(
-      0,
-      slides.findIndex((s) => s.classList.contains("is-active"))
-    );
+    if (!allSlides.length) return;
 
-    function indexFromHash() {
+    let slides = publicSlides.length ? publicSlides : allSlides;
+    let index = 0;
+
+    function resolveHash() {
       const hash = window.location.hash.replace("#", "").toLowerCase();
-      if (!hash) return -1;
-      return slides.findIndex(
+      if (!hash) {
+        return {
+          activeSlides: publicSlides.length ? publicSlides : allSlides,
+          hashIdx: -1,
+        };
+      }
+      const matched = allSlides.find(
         (s) => (s.getAttribute("data-slide-id") || "").toLowerCase() === hash
       );
+      if (matched && matched.hasAttribute("data-slide-hidden")) {
+        return { activeSlides: [matched], hashIdx: 0 };
+      }
+      const activeSlides = publicSlides.length ? publicSlides : allSlides;
+      const hashIdx = matched ? activeSlides.indexOf(matched) : -1;
+      return { activeSlides, hashIdx };
     }
 
-    const hashIdx = indexFromHash();
-    if (hashIdx >= 0) index = hashIdx;
+    function applyVisibleSlides(activeSlides) {
+      slides = activeSlides;
+      allSlides.forEach((slide) => {
+        const visible = slides.includes(slide);
+        slide.hidden = !visible;
+        if (!visible) {
+          slide.classList.remove("is-active");
+          slide.setAttribute("aria-hidden", "true");
+        }
+      });
+      showcase.classList.toggle("is-single", slides.length <= 1);
+    }
+
+    const initial = resolveHash();
+    applyVisibleSlides(initial.activeSlides);
+    index =
+      initial.hashIdx >= 0
+        ? initial.hashIdx
+        : Math.max(
+            0,
+            slides.findIndex((s) => s.classList.contains("is-active"))
+          );
 
     function render(nextIndex, animate = true) {
       index = Math.max(0, Math.min(slides.length - 1, nextIndex));
@@ -759,16 +790,23 @@
     }
 
     window.addEventListener("hashchange", () => {
-      const nextHashIdx = indexFromHash();
-      if (nextHashIdx >= 0) {
-        render(nextHashIdx, true);
+      const next = resolveHash();
+      const slidesChanged =
+        next.activeSlides.length !== slides.length ||
+        next.activeSlides.some((s, i) => s !== slides[i]);
+      if (slidesChanged) {
+        applyVisibleSlides(next.activeSlides);
+        render(next.hashIdx >= 0 ? next.hashIdx : 0, false);
+        if (next.hashIdx >= 0) centerShowcase(true);
+      } else if (next.hashIdx >= 0) {
+        render(next.hashIdx, true);
         centerShowcase(true);
       }
     });
 
     render(index, false);
 
-    if (hashIdx >= 0) {
+    if (initial.hashIdx >= 0) {
       requestAnimationFrame(() => {
         requestAnimationFrame(() => centerShowcase(false));
       });
