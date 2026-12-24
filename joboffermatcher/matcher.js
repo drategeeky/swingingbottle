@@ -484,10 +484,10 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       emptyRunBtn: "Run Live Search Now",
       emptyTitle: "Find the most relevant offers and get a tailored CV for each",
       emptyDesc:
-        "Enter a job title and the number of most relevant offers on the left. We search live postings via Tavily, rank them against 254 atomic catalog experiences with Gemini embeddings, and generate a zero-invention adapted CV for every matched offer using Groq.",
-      step1Title: "Tavily Discovery & JobSpec",
+        "Enter a job title and the number of most relevant offers on the left. We fetch live postings via Apify, rank them against 254 atomic catalog experiences with Gemini embeddings, and generate a zero-invention adapted CV for every matched offer using Groq.",
+      step1Title: "Apify Fetching & JobSpec",
       step1Desc:
-        "Searches live job postings, deduplicates by URL & (company, title), and extracts must-have skills, tools, responsibilities, and ATS wording.",
+        "Fetches live job postings via Apify (Indeed, LinkedIn, HelloWork, WTTJ, or any direct URL), deduplicates results, and extracts must-have skills, tools, responsibilities, and ATS wording.",
       step2Title: "Gemini Hybrid RAG Ranking",
       step2Desc:
         "Ranks offers by relevance against 254 atomic catalog bullets (gemini-embedding-2-preview + exact tool overlap bonus) to keep only the top N offers.",
@@ -519,8 +519,8 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       copiedToast: "Tailored CV Markdown copied to clipboard!",
       invalidUrlErr: "Please enter a valid job offer URL starting with http:// or https://.",
       missingJobTitleErr: "Please enter a job title to search.",
-      stageSearch: "Searching Tavily, ranking via Gemini RAG & adapting CVs with Groq…",
-      stagePaste: "Fetching job offer from URL, running Gemini RAG & adapting CV with Groq…",
+      stageSearch: "Fetching offers via Apify, ranking via Gemini RAG & adapting CVs with Groq…",
+      stagePaste: "Fetching job offer via Apify, running Gemini RAG & adapting CV with Groq…",
       stageHint: "First request after Render sleep may take ~25–50s (cold start + embeddings).",
       noResultsMsg:
         "No offers matched above the minimum RAG threshold. Try a broader job title or lowering the Min RAG filter in Advanced Settings.",
@@ -568,10 +568,10 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       emptyRunBtn: "Lancer une recherche réelle",
       emptyTitle: "Trouvez les offres les plus pertinentes avec un CV adapté pour chacune",
       emptyDesc:
-        "Indiquez un intitulé de poste et le nombre d'offres souhaité à gauche. Nous recherchons des offres via Tavily, les classons par pertinence sur 254 bullets atomiques via Gemini Embeddings et générons un CV adapté sans invention pour chaque offre avec Groq.",
-      step1Title: "Recherche Tavily & JobSpec",
+        "Indiquez un intitulé de poste et le nombre d'offres souhaité à gauche. Nous récupérons les offres via Apify, les classons par pertinence sur 254 bullets atomiques via Gemini Embeddings et générons un CV adapté sans invention pour chaque offre avec Groq.",
+      step1Title: "Collecte Apify & JobSpec",
       step1Desc:
-        "Recherche des annonces web, déduplique par URL et (entreprise, titre), puis extrait compétences, outils, missions et wording ATS.",
+        "Récupère les offres via Apify (Indeed, LinkedIn, HelloWork, WTTJ ou URL directe), déduplique les résultats et extrait compétences, outils, missions et wording ATS.",
       step2Title: "Classement RAG Hybride Gemini",
       step2Desc:
         "Classe les offres face aux 254 bullets atomiques du catalog (gemini-embedding-2-preview + bonus outils exacts) pour garder les N plus pertinentes.",
@@ -603,8 +603,8 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       copiedToast: "CV adapté (Markdown) copié dans le presse-papiers !",
       invalidUrlErr: "Veuillez saisir une URL d'offre valide commençant par http:// ou https://.",
       missingJobTitleErr: "Veuillez saisir un intitulé de poste à rechercher.",
-      stageSearch: "Recherche Tavily, classement RAG Gemini & adaptation des CV avec Groq…",
-      stagePaste: "Récupération de l'offre depuis l'URL, RAG Gemini & adaptation du CV avec Groq…",
+      stageSearch: "Collecte Apify, classement RAG Gemini & adaptation des CV avec Groq…",
+      stagePaste: "Extraction de l'offre via Apify, RAG Gemini & adaptation du CV avec Groq…",
       stageHint: "La première requête après mise en veille Render peut prendre ~25–50 s.",
       noResultsMsg:
         "Aucune offre n'a dépassé le seuil RAG minimum. Essayez un intitulé plus large ou réduisez le seuil dans Paramètres avancés.",
@@ -977,7 +977,7 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
 
     setLoading(true, stageText);
     const ctrl = new AbortController();
-    const reqTimeout = setTimeout(() => ctrl.abort(), 95000);
+    const reqTimeout = setTimeout(() => ctrl.abort(), 120000);
     try {
       const resp = await fetch(`${getApiBase()}${endpoint}`, {
         method: "POST",
@@ -1001,7 +1001,7 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       renderResponse(body);
     } catch (err) {
       if (err && err.name === "AbortError") {
-        showError("Request timed out after 95s. Please try again with fewer offers.");
+        showError("Request timed out after 120s. Please try again.");
       } else {
         showError(err.message || "Request failed. The Render backend may be waking up—please retry.");
       }

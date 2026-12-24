@@ -291,7 +291,7 @@
             <span class="jm-eyebrow">Anti-Hallucination CV Adaptation</span>
             <h2 class="jm-empty__title" data-jm-i18n="emptyTitle">Find the most relevant offers and get a tailored CV for each</h2>
             <p class="jm-empty__desc" data-jm-i18n="emptyDesc">
-              Enter a job title and the number of most relevant offers on the left. We search live postings via Tavily, rank them against 254 atomic catalog experiences with Gemini embeddings, and generate a zero-invention adapted CV for every matched offer using Groq.
+              Enter a job title and the number of most relevant offers on the left. We fetch live postings via Apify, rank them against 254 atomic catalog experiences with Gemini embeddings, and generate a zero-invention adapted CV for every matched offer using Groq.
             </p>
             <div class="jm-empty__ctas">
               <button type="button" class="jm-btn jm-btn--primary" id="emptyRunBtn" data-jm-i18n="emptyRunBtn">Run Live Search Now</button>
@@ -302,8 +302,8 @@
           <div class="jm-arch-grid">
             <article class="jm-arch-card">
               <span class="jm-arch-card__step">01</span>
-              <h3 data-jm-i18n="step1Title">Tavily Discovery &amp; JobSpec</h3>
-              <p data-jm-i18n="step1Desc">Searches live job postings, deduplicates by URL &amp; (company, title), and extracts must-have skills, tools, responsibilities, and ATS wording.</p>
+              <h3 data-jm-i18n="step1Title">Apify Fetching &amp; JobSpec</h3>
+              <p data-jm-i18n="step1Desc">Fetches live job postings via Apify (Indeed, LinkedIn, HelloWork, WTTJ, or any direct URL), deduplicates results, and extracts must-have skills, tools, responsibilities, and ATS wording.</p>
             </article>
             <article class="jm-arch-card">
               <span class="jm-arch-card__step">02</span>
@@ -353,6 +353,6 @@
   <!-- Toast notification -->
   <div class="jm-toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="matcher.js?v=9"></script>
+  <script src="matcher.js?v=10"></script>
 </body>
 </html>
