@@ -186,6 +186,13 @@
   color: var(--jm-ink);
 }
 
+.jm-field-hint {
+  font-size: 0.74rem;
+  line-height: 1.45;
+  color: var(--jm-muted);
+  margin: 2px 0 0;
+}
+
 .jm-label-row {
   display: flex;
   align-items: center;

@@ -14,7 +14,7 @@
 
   <!-- Swinging Bottle base styles + Job Offer Matcher workbench styles -->
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="matcher.css?v=4" />
+  <link rel="stylesheet" href="matcher.css?v=5" />
 </head>
 <body class="jm-body">
   <header class="site-header">
@@ -163,30 +163,21 @@
             </div>
           </div>
 
-          <!-- Paste Mode Form -->
+          <!-- Paste Mode Form (URL only) -->
           <div id="panelPaste" class="jm-mode-panel" hidden>
-            <div class="jm-grid-2">
-              <div class="jm-field">
-                <label for="pasteTitleInput" data-jm-i18n="offerTitleLabel">Job Title (optional)</label>
-                <input id="pasteTitleInput" type="text" class="jm-input jm-input--sm" placeholder="Senior MLOps Engineer" />
-              </div>
-              <div class="jm-field">
-                <label for="pasteCompanyInput" data-jm-i18n="offerCompanyLabel">Company (optional)</label>
-                <input id="pasteCompanyInput" type="text" class="jm-input jm-input--sm" placeholder="Acme AI" />
-              </div>
-            </div>
             <div class="jm-field">
-              <div class="jm-label-row">
-                <label for="offerTextInput" data-jm-i18n="offerTextLabel">Job Offer Description</label>
-                <button type="button" class="jm-text-btn" id="fillExampleOfferBtn" data-jm-i18n="fillExample">Fill example</button>
-              </div>
-              <textarea
-                id="offerTextInput"
-                class="jm-textarea"
-                rows="7"
-                data-jm-placeholder="offerTextPlaceholder"
-                placeholder="Paste the full job description (requirements, stack, responsibilities)…"
-              ></textarea>
+              <label for="offerUrlInput" data-jm-i18n="offerUrlLabel">Job Offer URL</label>
+              <input
+                id="offerUrlInput"
+                type="url"
+                class="jm-input"
+                autocomplete="off"
+                data-jm-placeholder="offerUrlPlaceholder"
+                placeholder="https://www.welcometothejungle.com/fr/companies/..."
+              />
+              <p class="jm-field-hint" data-jm-i18n="offerUrlHint">
+                Paste a job posting link — we automatically fetch the offer, extract the role &amp; stack, and tailor your CV.
+              </p>
             </div>
           </div>
 
@@ -362,6 +353,6 @@
   <!-- Toast notification -->
   <div class="jm-toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="matcher.js?v=8"></script>
+  <script src="matcher.js?v=9"></script>
 </body>
 </html>

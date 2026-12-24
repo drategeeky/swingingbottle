@@ -468,11 +468,10 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       timeAny: "Any",
       locationLabel: "Location in France",
       sourcesLabel: "Sources (France only):",
-      offerTitleLabel: "Job Title (optional)",
-      offerCompanyLabel: "Company (optional)",
-      offerTextLabel: "Job Offer Description",
-      offerTextPlaceholder: "Paste the full job description (requirements, stack, responsibilities)…",
-      fillExample: "Fill example",
+      offerUrlLabel: "Job Offer URL",
+      offerUrlPlaceholder: "https://www.welcometothejungle.com/fr/companies/...",
+      offerUrlHint:
+        "Paste a job posting link — we automatically fetch the offer, extract the role & stack, and tailor your CV.",
       pipelineParams: "Advanced & API Settings",
       cvLangLabel: "CV Language",
       topNLabel: "Top-N RAG bullets",
@@ -518,10 +517,10 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
         "Top atomic bullets retrieved by multi-query cosine similarity + exact tool overlap bonus (+0.08 per matched tool).",
       noGaps: "No major gaps detected for this offer.",
       copiedToast: "Tailored CV Markdown copied to clipboard!",
-      shortOfferErr: "Please paste at least 30 characters of job description text.",
+      invalidUrlErr: "Please enter a valid job offer URL starting with http:// or https://.",
       missingJobTitleErr: "Please enter a job title to search.",
       stageSearch: "Searching Tavily, ranking via Gemini RAG & adapting CVs with Groq…",
-      stagePaste: "Extracting JobSpec, running Gemini RAG & adapting CV with Groq…",
+      stagePaste: "Fetching job offer from URL, running Gemini RAG & adapting CV with Groq…",
       stageHint: "First request after Render sleep may take ~25–50s (cold start + embeddings).",
       noResultsMsg:
         "No offers matched above the minimum RAG threshold. Try a broader job title or lowering the Min RAG filter in Advanced Settings.",
@@ -553,11 +552,10 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       timeAny: "Toutes",
       locationLabel: "Localisation en France",
       sourcesLabel: "Sources (France uniquement) :",
-      offerTitleLabel: "Intitulé du poste (optionnel)",
-      offerCompanyLabel: "Entreprise (optionnel)",
-      offerTextLabel: "Texte de l'offre d'emploi",
-      offerTextPlaceholder: "Collez l'annonce complète (compétences, outils, missions)…",
-      fillExample: "Remplir un exemple",
+      offerUrlLabel: "URL de l'offre d'emploi",
+      offerUrlPlaceholder: "https://www.welcometothejungle.com/fr/companies/...",
+      offerUrlHint:
+        "Collez le lien d'une offre — nous récupérons automatiquement l'annonce, extrayons le poste et la stack, et adaptons votre CV.",
       pipelineParams: "Paramètres avancés & API",
       cvLangLabel: "Langue du CV",
       topNLabel: "Top-N bullets RAG",
@@ -603,10 +601,10 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
         "Meilleurs bullets atomiques remontés par similarité cosinus multi-requêtes + bonus lexical sur les outils exacts (+0.08 par outil).",
       noGaps: "Aucun écart majeur détecté pour cette offre.",
       copiedToast: "CV adapté (Markdown) copié dans le presse-papiers !",
-      shortOfferErr: "Veuillez coller au moins 30 caractères de description d'offre.",
+      invalidUrlErr: "Veuillez saisir une URL d'offre valide commençant par http:// ou https://.",
       missingJobTitleErr: "Veuillez saisir un intitulé de poste à rechercher.",
       stageSearch: "Recherche Tavily, classement RAG Gemini & adaptation des CV avec Groq…",
-      stagePaste: "Extraction JobSpec, RAG Gemini & adaptation du CV avec Groq…",
+      stagePaste: "Récupération de l'offre depuis l'URL, RAG Gemini & adaptation du CV avec Groq…",
       stageHint: "La première requête après mise en veille Render peut prendre ~25–50 s.",
       noResultsMsg:
         "Aucune offre n'a dépassé le seuil RAG minimum. Essayez un intitulé plus large ou réduisez le seuil dans Paramètres avancés.",
@@ -888,10 +886,12 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
     });
   });
 
-  document.getElementById("fillExampleOfferBtn").addEventListener("click", () => {
-    document.getElementById("pasteTitleInput").value = "Senior MLOps Engineer";
-    document.getElementById("pasteCompanyInput").value = "AeroCloud AI";
-    document.getElementById("offerTextInput").value = EXAMPLE_OFFER_TEXT;
+  const offerUrlInput = document.getElementById("offerUrlInput");
+  offerUrlInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      runPipeline();
+    }
   });
 
   const minRagInput = document.getElementById("minRagInput");
@@ -954,16 +954,20 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       };
       stageText = t("stageSearch");
     } else {
-      const offerText = document.getElementById("offerTextInput").value.trim();
-      if (offerText.length < 30) {
-        showError(t("shortOfferErr"));
+      const offerUrl = (offerUrlInput.value || "").trim();
+      let parsedUrl = null;
+      try {
+        parsedUrl = new URL(offerUrl);
+      } catch {
+        parsedUrl = null;
+      }
+      if (!parsedUrl || !["http:", "https:"].includes(parsedUrl.protocol)) {
+        showError(t("invalidUrlErr"));
         return;
       }
-      endpoint = "/jobs/adapt-text";
+      endpoint = "/jobs/adapt-url";
       payload = {
-        offer_text: offerText,
-        title: document.getElementById("pasteTitleInput").value.trim() || null,
-        company: document.getElementById("pasteCompanyInput").value.trim() || null,
+        url: offerUrl,
         include_complementary: includeComp,
         top_n_bullets: topN,
         language,
