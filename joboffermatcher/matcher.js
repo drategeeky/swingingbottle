@@ -922,8 +922,8 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
 
     const language = document.getElementById("cvLangSelect").value;
     const topN = Math.max(
-      3,
-      Math.min(40, parseInt(document.getElementById("topNInput").value, 10) || 15)
+      13,
+      Math.min(40, parseInt(document.getElementById("topNInput").value, 10) || 20)
     );
     const includeComp = document.getElementById("includeCompCheckbox").checked;
 
