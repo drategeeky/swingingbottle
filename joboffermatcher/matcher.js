@@ -283,7 +283,7 @@
         "Retrieves the most relevant atomic catalog bullets using gemini-embedding-2-preview cosine similarity plus an exact tool overlap bonus.",
       step3Title: "Groq Zero-Invention CV",
       step3Desc:
-        "Rotates across Groq LLMs to tailor 13 concise, traceable CV bullets bound to source catalog IDs and transparently flags any missing skill gaps.",
+        "Rotates across Groq LLMs to tailor 20 concise, traceable CV bullets bound to source catalog IDs and transparently flags any missing skill gaps.",
       sampleBannerText:
         'Viewing interactive sample grounded in real Catalog.txt bullet IDs. Paste a job offer URL on the left and click "Adapt CV from URL" to run a live adaptation.',
       viewPosting: "View posting ↗",
@@ -352,7 +352,7 @@
         "Sélectionne les bullets atomiques les plus pertinents via gemini-embedding-2-preview (similarité cosinus + bonus outils exacts).",
       step3Title: "CV Zéro Invention via Groq",
       step3Desc:
-        "Alterne entre les modèles Groq pour rédiger 13 bullets concis liés aux source_bullet_ids et lister les écarts réels.",
+        "Alterne entre les modèles Groq pour rédiger 20 bullets concis liés aux source_bullet_ids et lister les écarts réels.",
       sampleBannerText:
         "Aperçu interactif basé sur de vrais identifiants de Catalog.txt. Collez une URL d'offre à gauche et cliquez sur « Adapter le CV depuis l'URL » pour lancer une adaptation réelle.",
       viewPosting: "Voir l'annonce ↗",
@@ -644,8 +644,8 @@
 
     const language = document.getElementById("cvLangSelect").value;
     const topN = Math.max(
-      13,
-      Math.min(40, parseInt(document.getElementById("topNInput").value, 10) || 20)
+      20,
+      Math.min(50, parseInt(document.getElementById("topNInput").value, 10) || 30)
     );
     const includeComp = document.getElementById("includeCompCheckbox").checked;
 
