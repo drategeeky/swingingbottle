@@ -291,7 +291,9 @@
       tabJobSpec: "JobSpec Analysis",
       tabRagEvidence: "RAG Evidence",
       copyMd: "Copy Markdown",
-      printPdf: "Print / PDF",
+      downloadTex: "Download .tex",
+      downloadPdf: "Download CV PDF",
+      downloadingPdf: "Compiling PDF…",
       summaryHeading: "Tailored Profile Summary",
       bulletsHeading: "Grounded Experience Bullets",
       clickIdHint: "Click any source ID to inspect original catalog evidence",
@@ -306,6 +308,9 @@
         "Top atomic bullets retrieved by multi-query cosine similarity + exact tool overlap bonus (+0.08 per matched tool).",
       noGaps: "No major gaps detected for this offer.",
       copiedToast: "Tailored CV Markdown copied to clipboard!",
+      pdfDownloadedToast: "Compiled LaTeX CV PDF downloaded!",
+      texDownloadedToast: "Ingested LaTeX CV (.tex) downloaded!",
+      pdfFailedErr: "Failed to compile CV PDF.",
       invalidUrlErr: "Please enter a valid job offer URL starting with http:// or https://.",
       stageUrl: "Fetching job offer via Apify, running Gemini RAG & adapting CV with Groq…",
       stageHint: "First request after Render sleep may take ~25–50s (cold start + scraping).",
@@ -355,7 +360,9 @@
       tabJobSpec: "Analyse JobSpec",
       tabRagEvidence: "Preuves RAG",
       copyMd: "Copier Markdown",
-      printPdf: "Imprimer / PDF",
+      downloadTex: "Télécharger .tex",
+      downloadPdf: "Télécharger le CV PDF",
+      downloadingPdf: "Compilation PDF…",
       summaryHeading: "Résumé de profil adapté",
       bulletsHeading: "Expériences adaptées et sourcées",
       clickIdHint: "Cliquez sur un ID source pour afficher la ligne originale du catalog",
@@ -370,6 +377,9 @@
         "Meilleurs bullets atomiques remontés par similarité cosinus multi-requêtes + bonus lexical sur les outils exacts (+0.08 par outil).",
       noGaps: "Aucun écart majeur détecté pour cette offre.",
       copiedToast: "CV adapté (Markdown) copié dans le presse-papiers !",
+      pdfDownloadedToast: "CV PDF LaTeX compilé et téléchargé !",
+      texDownloadedToast: "Source LaTeX (.tex) téléchargée !",
+      pdfFailedErr: "Échec de la compilation du CV PDF.",
       invalidUrlErr: "Veuillez saisir une URL d'offre valide commençant par http:// ou https://.",
       stageUrl: "Extraction de l'offre via Apify, RAG Gemini & adaptation du CV avec Groq…",
       stageHint: "La première requête après mise en veille Render peut prendre ~25–50 s.",
@@ -816,9 +826,12 @@
       </div>
       <div class="jm-export-group">
         <button type="button" class="jm-mini-btn" data-action="copy-md">${escapeHtml(t("copyMd"))}</button>
+        <button type="button" class="jm-mini-btn" data-action="download-tex">${escapeHtml(
+          t("downloadTex")
+        )}</button>
         <button type="button" class="jm-mini-btn" data-action="export-json">JSON</button>
-        <button type="button" class="jm-mini-btn jm-mini-btn--gold" data-action="print-pdf">${escapeHtml(
-          t("printPdf")
+        <button type="button" class="jm-mini-btn jm-mini-btn--gold" data-action="download-pdf">${escapeHtml(
+          t("downloadPdf")
         )}</button>
       </div>
     `;
@@ -1065,27 +1078,88 @@
       }
     });
 
-    toolbar.querySelector('[data-action="export-json"]').addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(item, null, 2)], { type: "application/json" });
+    function extractFilenameFromHeader(resp, fallbackName) {
+      const disp = resp.headers.get("Content-Disposition") || "";
+      const match = disp.match(/filename="?([^"]+)"?/i);
+      return match && match[1] ? match[1] : fallbackName;
+    }
+
+    function triggerBlobDownload(blob, filename) {
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = `tailored-cv-offer-${idx + 1}.json`;
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       a.remove();
       URL.revokeObjectURL(url);
+    }
+
+    toolbar.querySelector('[data-action="download-tex"]').addEventListener("click", async () => {
+      showError("");
+      const fallbackName = `CV_Samy_Benhoussa_${idx + 1}.tex`;
+      if (item.cv_tex) {
+        triggerBlobDownload(new Blob([item.cv_tex], { type: "application/x-tex;charset=utf-8" }), fallbackName);
+        showToast(t("texDownloadedToast"));
+        return;
+      }
+      try {
+        const resp = await fetch(`${getApiBase()}/cv/tex`, {
+          method: "POST",
+          headers: buildAuthHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({
+            tailored_cv: item.tailored_cv,
+            company: item.job_spec?.company || item.offer?.company || "",
+          }),
+        });
+        if (!resp.ok) {
+          const errBody = await resp.json().catch(() => ({}));
+          throw new Error(errBody.detail || `HTTP ${resp.status}`);
+        }
+        const blob = await resp.blob();
+        triggerBlobDownload(blob, extractFilenameFromHeader(resp, fallbackName));
+        showToast(t("texDownloadedToast"));
+      } catch (err) {
+        showError(err.message || t("pdfFailedErr"));
+      }
     });
 
-    toolbar.querySelector('[data-action="print-pdf"]').addEventListener("click", () => {
-      document.querySelectorAll(".jm-detail-card").forEach((c) => c.classList.remove("is-print-target"));
-      article.classList.add("is-print-target");
-      document.body.classList.add("is-printing-single");
-      window.print();
-      setTimeout(() => {
-        document.body.classList.remove("is-printing-single");
-        article.classList.remove("is-print-target");
-      }, 400);
+    toolbar.querySelector('[data-action="export-json"]').addEventListener("click", () => {
+      triggerBlobDownload(
+        new Blob([JSON.stringify(item, null, 2)], { type: "application/json" }),
+        `tailored-cv-offer-${idx + 1}.json`
+      );
+    });
+
+    const pdfBtn = toolbar.querySelector('[data-action="download-pdf"]');
+    pdfBtn.addEventListener("click", async () => {
+      showError("");
+      const originalText = pdfBtn.textContent;
+      pdfBtn.disabled = true;
+      pdfBtn.textContent = t("downloadingPdf");
+      try {
+        const resp = await fetch(`${getApiBase()}/cv/pdf`, {
+          method: "POST",
+          headers: buildAuthHeaders({ "Content-Type": "application/json" }),
+          body: JSON.stringify({
+            tailored_cv: item.tailored_cv,
+            company: item.job_spec?.company || item.offer?.company || "",
+          }),
+        });
+        if (!resp.ok) {
+          const errBody = await resp.json().catch(() => ({}));
+          throw new Error(errBody.detail || `HTTP ${resp.status}`);
+        }
+        const blob = await resp.blob();
+        const filename = extractFilenameFromHeader(resp, `CV_Samy_Benhoussa_${idx + 1}.pdf`);
+        triggerBlobDownload(blob, filename);
+        showToast(t("pdfDownloadedToast"));
+      } catch (err) {
+        showError(err.message || t("pdfFailedErr"));
+      } finally {
+        pdfBtn.disabled = false;
+        pdfBtn.textContent = originalText;
+      }
     });
 
     return article;
