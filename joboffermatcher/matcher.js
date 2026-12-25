@@ -10,22 +10,23 @@
   const EXPERIENCE_META = {
     exp_abelio_2025: {
       company: "Abelio",
-      role: "Data Scientist",
+      role: "Data Scientist & MLOps",
       period: "2025 – présent",
     },
     exp_inrae_2023: {
       company: "INRAE",
       role: "Data Scientist",
+      roleWithPhd: "Data Scientist & Chercheur Doctoral",
       period: "2023 – 2025",
     },
     exp_visuary_2022: {
       company: "Visuary",
-      role: "Software Engineer",
+      role: "Data Scientist",
       period: "2022 – 2023",
     },
     exp_ametek_2020: {
       company: "AMETEK",
-      role: "Software Engineer",
+      role: "Ingénieur Logiciel R&D",
       period: "2020 – 2022",
     },
     exp_personal_assistant_2026: {
@@ -39,6 +40,27 @@
       period: "2024",
     },
   };
+
+  const DIPLOMA_ENTRIES = {
+    phd: {
+      institution: "Clermont INP — École Doctorale des Sciences pour l'Ingénieur",
+      degree: "Doctorat en Informatique : Intelligence Artificielle, IoT, Computer Vision",
+      year: "2026",
+      location: "Clermont-Fd, France",
+    },
+    engineering: {
+      institution: "Grenoble INP — ENSIMAG",
+      degree: "Diplôme d'Ingénieur : Génie Logiciel, Modélisation Mathématique, Data Science",
+      year: "2020",
+      location: "Grenoble, France",
+    },
+  };
+
+  function resolveExperienceMeta(expId, includePhd) {
+    const base = EXPERIENCE_META[expId] || { company: expId, role: "", period: "" };
+    const role = includePhd && base.roleWithPhd ? base.roleWithPhd : base.role;
+    return { ...base, role };
+  }
 
   // =========================================================================
   // Translations (EN / FR) synced with swingingbottle.com `sb-lang`
@@ -90,6 +112,9 @@
       downloadingPdf: "Compiling PDF…",
       summaryHeading: "Tailored Profile Summary",
       bulletsHeading: "Grounded Experience Bullets",
+      educationHeading: "Adapted Diplomas",
+      phdIncludedBadge: "PhD included",
+      phdOmittedBadge: "Engineering degree only",
       clickIdHint: "Click any source ID to inspect original catalog evidence",
       gapsHeading: "Missing Gaps (Zero-Invention Guardrail)",
       gapsNote:
@@ -156,6 +181,9 @@
       downloadingPdf: "Compilation PDF…",
       summaryHeading: "Résumé de profil adapté",
       bulletsHeading: "Expériences adaptées et sourcées",
+      educationHeading: "Diplômes adaptés",
+      phdIncludedBadge: "Doctorat inclus",
+      phdOmittedBadge: "Diplôme d'ingénieur uniquement",
       clickIdHint: "Cliquez sur un ID source pour afficher la ligne originale du catalog",
       gapsHeading: "Écarts identifiés (Garde-fou zéro invention)",
       gapsNote:
@@ -520,13 +548,22 @@
       grouped.get(b.experience_id).push(b);
     });
 
+    const includePhd = cv.include_phd !== false;
     grouped.forEach((bullets, expId) => {
-      const meta = EXPERIENCE_META[expId] || { company: expId, role: "", period: "" };
+      const meta = resolveExperienceMeta(expId, includePhd);
       lines.push(`\n### ${meta.company}${meta.role ? " — " + meta.role : ""} (${meta.period})`);
       bullets.forEach((b) => {
         lines.push(`- ${b.rewritten_text} _[${b.source_bullet_ids.join(", ")}]_`);
       });
     });
+
+    lines.push("", "## Diplomas");
+    if (includePhd) {
+      lines.push(`- **${DIPLOMA_ENTRIES.phd.institution}** (${DIPLOMA_ENTRIES.phd.year}) — ${DIPLOMA_ENTRIES.phd.degree}`);
+    }
+    lines.push(
+      `- **${DIPLOMA_ENTRIES.engineering.institution}** (${DIPLOMA_ENTRIES.engineering.year}) — ${DIPLOMA_ENTRIES.engineering.degree}`
+    );
 
     if (cv.missing_gaps && cv.missing_gaps.length) {
       lines.push("", "## Missing Gaps");
@@ -646,8 +683,9 @@
       grouped.get(b.experience_id).push(b);
     });
 
+    const includePhd = cv.include_phd !== false;
     grouped.forEach((bullets, expId) => {
-      const meta = EXPERIENCE_META[expId] || { company: expId, role: "", period: "" };
+      const meta = resolveExperienceMeta(expId, includePhd);
       const groupEl = document.createElement("div");
       groupEl.className = "jm-exp-group";
       groupEl.innerHTML = `
@@ -727,6 +765,37 @@
 
     bulletsSec.appendChild(bulletsList);
     viewCv.appendChild(bulletsSec);
+
+    // Adapted Diplomas / Education
+    const eduSec = document.createElement("section");
+    eduSec.className = "jm-cv-education";
+    const diplomasToShow = includePhd
+      ? [DIPLOMA_ENTRIES.phd, DIPLOMA_ENTRIES.engineering]
+      : [DIPLOMA_ENTRIES.engineering];
+    const diplomasHtml = diplomasToShow
+      .map(
+        (d) => `
+          <div class="jm-edu-item">
+            <div class="jm-edu-item__top">
+              <strong>${escapeHtml(d.institution)}</strong>
+              <span class="jm-exp-group__period">${escapeHtml(d.year)} · ${escapeHtml(d.location)}</span>
+            </div>
+            <p class="jm-edu-item__degree">${escapeHtml(d.degree)}</p>
+          </div>
+        `
+      )
+      .join("");
+    eduSec.innerHTML = `
+      <div class="jm-block-header">
+        <h3 class="jm-block-label">${escapeHtml(t("educationHeading"))}</h3>
+        <span class="${includePhd ? "jm-ok-chip" : "jm-rag-pill"}">${escapeHtml(
+          t(includePhd ? "phdIncludedBadge" : "phdOmittedBadge")
+        )}</span>
+      </div>
+      ${cv.phd_rationale ? `<p class="jm-gaps-note">${escapeHtml(cv.phd_rationale)}</p>` : ""}
+      <div class="jm-edu-list">${diplomasHtml}</div>
+    `;
+    viewCv.appendChild(eduSec);
 
     // Missing Gaps
     const gapsSec = document.createElement("section");
