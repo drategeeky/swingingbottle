@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#ffffff" />
   <title>Swinging Bottle Lab — Job Offer Matcher</title>
-  <meta name="description" content="MLOps CV RAG Assistant: enter a job title and the number of most relevant offers to discover postings and synthesize strictly grounded adapted CVs." />
+  <meta name="description" content="MLOps CV RAG Assistant: paste any job posting URL to extract the offer and synthesize a strictly grounded, zero-hallucination adapted CV." />
   <link rel="icon" type="image/png" href="../assets/favicon.png?v=2" />
   <link rel="apple-touch-icon" href="../assets/favicon.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,7 +14,7 @@
 
   <!-- Swinging Bottle base styles + Job Offer Matcher workbench styles -->
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="matcher.css?v=5" />
+  <link rel="stylesheet" href="matcher.css?v=6" />
 </head>
 <body class="jm-body">
   <header class="site-header">
@@ -80,105 +80,28 @@
             </span>
           </div>
           <p class="jm-subtitle" data-jm-i18n="appSubtitle">
-            Enter a job title and how many of the most relevant job offers to retrieve. Each offer is ranked by hybrid RAG and paired with its strictly grounded adapted CV.
+            Paste a job offer URL to automatically extract the posting, match it against your atomic experience catalog via hybrid RAG, and generate a strictly grounded adapted CV.
           </p>
           <div class="jm-catalog-bar" id="catalogBar" hidden>
             <span id="catalogBarText">254 atomic bullets · 6 experiences</span>
           </div>
         </section>
 
-        <!-- Mode Switcher & Primary Inputs -->
+        <!-- Primary URL Input -->
         <section class="jm-panel">
-          <div class="jm-tabs" role="tablist" aria-label="Input mode">
-            <button type="button" class="jm-tab is-active" role="tab" aria-selected="true" data-mode="search" id="tabSearch" data-jm-i18n="modeSearch">
-              Search Offers
-            </button>
-            <button type="button" class="jm-tab" role="tab" aria-selected="false" data-mode="paste" id="tabPaste" data-jm-i18n="modePaste">
-              Paste Offer
-            </button>
-          </div>
-
-          <!-- Search Mode Form -->
-          <div id="panelSearch" class="jm-mode-panel">
-            <div class="jm-field">
-              <label for="jobTitleInput" data-jm-i18n="jobTitleLabel">Job Title</label>
-              <input
-                id="jobTitleInput"
-                type="text"
-                class="jm-input"
-                value="MLOps Engineer"
-                data-jm-placeholder="jobTitlePlaceholder"
-                placeholder="e.g. MLOps Engineer, Senior Data Scientist, AI Engineer"
-              />
-            </div>
-
-            <div class="jm-presets">
-              <span class="jm-presets__label" data-jm-i18n="quickPresets">Quick job titles:</span>
-              <div class="jm-presets__chips">
-                <button type="button" class="jm-chip" data-preset="mlops">MLOps Engineer</button>
-                <button type="button" class="jm-chip" data-preset="platform">ML Platform Engineer</button>
-                <button type="button" class="jm-chip" data-preset="ds">Senior Data Scientist</button>
-                <button type="button" class="jm-chip" data-preset="edge">Embedded AI Engineer</button>
-                <button type="button" class="jm-chip" data-preset="llm">LLM / RAG Engineer</button>
-              </div>
-            </div>
-
-            <div class="jm-field">
-              <div class="jm-label-row">
-                <label for="maxOffersInput" data-jm-i18n="maxOffersLabel">Number of most relevant offers</label>
-                <div class="jm-quick-nums" role="group" aria-label="Quick offer count">
-                  <button type="button" class="jm-num-btn" data-num-offers="1">1</button>
-                  <button type="button" class="jm-num-btn is-active" data-num-offers="3">3</button>
-                  <button type="button" class="jm-num-btn" data-num-offers="5">5</button>
-                  <button type="button" class="jm-num-btn" data-num-offers="8">8</button>
-                </div>
-              </div>
-              <input id="maxOffersInput" type="number" min="1" max="10" value="3" class="jm-input jm-input--sm" />
-            </div>
-
-            <div class="jm-field">
-              <label data-jm-i18n="timeRangeLabel">Posted within</label>
-              <div class="jm-time-pills" id="timeRangeGroup" role="radiogroup" aria-label="Posted within">
-                <button type="button" class="jm-time-pill" data-time-range="day" role="radio" aria-checked="false" data-jm-i18n="timeDay">&lt; 1 day</button>
-                <button type="button" class="jm-time-pill is-active" data-time-range="week" role="radio" aria-checked="true" data-jm-i18n="timeWeek">&lt; 1 week</button>
-                <button type="button" class="jm-time-pill" data-time-range="month" role="radio" aria-checked="false" data-jm-i18n="timeMonth">&lt; 1 month</button>
-                <button type="button" class="jm-time-pill" data-time-range="year" role="radio" aria-checked="false" data-jm-i18n="timeYear">&lt; 1 year</button>
-                <button type="button" class="jm-time-pill" data-time-range="any" role="radio" aria-checked="false" data-jm-i18n="timeAny">Any</button>
-              </div>
-            </div>
-
-            <div class="jm-field">
-              <label for="locationInput" data-jm-i18n="locationLabel">Location in France</label>
-              <input id="locationInput" type="text" class="jm-input jm-input--sm" value="France" placeholder="France, Paris, Toulouse, Lyon…" />
-            </div>
-
-            <div class="jm-sources-strip" aria-label="Allowed job board sources">
-              <span class="jm-presets__label" data-jm-i18n="sourcesLabel">Sources (France only):</span>
-              <div class="jm-sources-badges">
-                <span class="jm-source-tag">Indeed</span>
-                <span class="jm-source-tag">LinkedIn</span>
-                <span class="jm-source-tag">HelloWork</span>
-                <span class="jm-source-tag">Welcome to the Jungle</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Paste Mode Form (URL only) -->
-          <div id="panelPaste" class="jm-mode-panel" hidden>
-            <div class="jm-field">
-              <label for="offerUrlInput" data-jm-i18n="offerUrlLabel">Job Offer URL</label>
-              <input
-                id="offerUrlInput"
-                type="url"
-                class="jm-input"
-                autocomplete="off"
-                data-jm-placeholder="offerUrlPlaceholder"
-                placeholder="https://www.welcometothejungle.com/fr/companies/..."
-              />
-              <p class="jm-field-hint" data-jm-i18n="offerUrlHint">
-                Paste a job posting link — we automatically fetch the offer, extract the role &amp; stack, and tailor your CV.
-              </p>
-            </div>
+          <div class="jm-field">
+            <label for="offerUrlInput" data-jm-i18n="offerUrlLabel">Job Offer URL</label>
+            <input
+              id="offerUrlInput"
+              type="url"
+              class="jm-input"
+              autocomplete="off"
+              data-jm-placeholder="offerUrlPlaceholder"
+              placeholder="https://www.welcometothejungle.com/fr/companies/..."
+            />
+            <p class="jm-field-hint" data-jm-i18n="offerUrlHint">
+              Supports Indeed, LinkedIn, HelloWork, Welcome to the Jungle, and direct company career pages.
+            </p>
           </div>
 
           <!-- Advanced RAG & API Settings -->
@@ -197,13 +120,6 @@
                   <label for="topNInput" data-jm-i18n="topNLabel">Top-N RAG bullets</label>
                   <input id="topNInput" type="number" min="13" max="40" value="20" class="jm-input jm-input--sm" />
                 </div>
-              </div>
-              <div class="jm-field">
-                <div class="jm-label-row">
-                  <label for="minRagInput" data-jm-i18n="minRagLabel">Min RAG relevance filter</label>
-                  <strong class="jm-val-pill" id="minRagVal">0.20</strong>
-                </div>
-                <input id="minRagInput" type="range" min="0" max="0.9" step="0.05" value="0.20" class="jm-range" />
               </div>
               <label class="jm-checkbox">
                 <input type="checkbox" id="includeCompCheckbox" checked />
@@ -253,10 +169,11 @@
           <div class="jm-actions-stack">
             <button type="button" class="jm-btn jm-btn--primary jm-btn--full" id="runBtn">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="9" cy="9" r="6" />
-                <path d="M13.5 13.5L17.5 17.5" />
+                <path d="M8.5 11.5l3-3" />
+                <path d="M11 6l1.5-1.5a3.18 3.18 0 0 1 4.5 4.5L15.5 10.5" />
+                <path d="M9 14l-1.5 1.5a3.18 3.18 0 0 1-4.5-4.5L4.5 9.5" />
               </svg>
-              <span id="runBtnLabel" data-jm-i18n="runSearchBtn">Find Most Relevant Offers &amp; Adapt CVs</span>
+              <span id="runBtnLabel" data-jm-i18n="runUrlBtn">Adapt CV from URL</span>
             </button>
 
             <button type="button" class="jm-btn jm-btn--secondary jm-btn--full" id="loadSampleBtn">
@@ -283,18 +200,18 @@
     </aside>
 
     <!-- Right Main Workspace -->
-    <section class="jm-main" aria-label="Matched Offers and Tailored CVs">
+    <section class="jm-main" aria-label="Adapted CV Result">
       <div class="jm-main__scroll" id="mainScroll">
         <!-- Empty State -->
         <div class="jm-empty" id="emptyState">
           <div class="jm-empty__hero">
             <span class="jm-eyebrow">Anti-Hallucination CV Adaptation</span>
-            <h2 class="jm-empty__title" data-jm-i18n="emptyTitle">Find the most relevant offers and get a tailored CV for each</h2>
+            <h2 class="jm-empty__title" data-jm-i18n="emptyTitle">Paste a job offer URL to generate a tailored CV</h2>
             <p class="jm-empty__desc" data-jm-i18n="emptyDesc">
-              Enter a job title and the number of most relevant offers on the left. We fetch live postings via Apify, rank them against 254 atomic catalog experiences with Gemini embeddings, and generate a zero-invention adapted CV for every matched offer using Groq.
+              Paste any job posting link on the left. We scrape the offer via Apify, match it against 254 atomic catalog experiences with Gemini embeddings, and generate a zero-invention adapted CV with Groq.
             </p>
             <div class="jm-empty__ctas">
-              <button type="button" class="jm-btn jm-btn--primary" id="emptyRunBtn" data-jm-i18n="emptyRunBtn">Run Live Search Now</button>
+              <button type="button" class="jm-btn jm-btn--primary" id="emptyRunBtn" data-jm-i18n="emptyRunBtn">Paste a URL &amp; Adapt CV</button>
               <button type="button" class="jm-btn jm-btn--secondary" id="emptySampleBtn" data-jm-i18n="loadSampleBtn">Load Interactive Sample</button>
             </div>
           </div>
@@ -302,49 +219,31 @@
           <div class="jm-arch-grid">
             <article class="jm-arch-card">
               <span class="jm-arch-card__step">01</span>
-              <h3 data-jm-i18n="step1Title">Apify Fetching &amp; JobSpec</h3>
-              <p data-jm-i18n="step1Desc">Fetches live job postings via Apify (Indeed, LinkedIn, HelloWork, WTTJ, or any direct URL), deduplicates results, and extracts must-have skills, tools, responsibilities, and ATS wording.</p>
+              <h3 data-jm-i18n="step1Title">URL Extraction &amp; JobSpec</h3>
+              <p data-jm-i18n="step1Desc">Scrapes the pasted job posting URL via Apify (with HTML/JSON-LD fallback), removes unrelated sidebars, and extracts must-have skills, tools, responsibilities, and ATS wording.</p>
             </article>
             <article class="jm-arch-card">
               <span class="jm-arch-card__step">02</span>
-              <h3 data-jm-i18n="step2Title">Gemini Hybrid RAG Ranking</h3>
-              <p data-jm-i18n="step2Desc">Ranks offers by relevance against 254 atomic catalog bullets (gemini-embedding-2-preview + exact tool overlap bonus) to keep only the top N offers.</p>
+              <h3 data-jm-i18n="step2Title">Gemini Hybrid RAG Retrieval</h3>
+              <p data-jm-i18n="step2Desc">Retrieves the most relevant atomic catalog bullets using gemini-embedding-2-preview cosine similarity plus an exact tool overlap bonus.</p>
             </article>
             <article class="jm-arch-card">
               <span class="jm-arch-card__step">03</span>
-              <h3 data-jm-i18n="step3Title">Groq Zero-Invention CVs</h3>
-              <p data-jm-i18n="step3Desc">Rotates across Groq LLMs to tailor concise, traceable CV bullets bound to source IDs and transparently flags any missing skill gaps.</p>
+              <h3 data-jm-i18n="step3Title">Groq Zero-Invention CV</h3>
+              <p data-jm-i18n="step3Desc">Rotates across Groq LLMs to tailor 13 concise, traceable CV bullets bound to source catalog IDs and transparently flags any missing skill gaps.</p>
             </article>
           </div>
         </div>
 
-        <!-- Results Workspace (ALL offers shown with their adapted CVs) -->
+        <!-- Results Workspace -->
         <div class="jm-results" id="resultsWorkspace" hidden>
           <!-- Sample Mode Notice -->
           <div class="jm-sample-banner" id="sampleBanner" hidden>
-            <span data-jm-i18n="sampleBannerText">Viewing interactive sample grounded in real Catalog.txt bullet IDs. Click "Find Most Relevant Offers &amp; Adapt CVs" on the left to run a live search.</span>
+            <span data-jm-i18n="sampleBannerText">Viewing interactive sample grounded in real Catalog.txt bullet IDs. Paste a job offer URL on the left and click "Adapt CV from URL" to run a live adaptation.</span>
           </div>
 
-          <!-- Summary Header & Quick Jump Strip -->
-          <div class="jm-offers-header">
-            <div class="jm-offers-meta">
-              <h2 class="jm-section-title" data-jm-i18n="matchedOffersHeading">Most Relevant Offers &amp; Adapted CVs</h2>
-              <span class="jm-count-pill" id="offersCountPill">0 offers</span>
-              <span class="jm-count-pill jm-count-pill--muted" id="filteredCountPill" hidden>0 filtered</span>
-            </div>
-          </div>
-
-          <!-- Quick Jump Cards -->
-          <div class="jm-offers-strip" id="offersStrip" aria-label="Jump to matched offer"></div>
-
-          <!-- All Offer + Adapted CV Cards -->
+          <!-- Adapted CV Card -->
           <div class="jm-cards-stack" id="offersCardsContainer"></div>
-
-          <!-- Skipped Offers Collapsible -->
-          <details class="jm-details jm-skipped-box" id="skippedDetails" hidden>
-            <summary id="skippedSummary">Filtered / Lower-Relevance Offers</summary>
-            <div id="skippedList" class="jm-skipped-list"></div>
-          </details>
         </div>
       </div>
     </section>
@@ -353,6 +252,6 @@
   <!-- Toast notification -->
   <div class="jm-toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="matcher.js?v=11"></script>
+  <script src="matcher.js?v=12"></script>
 </body>
 </html>

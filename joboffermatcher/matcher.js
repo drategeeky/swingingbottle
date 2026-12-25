@@ -40,46 +40,9 @@
     },
   };
 
-  const SEARCH_PRESETS = {
-    mlops: {
-      jobTitle: "MLOps Engineer",
-      location: "France",
-    },
-    platform: {
-      jobTitle: "ML Platform Engineer",
-      location: "Paris",
-    },
-    ds: {
-      jobTitle: "Senior Data Scientist",
-      location: "France",
-    },
-    edge: {
-      jobTitle: "Embedded AI & Computer Vision Engineer",
-      location: "Toulouse",
-    },
-    llm: {
-      jobTitle: "AI Engineer RAG & LLM",
-      location: "Lyon",
-    },
-  };
-
-  const EXAMPLE_OFFER_TEXT = `Senior MLOps Engineer — AeroCloud AI (Remote / Toulouse)
-
-We are seeking a Senior MLOps Engineer to industrialize our computer vision and forecasting models across Kubernetes clusters.
-
-Responsibilities:
-- Build reproducible ML CI/CD pipelines (training, validation, shadow and canary rollouts) with MLflow, Kubeflow, Docker, and GitHub Actions.
-- Operate low-latency model serving APIs using FastAPI and KServe with GPU autoscaling.
-- Maintain a shared offline/online feature store to eliminate training/serving skew.
-- Implement production observability and automated data/model drift monitoring (Prometheus, Grafana, Evidently AI) triggering continuous retraining.
-- Manage infrastructure as code with Terraform on AWS EKS.
-
-Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, Feast, Prometheus, Grafana, Evidently AI, GitHub Actions, Terraform.`;
-
   // Interactive sample grounded 100% in real Catalog.txt bullet IDs
   const SAMPLE_RESPONSE = {
-    processed: 2,
-    filtered_out: 1,
+    processed: 1,
     results: [
       {
         offer: {
@@ -89,7 +52,7 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
           url: "",
           snippet:
             "Build reproducible ML CI/CD pipelines, KServe/FastAPI serving on Kubernetes, Feast feature store, and Evidently/Prometheus drift monitoring.",
-          content: EXAMPLE_OFFER_TEXT,
+          content: "",
           source: "sample",
         },
         job_spec: {
@@ -277,163 +240,6 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
           ],
         },
       },
-      {
-        offer: {
-          offer_id: "sample-edge-02",
-          title: "Embedded Computer Vision & Edge AI Engineer",
-          company: "AgroRobotics Systems (Sample)",
-          url: "",
-          snippet:
-            "Optimize PyTorch/TensorFlow vision models with ONNX and TensorRT int8 quantization for real-time C++20/ROS 2 embedded targets.",
-          content: "",
-          source: "sample",
-        },
-        job_spec: {
-          title: "Embedded Computer Vision & Edge AI Engineer",
-          company: "AgroRobotics Systems (Sample)",
-          must_have_skills: [
-            "Real-time C++20 inference optimization under strict latency/memory budgets",
-            "Model export and INT8/FP16 quantization (ONNX, TensorRT)",
-            "Embedded Linux / Yocto & ROS 2 integration",
-            "Hardware-in-the-loop CI/CD & deterministic fallback",
-          ],
-          tools: [
-            "C/C++",
-            "Python",
-            "PyTorch",
-            "TensorFlow",
-            "ONNX",
-            "TensorRT",
-            "ROS 2",
-            "Yocto",
-            "RTOS",
-            "Docker",
-            "CUDA",
-          ],
-          responsibilities: [
-            "Convert and quantize neural networks to TensorRT/ONNX for edge devices",
-            "Integrate real-time inference loops in C++20 / ROS 2 / RTOS with safe fallback",
-            "Automate hardware-in-the-loop latency regression testing",
-          ],
-          exact_wording: [
-            "INT8/FP16 quantization",
-            "real-time inference",
-            "hardware-in-the-loop",
-            "latency regression",
-            "safe fallback",
-          ],
-        },
-        rag_score: 0.865,
-        llm_model: "openai/gpt-oss-20b",
-        retrieved_bullets: [
-          {
-            id: "AME-CV.2",
-            experience_id: "exp_ametek_2020",
-            role: "Software Engineer",
-            company: "AMETEK",
-            period: "2020 - 2022",
-            action:
-              "Ajout de modules de planification temps réel par IA embarquée, taux d'erreur réduit de 22 % et latence réduite de 68 %.",
-            impact:
-              "Ajout de modules de planification temps réel par IA embarquée, taux d'erreur réduit de 22 % et latence réduite de 68 %.",
-            tools: ["C/C++", "Python", "PyTorch", "TensorRT", "RTOS"],
-            domains: ["edge & embedded AI", "production ML"],
-            complementary: false,
-            score: 0.948,
-            matched_tools: ["C/C++", "Python", "PyTorch", "TensorRT", "RTOS"],
-          },
-          {
-            id: "AME-4.1",
-            experience_id: "exp_ametek_2020",
-            role: "Software Engineer",
-            company: "AMETEK",
-            period: "2020 - 2022",
-            action:
-              "Exporter PyTorch vers ONNX puis vers un moteur TensorRT (FP16/INT8, pruning/quantization), construit par cible matérielle et par version de TensorRT.",
-            impact: "",
-            tools: ["PyTorch", "ONNX", "TensorRT"],
-            domains: ["edge & embedded AI", "GPU optimization"],
-            complementary: false,
-            score: 0.927,
-            matched_tools: ["PyTorch", "ONNX", "TensorRT"],
-          },
-          {
-            id: "AME-4.2",
-            experience_id: "exp_ametek_2020",
-            role: "Software Engineer",
-            company: "AMETEK",
-            period: "2020 - 2022",
-            action:
-              "Intégrer un wrapper C++20 à la boucle temps réel sous RTOS, avec dégradation sûre : retour à l'algorithme classique si l'inférence dépasse son budget ou si la confiance est trop faible.",
-            impact: "",
-            tools: ["C/C++", "RTOS"],
-            domains: ["edge & embedded AI"],
-            complementary: false,
-            score: 0.892,
-            matched_tools: ["C/C++", "RTOS"],
-          },
-          {
-            id: "INR-4.3",
-            experience_id: "exp_inrae_2023",
-            role: "Data Scientist",
-            company: "INRAE",
-            period: "2023 - 2025",
-            action:
-              "Ravageurs : modèle ONNX (Yocto + ROS 2, nœuds capteur, inférence, décision, actionneur) ou binaire int8 Edge Impulse intégré au firmware C/C++ sous RTOS ; CI Jenkins (cross-compilation, Pytest, tests C++, banc matériel) ; mises à jour OTA avec partition A/B et rollback.",
-            impact: "",
-            tools: ["ONNX", "Yocto", "ROS 2", "Edge Impulse", "C/C++", "RTOS", "Jenkins", "Pytest"],
-            domains: ["edge & embedded AI", "CI/CD"],
-            complementary: false,
-            score: 0.881,
-            matched_tools: ["ONNX", "Yocto", "ROS 2", "C/C++", "RTOS"],
-          },
-        ],
-        tailored_cv: {
-          target_role: "Embedded Computer Vision & Edge AI Engineer",
-          match_score: 94,
-          summary:
-            "Ingénieur logiciel et Docteur en IA (Ph. D. IoT & computer vision) spécialisé dans la real-time inference embarquée (C++20, RTOS, ROS 2, Yocto, TensorRT, ONNX). Réduction prouvée de 68 % de la latence et 22 % du taux d'erreur en métrologie 3D embarquée.",
-          adapted_bullets: [
-            {
-              experience_id: "exp_ametek_2020",
-              source_bullet_ids: ["AME-CV.2", "AME-4.1"],
-              rewritten_text:
-                "Déploiement de modules d'IA embarquée (PyTorch → ONNX → TensorRT avec INT8/FP16 quantization) réduisant la latence de 68 % et le taux d'erreur de 22 %.",
-              used_offer_terms: ["INT8/FP16 quantization"],
-            },
-            {
-              experience_id: "exp_ametek_2020",
-              source_bullet_ids: ["AME-4.2"],
-              rewritten_text:
-                "Intégration d'un wrapper C++20 de real-time inference sous RTOS avec safe fallback vers l'algorithme classique en cas de dépassement de budget.",
-              used_offer_terms: ["real-time inference", "safe fallback"],
-            },
-            {
-              experience_id: "exp_inrae_2023",
-              source_bullet_ids: ["INR-4.3"],
-              rewritten_text:
-                "Intégration de modèles ONNX et binaires int8 sous Yocto + ROS 2 / RTOS avec banc matériel Jenkins (hardware-in-the-loop) et mises à jour OTA A/B.",
-              used_offer_terms: ["hardware-in-the-loop"],
-            },
-          ],
-          missing_gaps: ["Custom CUDA kernel authoring (absent du catalog)"],
-        },
-      },
-    ],
-    skipped: [
-      {
-        offer: {
-          offer_id: "sample-skip-03",
-          title: "SAP ERP Functional Consultant",
-          company: "LegacyCorp",
-          url: "",
-          snippet: "",
-          content: "",
-          source: "sample",
-        },
-        rag_score: 0.142,
-        reason: "RAG relevance score 0.142 below threshold 0.200",
-      },
     ],
   };
 
@@ -446,7 +252,7 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       navContact: "Contact",
       appTitle: "Job Offer Matcher",
       appSubtitle:
-        "Enter a job title and how many of the most relevant job offers to retrieve. Each offer is ranked by hybrid RAG and paired with its strictly grounded adapted CV.",
+        "Paste a job offer URL to automatically extract the posting, match it against your atomic experience catalog via hybrid RAG, and generate a strictly grounded adapted CV.",
       apiChecking: "Connecting…",
       apiOnline: "API Ready",
       apiOffline: "Waking / Offline",
@@ -454,49 +260,32 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       apiKeyLabel: "Optional x-api-key",
       apiKeyPlaceholder: "Not needed in public mode",
       testConn: "Test Connection",
-      modeSearch: "Search Offers",
-      modePaste: "Paste Offer",
-      jobTitleLabel: "Job Title",
-      jobTitlePlaceholder: "e.g. MLOps Engineer, Senior Data Scientist, AI Engineer",
-      quickPresets: "Quick job titles:",
-      maxOffersLabel: "Number of most relevant offers",
-      timeRangeLabel: "Posted within",
-      timeDay: "< 1 day",
-      timeWeek: "< 1 week",
-      timeMonth: "< 1 month",
-      timeYear: "< 1 year",
-      timeAny: "Any",
-      locationLabel: "Location in France",
-      sourcesLabel: "Sources (France only):",
       offerUrlLabel: "Job Offer URL",
       offerUrlPlaceholder: "https://www.welcometothejungle.com/fr/companies/...",
       offerUrlHint:
-        "Paste a job posting link — we automatically fetch the offer, extract the role & stack, and tailor your CV.",
+        "Supports Indeed, LinkedIn, HelloWork, Welcome to the Jungle, and direct company career pages.",
       pipelineParams: "Advanced & API Settings",
       cvLangLabel: "CV Language",
       topNLabel: "Top-N RAG bullets",
-      minRagLabel: "Min RAG relevance filter",
       includeCompLabel: "Include [+] complementary catalog bullets",
-      runSearchBtn: "Find Most Relevant Offers & Adapt CVs",
-      runPasteBtn: "Analyze Offer & Adapt CV",
-      runningBtn: "Matching Offers & Tailoring CVs…",
+      runUrlBtn: "Adapt CV from URL",
+      runningBtn: "Fetching URL & Tailoring CV…",
       loadSampleBtn: "Load Interactive Sample",
-      emptyRunBtn: "Run Live Search Now",
-      emptyTitle: "Find the most relevant offers and get a tailored CV for each",
+      emptyRunBtn: "Paste a URL & Adapt CV",
+      emptyTitle: "Paste a job offer URL to generate a tailored CV",
       emptyDesc:
-        "Enter a job title and the number of most relevant offers on the left. We fetch live postings via Apify, rank them against 254 atomic catalog experiences with Gemini embeddings, and generate a zero-invention adapted CV for every matched offer using Groq.",
-      step1Title: "Apify Fetching & JobSpec",
+        "Paste any job posting link on the left. We scrape the offer via Apify, match it against 254 atomic catalog experiences with Gemini embeddings, and generate a zero-invention adapted CV with Groq.",
+      step1Title: "URL Extraction & JobSpec",
       step1Desc:
-        "Fetches live job postings via Apify (Indeed, LinkedIn, HelloWork, WTTJ, or any direct URL), deduplicates results, and extracts must-have skills, tools, responsibilities, and ATS wording.",
-      step2Title: "Gemini Hybrid RAG Ranking",
+        "Scrapes the pasted job posting URL via Apify (with HTML/JSON-LD fallback), removes unrelated sidebars, and extracts must-have skills, tools, responsibilities, and ATS wording.",
+      step2Title: "Gemini Hybrid RAG Retrieval",
       step2Desc:
-        "Ranks offers by relevance against 254 atomic catalog bullets (gemini-embedding-2-preview + exact tool overlap bonus) to keep only the top N offers.",
-      step3Title: "Groq Zero-Invention CVs",
+        "Retrieves the most relevant atomic catalog bullets using gemini-embedding-2-preview cosine similarity plus an exact tool overlap bonus.",
+      step3Title: "Groq Zero-Invention CV",
       step3Desc:
-        "Rotates across Groq LLMs to tailor concise, traceable CV bullets bound to source IDs and transparently flags any missing skill gaps.",
+        "Rotates across Groq LLMs to tailor 13 concise, traceable CV bullets bound to source catalog IDs and transparently flags any missing skill gaps.",
       sampleBannerText:
-        'Viewing interactive sample grounded in real Catalog.txt bullet IDs. Click "Find Most Relevant Offers & Adapt CVs" on the left to run a live search.',
-      matchedOffersHeading: "Most Relevant Offers & Adapted CVs",
+        'Viewing interactive sample grounded in real Catalog.txt bullet IDs. Paste a job offer URL on the left and click "Adapt CV from URL" to run a live adaptation.',
       viewPosting: "View posting ↗",
       tabTailoredCv: "Adapted CV",
       tabJobSpec: "JobSpec Analysis",
@@ -518,19 +307,16 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       noGaps: "No major gaps detected for this offer.",
       copiedToast: "Tailored CV Markdown copied to clipboard!",
       invalidUrlErr: "Please enter a valid job offer URL starting with http:// or https://.",
-      missingJobTitleErr: "Please enter a job title to search.",
-      stageSearch: "Fetching offers via Apify, ranking via Gemini RAG & adapting CVs with Groq…",
-      stagePaste: "Fetching job offer via Apify, running Gemini RAG & adapting CV with Groq…",
-      stageHint: "First request after Render sleep may take ~25–50s (cold start + embeddings).",
-      noResultsMsg:
-        "No offers matched above the minimum RAG threshold. Try a broader job title or lowering the Min RAG filter in Advanced Settings.",
+      stageUrl: "Fetching job offer via Apify, running Gemini RAG & adapting CV with Groq…",
+      stageHint: "First request after Render sleep may take ~25–50s (cold start + scraping).",
+      noResultsMsg: "No adapted CV could be generated from this URL. Please try another job posting link.",
     },
     fr: {
       navFounder: "Fondateur",
       navContact: "Contact",
       appTitle: "Job Offer Matcher",
       appSubtitle:
-        "Saisissez un intitulé de poste et le nombre d'offres les plus pertinentes souhaitées. Chaque offre est classée par RAG hybride et présentée avec son CV adapté sans hallucination.",
+        "Collez l'URL d'une offre d'emploi pour extraire automatiquement l'annonce, la rapprocher de votre catalog d'expériences par RAG hybride et générer un CV adapté sans hallucination.",
       apiChecking: "Connexion…",
       apiOnline: "API Prête",
       apiOffline: "Réveil / Hors ligne",
@@ -538,49 +324,32 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       apiKeyLabel: "Clé x-api-key (optionnelle)",
       apiKeyPlaceholder: "Non requise en mode public",
       testConn: "Tester la connexion",
-      modeSearch: "Rechercher",
-      modePaste: "Coller une offre",
-      jobTitleLabel: "Intitulé du poste",
-      jobTitlePlaceholder: "ex. MLOps Engineer, Data Scientist Senior, Ingénieur IA",
-      quickPresets: "Postes rapides :",
-      maxOffersLabel: "Nombre d'offres les plus pertinentes",
-      timeRangeLabel: "Publiée depuis",
-      timeDay: "< 1 jour",
-      timeWeek: "< 1 sem.",
-      timeMonth: "< 1 mois",
-      timeYear: "< 1 an",
-      timeAny: "Toutes",
-      locationLabel: "Localisation en France",
-      sourcesLabel: "Sources (France uniquement) :",
       offerUrlLabel: "URL de l'offre d'emploi",
       offerUrlPlaceholder: "https://www.welcometothejungle.com/fr/companies/...",
       offerUrlHint:
-        "Collez le lien d'une offre — nous récupérons automatiquement l'annonce, extrayons le poste et la stack, et adaptons votre CV.",
+        "Compatible Indeed, LinkedIn, HelloWork, Welcome to the Jungle et pages carrières directes.",
       pipelineParams: "Paramètres avancés & API",
       cvLangLabel: "Langue du CV",
       topNLabel: "Top-N bullets RAG",
-      minRagLabel: "Seuil de pertinence RAG",
       includeCompLabel: "Inclure les tâches complémentaires [+] du catalog",
-      runSearchBtn: "Trouver les offres pertinentes & Adapter les CV",
-      runPasteBtn: "Analyser l'offre & Adapter le CV",
-      runningBtn: "Recherche RAG & génération des CV…",
+      runUrlBtn: "Adapter le CV depuis l'URL",
+      runningBtn: "Extraction de l'URL & génération du CV…",
       loadSampleBtn: "Charger l'exemple interactif",
-      emptyRunBtn: "Lancer une recherche réelle",
-      emptyTitle: "Trouvez les offres les plus pertinentes avec un CV adapté pour chacune",
+      emptyRunBtn: "Coller une URL & Adapter le CV",
+      emptyTitle: "Collez l'URL d'une offre pour générer un CV adapté",
       emptyDesc:
-        "Indiquez un intitulé de poste et le nombre d'offres souhaité à gauche. Nous récupérons les offres via Apify, les classons par pertinence sur 254 bullets atomiques via Gemini Embeddings et générons un CV adapté sans invention pour chaque offre avec Groq.",
-      step1Title: "Collecte Apify & JobSpec",
+        "Collez le lien d'une annonce à gauche. Nous extrayons l'offre via Apify, sélectionnons les expériences pertinentes parmi 254 bullets atomiques via Gemini Embeddings et générons un CV adapté sans invention avec Groq.",
+      step1Title: "Extraction URL & JobSpec",
       step1Desc:
-        "Récupère les offres via Apify (Indeed, LinkedIn, HelloWork, WTTJ ou URL directe), déduplique les résultats et extrait compétences, outils, missions et wording ATS.",
-      step2Title: "Classement RAG Hybride Gemini",
+        "Extrait l'annonce collée via Apify (avec repli HTML/JSON-LD), supprime les offres similaires parasites et extrait compétences, outils, missions et wording ATS.",
+      step2Title: "RAG Hybride Gemini",
       step2Desc:
-        "Classe les offres face aux 254 bullets atomiques du catalog (gemini-embedding-2-preview + bonus outils exacts) pour garder les N plus pertinentes.",
+        "Sélectionne les bullets atomiques les plus pertinents via gemini-embedding-2-preview (similarité cosinus + bonus outils exacts).",
       step3Title: "CV Zéro Invention via Groq",
       step3Desc:
-        "Alterne entre les modèles Groq pour rédiger des bullets concis liés aux source_bullet_ids et lister les écarts réels.",
+        "Alterne entre les modèles Groq pour rédiger 13 bullets concis liés aux source_bullet_ids et lister les écarts réels.",
       sampleBannerText:
-        "Aperçu interactif basé sur de vrais identifiants de Catalog.txt. Cliquez sur « Trouver les offres pertinentes & Adapter les CV » à gauche pour lancer une recherche réelle.",
-      matchedOffersHeading: "Offres les plus pertinentes & CV adaptés",
+        "Aperçu interactif basé sur de vrais identifiants de Catalog.txt. Collez une URL d'offre à gauche et cliquez sur « Adapter le CV depuis l'URL » pour lancer une adaptation réelle.",
       viewPosting: "Voir l'annonce ↗",
       tabTailoredCv: "CV Adapté",
       tabJobSpec: "Analyse JobSpec",
@@ -602,12 +371,9 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       noGaps: "Aucun écart majeur détecté pour cette offre.",
       copiedToast: "CV adapté (Markdown) copié dans le presse-papiers !",
       invalidUrlErr: "Veuillez saisir une URL d'offre valide commençant par http:// ou https://.",
-      missingJobTitleErr: "Veuillez saisir un intitulé de poste à rechercher.",
-      stageSearch: "Collecte Apify, classement RAG Gemini & adaptation des CV avec Groq…",
-      stagePaste: "Extraction de l'offre via Apify, RAG Gemini & adaptation du CV avec Groq…",
+      stageUrl: "Extraction de l'offre via Apify, RAG Gemini & adaptation du CV avec Groq…",
       stageHint: "La première requête après mise en veille Render peut prendre ~25–50 s.",
-      noResultsMsg:
-        "Aucune offre n'a dépassé le seuil RAG minimum. Essayez un intitulé plus large ou réduisez le seuil dans Paramètres avancés.",
+      noResultsMsg: "Aucun CV adapté n'a pu être généré depuis cette URL. Essayez un autre lien d'offre.",
     },
   };
 
@@ -615,8 +381,6 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
   // State
   // =========================================================================
   let currentLang = localStorage.getItem("sb-lang") === "fr" ? "fr" : "en";
-  let currentMode = "search";
-  let currentTimeRange = "week";
   let currentResponse = null;
   let isSampleMode = false;
   let catalogBulletsById = {};
@@ -709,7 +473,6 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       btn.setAttribute("aria-checked", String(active));
     });
 
-    updateRunButtonLabel();
     if (currentResponse) renderResponse(currentResponse);
   }
 
@@ -829,63 +592,8 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
   document.getElementById("testConnBtn").addEventListener("click", () => checkApiHealth(true));
 
   // =========================================================================
-  // Mode Switching, Presets & Offer Count Controls
+  // URL Input & Pipeline Execution
   // =========================================================================
-  function updateRunButtonLabel() {
-    const label = document.getElementById("runBtnLabel");
-    label.textContent = currentMode === "search" ? t("runSearchBtn") : t("runPasteBtn");
-  }
-
-  function setMode(mode) {
-    currentMode = mode;
-    document.getElementById("tabSearch").classList.toggle("is-active", mode === "search");
-    document.getElementById("tabSearch").setAttribute("aria-selected", String(mode === "search"));
-    document.getElementById("tabPaste").classList.toggle("is-active", mode === "paste");
-    document.getElementById("tabPaste").setAttribute("aria-selected", String(mode === "paste"));
-    document.getElementById("panelSearch").hidden = mode !== "search";
-    document.getElementById("panelPaste").hidden = mode !== "paste";
-    showError("");
-    updateRunButtonLabel();
-  }
-
-  document.getElementById("tabSearch").addEventListener("click", () => setMode("search"));
-  document.getElementById("tabPaste").addEventListener("click", () => setMode("paste"));
-
-  document.querySelectorAll("[data-preset]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const p = SEARCH_PRESETS[btn.getAttribute("data-preset")];
-      if (!p) return;
-      document.getElementById("jobTitleInput").value = p.jobTitle;
-      document.getElementById("locationInput").value = p.location;
-    });
-  });
-
-  const maxOffersInput = document.getElementById("maxOffersInput");
-  function syncQuickNumBtns() {
-    const val = parseInt(maxOffersInput.value, 10);
-    document.querySelectorAll("[data-num-offers]").forEach((b) => {
-      b.classList.toggle("is-active", parseInt(b.getAttribute("data-num-offers"), 10) === val);
-    });
-  }
-  document.querySelectorAll("[data-num-offers]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      maxOffersInput.value = btn.getAttribute("data-num-offers");
-      syncQuickNumBtns();
-    });
-  });
-  maxOffersInput.addEventListener("input", syncQuickNumBtns);
-
-  document.querySelectorAll("[data-time-range]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      currentTimeRange = btn.getAttribute("data-time-range") || "week";
-      document.querySelectorAll("[data-time-range]").forEach((b) => {
-        const active = b.getAttribute("data-time-range") === currentTimeRange;
-        b.classList.toggle("is-active", active);
-        b.setAttribute("aria-checked", String(active));
-      });
-    });
-  });
-
   const offerUrlInput = document.getElementById("offerUrlInput");
   offerUrlInput.addEventListener("keydown", (e) => {
     if (e.key === "Enter") {
@@ -894,31 +602,35 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
     }
   });
 
-  const minRagInput = document.getElementById("minRagInput");
-  const minRagVal = document.getElementById("minRagVal");
-  minRagInput.addEventListener("input", () => {
-    minRagVal.textContent = Number(minRagInput.value).toFixed(2);
-  });
-
-  // =========================================================================
-  // Pipeline Execution
-  // =========================================================================
-  function setLoading(loading, stageText = "") {
+  function setLoading(loading) {
     const runBtn = document.getElementById("runBtn");
     const progressCard = document.getElementById("progressCard");
     runBtn.disabled = loading;
     progressCard.hidden = !loading;
     if (loading) {
       document.getElementById("runBtnLabel").textContent = t("runningBtn");
-      document.getElementById("progressStage").textContent = stageText;
+      document.getElementById("progressStage").textContent = t("stageUrl");
       document.getElementById("progressMsg").textContent = t("stageHint");
     } else {
-      updateRunButtonLabel();
+      document.getElementById("runBtnLabel").textContent = t("runUrlBtn");
     }
   }
 
   async function runPipeline() {
     showError("");
+
+    const offerUrl = (offerUrlInput.value || "").trim();
+    let parsedUrl = null;
+    try {
+      parsedUrl = new URL(offerUrl);
+    } catch {
+      parsedUrl = null;
+    }
+    if (!parsedUrl || !["http:", "https:"].includes(parsedUrl.protocol)) {
+      showError(t("invalidUrlErr"));
+      offerUrlInput.focus();
+      return;
+    }
 
     const language = document.getElementById("cvLangSelect").value;
     const topN = Math.max(
@@ -927,59 +639,18 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
     );
     const includeComp = document.getElementById("includeCompCheckbox").checked;
 
-    let endpoint = "";
-    let payload = null;
-    let stageText = "";
+    const payload = {
+      url: offerUrl,
+      include_complementary: includeComp,
+      top_n_bullets: topN,
+      language,
+    };
 
-    if (currentMode === "search") {
-      const jobTitle = (document.getElementById("jobTitleInput").value || "").trim();
-      if (!jobTitle) {
-        showError(t("missingJobTitleErr"));
-        return;
-      }
-      const requestedOffers = Math.max(
-        1,
-        Math.min(10, parseInt(maxOffersInput.value, 10) || 3)
-      );
-      endpoint = "/jobs/adapt";
-      payload = {
-        job_title: jobTitle,
-        location: (document.getElementById("locationInput").value || "France").trim(),
-        time_range: currentTimeRange,
-        max_offers: requestedOffers,
-        include_complementary: includeComp,
-        min_rag_score: parseFloat(minRagInput.value) || 0.2,
-        top_n_bullets: topN,
-        language,
-      };
-      stageText = t("stageSearch");
-    } else {
-      const offerUrl = (offerUrlInput.value || "").trim();
-      let parsedUrl = null;
-      try {
-        parsedUrl = new URL(offerUrl);
-      } catch {
-        parsedUrl = null;
-      }
-      if (!parsedUrl || !["http:", "https:"].includes(parsedUrl.protocol)) {
-        showError(t("invalidUrlErr"));
-        return;
-      }
-      endpoint = "/jobs/adapt-url";
-      payload = {
-        url: offerUrl,
-        include_complementary: includeComp,
-        top_n_bullets: topN,
-        language,
-      };
-      stageText = t("stagePaste");
-    }
-
-    setLoading(true, stageText);
+    setLoading(true);
     const ctrl = new AbortController();
     const reqTimeout = setTimeout(() => ctrl.abort(), 120000);
     try {
-      const resp = await fetch(`${getApiBase()}${endpoint}`, {
+      const resp = await fetch(`${getApiBase()}/jobs/adapt-url`, {
         method: "POST",
         headers: buildAuthHeaders({ "Content-Type": "application/json" }),
         body: JSON.stringify(payload),
@@ -988,7 +659,7 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
 
       const body = await resp.json().catch(() => ({}));
       if (!resp.ok) {
-        if (resp.status === 401 || resp.status === 422) {
+        if (resp.status === 401) {
           document.getElementById("advancedDetails").open = true;
         }
         throw new Error(body.detail || `API returned HTTP ${resp.status}`);
@@ -1012,7 +683,13 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
   }
 
   document.getElementById("runBtn").addEventListener("click", runPipeline);
-  document.getElementById("emptyRunBtn").addEventListener("click", runPipeline);
+  document.getElementById("emptyRunBtn").addEventListener("click", () => {
+    if ((offerUrlInput.value || "").trim()) {
+      runPipeline();
+    } else {
+      offerUrlInput.focus();
+    }
+  });
 
   function loadInteractiveSample() {
     showError("");
@@ -1024,7 +701,7 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
   document.getElementById("emptySampleBtn").addEventListener("click", loadInteractiveSample);
 
   // =========================================================================
-  // Rendering ALL Offers + Their Adapted CVs
+  // Rendering Adapted CV Result
   // =========================================================================
   function lookupSourceBullet(bulletId, item) {
     const fromRetrieved = (item.retrieved_bullets || []).find((b) => b.id === bulletId);
@@ -1086,10 +763,9 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
     header.innerHTML = `
       <div class="jm-detail-header__info">
         <div class="jm-detail-badges">
-          <span class="jm-rank-pill">#${idx + 1}</span>
           <span class="jm-company-pill">${escapeHtml(spec.company || item.offer.company || "Company")}</span>
           ${
-            item.offer?.source && !["sample", "manual", "search"].includes(item.offer.source)
+            item.offer?.source && !["sample", "url"].includes(item.offer.source)
               ? `<span class="jm-board-pill">${escapeHtml(item.offer.source)}</span>`
               : ""
           }
@@ -1123,7 +799,7 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
     `;
     article.appendChild(header);
 
-    // Toolbar (per-card subtabs + exports)
+    // Toolbar (subtabs + exports)
     const toolbar = document.createElement("div");
     toolbar.className = "jm-detail-toolbar";
     toolbar.innerHTML = `
@@ -1357,7 +1033,7 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
     `;
     article.appendChild(viewRag);
 
-    // Wire per-card subtabs
+    // Wire subtabs
     toolbar.querySelectorAll(".jm-subtab").forEach((tabBtn) => {
       tabBtn.addEventListener("click", () => {
         const view = tabBtn.getAttribute("data-view");
@@ -1372,7 +1048,7 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
       });
     });
 
-    // Wire per-card exports
+    // Wire exports
     toolbar.querySelector('[data-action="copy-md"]').addEventListener("click", async () => {
       const md = buildMarkdownForOffer(item);
       try {
@@ -1423,51 +1099,6 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
     document.getElementById("sampleBanner").hidden = !isSampleMode;
 
     const results = data.results || [];
-    const skipped = data.skipped || [];
-
-    document.getElementById("offersCountPill").textContent = `${results.length} ${
-      results.length === 1 ? "offer" : "offers"
-    }`;
-
-    const filteredPill = document.getElementById("filteredCountPill");
-    if (skipped.length > 0) {
-      filteredPill.hidden = false;
-      filteredPill.textContent = `${skipped.length} filtered`;
-    } else {
-      filteredPill.hidden = true;
-    }
-
-    // Quick jump strip
-    const strip = document.getElementById("offersStrip");
-    strip.innerHTML = "";
-    results.forEach((item, idx) => {
-      const score = item.tailored_cv?.match_score ?? 0;
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "jm-offer-card";
-      btn.innerHTML = `
-        <div class="jm-offer-card__top">
-          <span class="jm-offer-card__company">#${idx + 1} · ${escapeHtml(
-        item.job_spec?.company || item.offer?.company || "Company"
-      )}</span>
-          <span class="jm-score-pill" style="background:${scoreColor(score)}">${score}/100</span>
-        </div>
-        <div class="jm-offer-card__title">${escapeHtml(
-          item.tailored_cv?.target_role || item.job_spec?.title || "Role"
-        )}</div>
-        <div class="jm-offer-card__foot">
-          <span>RAG ${(item.rag_score ?? 0).toFixed(2)}</span>
-          <span>${(item.tailored_cv?.adapted_bullets || []).length} bullets</span>
-        </div>
-      `;
-      btn.addEventListener("click", () => {
-        const target = document.getElementById(`offer-card-${idx}`);
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
-      });
-      strip.appendChild(btn);
-    });
-
-    // Render ALL offers with their complete adapted CVs
     const container = document.getElementById("offersCardsContainer");
     container.innerHTML = "";
     if (!results.length) {
@@ -1479,32 +1110,9 @@ Must-have stack: Python, MLflow, Kubeflow, Kubernetes, Docker, FastAPI, KServe, 
         container.appendChild(buildOfferCardElement(item, idx));
       });
     }
-
-    // Render skipped offers
-    const box = document.getElementById("skippedDetails");
-    const list = document.getElementById("skippedList");
-    const summary = document.getElementById("skippedSummary");
-    if (!skipped.length) {
-      box.hidden = true;
-    } else {
-      box.hidden = false;
-      summary.textContent = `Filtered / Lower-Relevance Offers (${skipped.length})`;
-      list.innerHTML = skipped
-        .map(
-          (s) => `
-          <div class="jm-skipped-item">
-            <strong>${escapeHtml(s.offer?.title || "Offer")}</strong>
-            ${s.offer?.company ? ` — ${escapeHtml(s.offer.company)}` : ""}
-            <div>${escapeHtml(s.reason || "")}</div>
-          </div>
-        `
-        )
-        .join("");
-    }
   }
 
   // Initialize
-  syncQuickNumBtns();
   applyLanguage(currentLang);
   checkApiHealth(false);
 })();
