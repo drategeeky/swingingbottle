@@ -14,7 +14,7 @@
 
   <!-- Swinging Bottle base styles + Job Offer Matcher workbench styles -->
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="matcher.css?v=6" />
+  <link rel="stylesheet" href="matcher.css?v=7" />
 </head>
 <body class="jm-body">
   <header class="site-header">
@@ -175,13 +175,6 @@
               </svg>
               <span id="runBtnLabel" data-jm-i18n="runUrlBtn">Adapt CV from URL</span>
             </button>
-
-            <button type="button" class="jm-btn jm-btn--secondary jm-btn--full" id="loadSampleBtn">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 4.5l11 5.5-11 5.5V4.5Z" />
-              </svg>
-              <span data-jm-i18n="loadSampleBtn">Load Interactive Sample</span>
-            </button>
           </div>
 
           <!-- Progress Card -->
@@ -212,7 +205,6 @@
             </p>
             <div class="jm-empty__ctas">
               <button type="button" class="jm-btn jm-btn--primary" id="emptyRunBtn" data-jm-i18n="emptyRunBtn">Paste a URL &amp; Adapt CV</button>
-              <button type="button" class="jm-btn jm-btn--secondary" id="emptySampleBtn" data-jm-i18n="loadSampleBtn">Load Interactive Sample</button>
             </div>
           </div>
 
@@ -237,11 +229,6 @@
 
         <!-- Results Workspace -->
         <div class="jm-results" id="resultsWorkspace" hidden>
-          <!-- Sample Mode Notice -->
-          <div class="jm-sample-banner" id="sampleBanner" hidden>
-            <span data-jm-i18n="sampleBannerText">Viewing interactive sample grounded in real Catalog.txt bullet IDs. Paste a job offer URL on the left and click "Adapt CV from URL" to run a live adaptation.</span>
-          </div>
-
           <!-- Adapted CV Card -->
           <div class="jm-cards-stack" id="offersCardsContainer"></div>
         </div>
@@ -252,6 +239,6 @@
   <!-- Toast notification -->
   <div class="jm-toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="matcher.js?v=14"></script>
+  <script src="matcher.js?v=15"></script>
 </body>
 </html>

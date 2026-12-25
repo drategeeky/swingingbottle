@@ -581,16 +581,6 @@
   display: none;
 }
 
-.jm-sample-banner {
-  background: var(--jm-gold-soft);
-  border: 1px solid rgba(235, 180, 28, 0.45);
-  color: var(--jm-ink);
-  border-radius: 10px;
-  padding: 10px 14px;
-  font-size: 0.82rem;
-  font-weight: 500;
-}
-
 /* Detail Card */
 .jm-detail-card {
   background: #ffffff;
@@ -1100,7 +1090,6 @@
 @media print {
   .site-header,
   .jm-sidebar,
-  .jm-sample-banner,
   .jm-detail-toolbar,
   .jm-toast,
   .jm-block-hint,

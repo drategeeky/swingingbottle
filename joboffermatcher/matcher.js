@@ -40,209 +40,6 @@
     },
   };
 
-  // Interactive sample grounded 100% in real Catalog.txt bullet IDs
-  const SAMPLE_RESPONSE = {
-    processed: 1,
-    results: [
-      {
-        offer: {
-          offer_id: "sample-mlops-01",
-          title: "Senior MLOps Engineer — Production ML Platform",
-          company: "AeroCloud AI (Sample)",
-          url: "",
-          snippet:
-            "Build reproducible ML CI/CD pipelines, KServe/FastAPI serving on Kubernetes, Feast feature store, and Evidently/Prometheus drift monitoring.",
-          content: "",
-          source: "sample",
-        },
-        job_spec: {
-          title: "Senior MLOps Engineer — Production ML Platform",
-          company: "AeroCloud AI (Sample)",
-          must_have_skills: [
-            "ML CI/CD automation (training, validation, shadow & canary rollouts)",
-            "Low-latency model serving with GPU autoscaling",
-            "Offline/online feature store preventing training/serving skew",
-            "Production observability & automated drift monitoring (CM/CT)",
-            "Infrastructure as Code (Terraform on AWS EKS)",
-          ],
-          tools: [
-            "Python",
-            "MLflow",
-            "Kubeflow",
-            "Kubernetes",
-            "Docker",
-            "FastAPI",
-            "KServe",
-            "Feast",
-            "Prometheus",
-            "Grafana",
-            "Evidently AI",
-            "GitHub Actions",
-            "Terraform",
-            "AWS",
-          ],
-          responsibilities: [
-            "Design end-to-end ML CI/CD pipelines with shadow and canary deployment strategies",
-            "Serve vision and tabular models via FastAPI and KServe on Kubernetes",
-            "Eliminate training/serving skew through shared feature definitions",
-            "Monitor model drift and trigger controlled retraining pipelines",
-          ],
-          exact_wording: [
-            "ML CI/CD",
-            "shadow and canary",
-            "model serving",
-            "GPU autoscaling",
-            "training/serving skew",
-            "data/model drift",
-            "continuous retraining",
-          ],
-        },
-        rag_score: 0.892,
-        llm_model: "openai/gpt-oss-120b",
-        retrieved_bullets: [
-          {
-            id: "ABE-4.3",
-            experience_id: "exp_abelio_2025",
-            role: "Data Scientist",
-            company: "Abelio",
-            period: "2025 - présent",
-            action:
-              "Adventices : FastAPI en façade (authentification par client, contrat OpenAPI), workers Celery + Redis pour tuilage et recomposition, modèle servi par KServe (autoscaling GPU, canaryTrafficPercent) ; pruning/quantization pour réduire le coût GPU.",
-            impact: "",
-            tools: ["FastAPI", "OpenAPI", "Celery", "Redis", "KServe"],
-            domains: ["CI/CD", "model serving", "progressive delivery", "GPU optimization"],
-            complementary: false,
-            score: 0.962,
-            matched_tools: ["FastAPI", "KServe"],
-          },
-          {
-            id: "ABE-4.4",
-            experience_id: "exp_abelio_2025",
-            role: "Data Scientist",
-            company: "Abelio",
-            period: "2025 - présent",
-            action:
-              "CI/CD GitHub Actions : ruff, Pytest (features sur jeux synthétiques, schémas Pandera, test d'API en conteneur), build Docker, staging, tests de charge, timeouts et retries fixés avant promotion.",
-            impact: "",
-            tools: ["GitHub Actions", "ruff", "Pytest", "Pandera", "Docker"],
-            domains: ["CI/CD", "model serving", "deployment"],
-            complementary: false,
-            score: 0.931,
-            matched_tools: ["GitHub Actions", "Docker"],
-          },
-          {
-            id: "ABE-4.5",
-            experience_id: "exp_abelio_2025",
-            role: "Data Scientist",
-            company: "Abelio",
-            period: "2025 - présent",
-            action:
-              "Déployer en shadow (challenger en parallèle, comparaison en Delta), puis canary sur quelques clients pilotes, puis généralisation ; rollback par alias MLflow ou tag d'image.",
-            impact: "",
-            tools: ["Delta Lake", "MLflow"],
-            domains: ["progressive delivery", "reproducibility"],
-            complementary: false,
-            score: 0.914,
-            matched_tools: ["MLflow"],
-          },
-          {
-            id: "ABE-2.2",
-            experience_id: "exp_abelio_2025",
-            role: "Data Scientist",
-            company: "Abelio",
-            period: "2025 - présent",
-            action:
-              "Configurer Feast : offline store sur Delta/Parquet, online store sur Redis ; get_historical_features pour des point-in-time joins stricts (délai de revisite satellite inclus) ; job Airflow quotidien de matérialisation vers Redis.",
-            impact: "",
-            tools: ["Feast", "Delta Lake", "Parquet", "Redis", "Airflow"],
-            domains: ["feature store", "feature engineering"],
-            complementary: false,
-            score: 0.885,
-            matched_tools: ["Feast"],
-          },
-          {
-            id: "ABE-5.2",
-            experience_id: "exp_abelio_2025",
-            role: "Data Scientist",
-            company: "Abelio",
-            period: "2025 - présent",
-            action:
-              "Calculer la dérive avec Evidently (PSI, KS, Wasserstein, Chi-2) en tâche Airflow, par culture et région, contre la même période de la campagne précédente ; archiver les résultats dans PostgreSQL, lus par Grafana.",
-            impact: "",
-            tools: ["Evidently AI", "Airflow", "PostgreSQL", "Grafana"],
-            domains: ["drift monitoring", "observability"],
-            complementary: false,
-            score: 0.874,
-            matched_tools: ["Evidently AI", "Grafana"],
-          },
-          {
-            id: "VIS-CV.1",
-            experience_id: "exp_visuary_2022",
-            role: "Software Engineer",
-            company: "Visuary",
-            period: "2022 - 2023",
-            action:
-              "Conception et déploiement d'un modèle génératif de plans d'étage, assurant un service fiable à plus de 1500 utilisateurs.",
-            impact:
-              "Conception et déploiement d'un modèle génératif de plans d'étage, assurant un service fiable à plus de 1500 utilisateurs.",
-            tools: ["Python", "PyTorch", "MLflow", "Kafka", "Airflow", "Docker"],
-            domains: ["production ML", "generative AI"],
-            complementary: false,
-            score: 0.774,
-            matched_tools: ["Python", "MLflow", "Docker"],
-          },
-        ],
-        tailored_cv: {
-          target_role: "Senior MLOps Engineer — Production ML Platform",
-          match_score: 91,
-          summary:
-            "Ingénieur de recherche (Ph. D.) en IA et Data Scientist / MLOps avec 6 ans de mise en production de systèmes ML (6 solutions déployées chez 160 clients, service génératif pour 1500+ utilisateurs). Expertise avérée en pipelines ML CI/CD (GitHub Actions, Docker, Kubeflow, MLflow), model serving basse latence (FastAPI, KServe sur Kubernetes), feature store Feast et monitoring de dérive (Evidently AI, Prometheus, Grafana).",
-          adapted_bullets: [
-            {
-              experience_id: "exp_abelio_2025",
-              source_bullet_ids: ["ABE-4.3"],
-              rewritten_text:
-                "Déploiement d'un service de model serving vision via FastAPI, Celery/Redis et KServe avec GPU autoscaling et canaryTrafficPercent.",
-              used_offer_terms: ["model serving", "GPU autoscaling"],
-            },
-            {
-              experience_id: "exp_abelio_2025",
-              source_bullet_ids: ["ABE-4.4", "ABE-4.5"],
-              rewritten_text:
-                "Industrialisation de pipelines ML CI/CD (GitHub Actions, Pytest, Pandera, Docker) avec déploiements progressifs shadow and canary et rollback piloté par alias MLflow.",
-              used_offer_terms: ["ML CI/CD", "shadow and canary"],
-            },
-            {
-              experience_id: "exp_abelio_2025",
-              source_bullet_ids: ["ABE-2.2"],
-              rewritten_text:
-                "Déploiement du feature store Feast (offline Delta/Parquet, online Redis) avec point-in-time joins stricts éliminant tout training/serving skew.",
-              used_offer_terms: ["training/serving skew"],
-            },
-            {
-              experience_id: "exp_abelio_2025",
-              source_bullet_ids: ["ABE-5.2"],
-              rewritten_text:
-                "Monitoring automatisé du data/model drift (PSI, KS, Wasserstein) avec Evidently AI et Grafana pour piloter le continuous retraining.",
-              used_offer_terms: ["data/model drift", "continuous retraining"],
-            },
-            {
-              experience_id: "exp_visuary_2022",
-              source_bullet_ids: ["VIS-CV.1"],
-              rewritten_text:
-                "Conception et exploitation d'un service de model serving génératif pour plus de 1500 utilisateurs (PyTorch, MLflow, Docker, Kafka).",
-              used_offer_terms: ["model serving"],
-            },
-          ],
-          missing_gaps: [
-            "Terraform (Infrastructure as Code)",
-            "AWS EKS (Kubernetes/K3s et AWS présents séparément dans le catalog)",
-          ],
-        },
-      },
-    ],
-  };
-
   // =========================================================================
   // Translations (EN / FR) synced with swingingbottle.com `sb-lang`
   // =========================================================================
@@ -270,7 +67,6 @@
       includeCompLabel: "Include [+] complementary catalog bullets",
       runUrlBtn: "Adapt CV from URL",
       runningBtn: "Fetching URL & Tailoring CV…",
-      loadSampleBtn: "Load Interactive Sample",
       emptyRunBtn: "Paste a URL & Adapt CV",
       emptyTitle: "Paste a job offer URL to generate a tailored CV",
       emptyDesc:
@@ -284,8 +80,6 @@
       step3Title: "Groq Zero-Invention CV",
       step3Desc:
         "Rotates across Groq LLMs to tailor 20 concise, traceable CV bullets bound to source catalog IDs and transparently flags any missing skill gaps.",
-      sampleBannerText:
-        'Viewing interactive sample grounded in real Catalog.txt bullet IDs. Paste a job offer URL on the left and click "Adapt CV from URL" to run a live adaptation.',
       viewPosting: "View posting ↗",
       tabTailoredCv: "Adapted CV",
       tabJobSpec: "JobSpec Analysis",
@@ -339,7 +133,6 @@
       includeCompLabel: "Inclure les tâches complémentaires [+] du catalog",
       runUrlBtn: "Adapter le CV depuis l'URL",
       runningBtn: "Extraction de l'URL & génération du CV…",
-      loadSampleBtn: "Charger l'exemple interactif",
       emptyRunBtn: "Coller une URL & Adapter le CV",
       emptyTitle: "Collez l'URL d'une offre pour générer un CV adapté",
       emptyDesc:
@@ -353,8 +146,6 @@
       step3Title: "CV Zéro Invention via Groq",
       step3Desc:
         "Alterne entre les modèles Groq pour rédiger 20 bullets concis liés aux source_bullet_ids et lister les écarts réels.",
-      sampleBannerText:
-        "Aperçu interactif basé sur de vrais identifiants de Catalog.txt. Collez une URL d'offre à gauche et cliquez sur « Adapter le CV depuis l'URL » pour lancer une adaptation réelle.",
       viewPosting: "Voir l'annonce ↗",
       tabTailoredCv: "CV Adapté",
       tabJobSpec: "Analyse JobSpec",
@@ -392,7 +183,6 @@
   // =========================================================================
   let currentLang = localStorage.getItem("sb-lang") === "fr" ? "fr" : "en";
   let currentResponse = null;
-  let isSampleMode = false;
   let catalogBulletsById = {};
 
   function t(key) {
@@ -675,7 +465,6 @@
         throw new Error(body.detail || `API returned HTTP ${resp.status}`);
       }
 
-      isSampleMode = false;
       if (!Object.keys(catalogBulletsById).length) {
         await syncCatalogProvenance();
       }
@@ -700,15 +489,6 @@
       offerUrlInput.focus();
     }
   });
-
-  function loadInteractiveSample() {
-    showError("");
-    isSampleMode = true;
-    renderResponse(SAMPLE_RESPONSE);
-  }
-
-  document.getElementById("loadSampleBtn").addEventListener("click", loadInteractiveSample);
-  document.getElementById("emptySampleBtn").addEventListener("click", loadInteractiveSample);
 
   // =========================================================================
   // Rendering Adapted CV Result
@@ -775,7 +555,7 @@
         <div class="jm-detail-badges">
           <span class="jm-company-pill">${escapeHtml(spec.company || item.offer.company || "Company")}</span>
           ${
-            item.offer?.source && !["sample", "url"].includes(item.offer.source)
+            item.offer?.source && item.offer.source !== "url"
               ? `<span class="jm-board-pill">${escapeHtml(item.offer.source)}</span>`
               : ""
           }
@@ -1170,7 +950,6 @@
 
     document.getElementById("emptyState").hidden = true;
     document.getElementById("resultsWorkspace").hidden = false;
-    document.getElementById("sampleBanner").hidden = !isSampleMode;
 
     const results = data.results || [];
     const container = document.getElementById("offersCardsContainer");
