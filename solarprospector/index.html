@@ -17,7 +17,7 @@
 
   <!-- Swinging Bottle base styles + Solar Prospector workbench styles -->
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="solar.css?v=4" />
+  <link rel="stylesheet" href="solar.css?v=5" />
 </head>
 <body class="sp-body">
   <header class="site-header">
@@ -131,9 +131,14 @@
 
           <button type="button" class="sp-btn sp-btn--secondary sp-btn--full" id="selectZoneBtn">
             <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 3.5L15.5 10.5L10.6 11.4L8.2 16.2L5 3.5Z" />
+              <polygon points="4,6 13,3.5 16.5,11 10,16.5 3.5,13" />
+              <circle cx="4" cy="6" r="1.4" fill="currentColor" />
+              <circle cx="13" cy="3.5" r="1.4" fill="currentColor" />
+              <circle cx="16.5" cy="11" r="1.4" fill="currentColor" />
+              <circle cx="10" cy="16.5" r="1.4" fill="currentColor" />
+              <circle cx="3.5" cy="13" r="1.4" fill="currentColor" />
             </svg>
-            <span data-sp-i18n="selectZone">Select</span>
+            <span data-sp-i18n="selectZone">Draw Polygon</span>
           </button>
 
           <!-- Advanced Settings -->
@@ -260,19 +265,20 @@
 
       <!-- Floating Draw Banner (visible while drawing) -->
       <div class="sp-draw-banner" id="drawBanner" hidden>
-        <span id="drawBannerText">Click &amp; drag on the map to select a zone</span>
+        <span id="drawBannerText">Click on the map to add points; click the first point to close the loop</span>
         <span class="sp-draw-banner__dims" id="drawLiveDims" hidden></span>
+        <button type="button" class="sp-draw-banner__cancel" id="undoDrawBtn" data-sp-i18n="undoPoint" hidden>Undo</button>
         <button type="button" class="sp-draw-banner__cancel" id="cancelDrawBtn" data-sp-i18n="cancelDraw">Cancel (Esc)</button>
       </div>
 
       <!-- Empty-state hint overlay on map -->
       <div class="sp-map-hint" id="mapHint">
-        <span data-sp-i18n="mapHint">Click Select and drag on the map to choose a zone for solar analysis.</span>
+        <span data-sp-i18n="mapHint">Click Draw Polygon, place points on the map, and click the first point to close the loop.</span>
       </div>
     </section>
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="solar.js?v=4"></script>
+  <script src="solar.js?v=5"></script>
 </body>
 </html>

@@ -24,6 +24,10 @@
   flex-direction: column;
 }
 
+.sp-body [hidden] {
+  display: none !important;
+}
+
 /* Keep site header & language/mobile dropdowns above Leaflet's internal z-index panes (200-1000) */
 .sp-body .site-header {
   z-index: 1200;

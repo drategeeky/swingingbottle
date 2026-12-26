@@ -62,9 +62,11 @@
       searchPlaceholder: "e.g. Toulouse, Rue de Metz, Lyon…",
       quickZones: "Quick demo zones:",
       zoneLabel: "1. Target Zone (EPSG:4326)",
-      selectZone: "Select",
+      selectZone: "Draw Polygon",
+      undoPoint: "Undo",
       cancelDraw: "Cancel (Esc)",
-      selectHint: "Click & drag on the map to select a zone (Shift = square)",
+      selectHint: "Click to place points; click the 1st point to close loop",
+      closeLoopHint: "Click the highlighted 1st point to finish polygon",
       advancedOptions: "PV & Pipeline Parameters",
       optEfficiency: "Panel efficiency (η)",
       optMinArea: "Min roof area",
@@ -80,7 +82,7 @@
       mapPlan: "IGN Plan",
       mapCadastre: "Cadastre",
       legendTitle: "Solar Score (/100)",
-      mapHint: "Click Select and drag on the map to choose a zone for solar analysis.",
+      mapHint: "Click Draw Polygon, place points on the map, and click the first point to close the loop.",
       stageQueued: "Queued on Modal",
       stageStarting: "Warming GPU worker",
       stageAcquisition: "IGN Géoplateforme",
@@ -114,9 +116,11 @@
       searchPlaceholder: "ex. Toulouse, Rue de Metz, Lyon…",
       quickZones: "Zones de démo rapides :",
       zoneLabel: "1. Zone cible (EPSG:4326)",
-      selectZone: "Sélectionner",
+      selectZone: "Tracer un polygone",
+      undoPoint: "Annuler pt",
       cancelDraw: "Annuler (Échap)",
-      selectHint: "Cliquez-glissez sur la carte pour sélectionner une zone (Maj = carré)",
+      selectHint: "Cliquez pour placer les points ; cliquez sur le 1er point pour fermer",
+      closeLoopHint: "Cliquez sur le 1er point pour terminer le polygone",
       advancedOptions: "Paramètres PV & Pipeline",
       optEfficiency: "Rendement panneau (η)",
       optMinArea: "Surface toit min.",
@@ -132,7 +136,7 @@
       mapPlan: "Plan IGN",
       mapCadastre: "Cadastre",
       legendTitle: "Score Solaire (/100)",
-      mapHint: "Cliquez sur Sélectionner puis glissez sur la carte pour choisir une zone.",
+      mapHint: "Cliquez sur Tracer un polygone, placez vos points, puis cliquez sur le 1er point pour fermer la boucle.",
       stageQueued: "En file sur Modal",
       stageStarting: "Démarrage GPU",
       stageAcquisition: "IGN Géoplateforme",
@@ -400,141 +404,236 @@
   const drawBanner = document.getElementById("drawBanner");
   const drawBannerText = document.getElementById("drawBannerText");
   const drawLiveDims = document.getElementById("drawLiveDims");
+  const undoDrawBtn = document.getElementById("undoDrawBtn");
   const mapContainer = map.getContainer();
 
-  let boxDrawState = null; // { mode: 'square' | 'rect', startLatLng, previewLayer }
+  const CLOSE_LOOP_PX = 16;
+  let polyDrawState = null; // { points, group, polyline, rubberLine, previewPoly, markers, hoverClose }
 
-  function computeBoxBounds(start, curr, forceSquare) {
-    const dLat = curr.lat - start.lat;
-    const dLng = curr.lng - start.lng;
-    if (!forceSquare) {
-      return L.latLngBounds(start, curr);
-    }
-    // Convert lat/lng delta to meters using local cos(lat) so the drawn box is a true metric square
-    const metersPerDegLat = 111_320;
-    const cosLat = Math.max(0.1, Math.cos((start.lat * Math.PI) / 180));
-    const metersPerDegLng = metersPerDegLat * cosLat;
-
-    const dyM = dLat * metersPerDegLat;
-    const dxM = dLng * metersPerDegLng;
-    const sideM = Math.max(Math.abs(dxM), Math.abs(dyM));
-    const signX = dxM >= 0 ? 1 : -1;
-    const signY = dyM >= 0 ? 1 : -1;
-
-    const endLat = start.lat + (signY * sideM) / metersPerDegLat;
-    const endLng = start.lng + (signX * sideM) / metersPerDegLng;
-    return L.latLngBounds(start, L.latLng(endLat, endLng));
-  }
-
-  function updateLiveBoxDimensions(bounds) {
-    const sw = bounds.getSouthWest();
-    const ne = bounds.getNorthEast();
-    const metersPerDegLat = 111_320;
-    const meanLat = (sw.lat + ne.lat) / 2;
-    const metersPerDegLng = metersPerDegLat * Math.cos((meanLat * Math.PI) / 180);
-    const widthM = Math.abs(ne.lng - sw.lng) * metersPerDegLng;
-    const heightM = Math.abs(ne.lat - sw.lat) * metersPerDegLat;
-    const areaM2 = widthM * heightM;
-
-    drawLiveDims.hidden = false;
-    drawLiveDims.textContent = `${Math.round(widthM)} m × ${Math.round(heightM)} m · ${formatArea(areaM2)}`;
-    drawLiveDims.classList.toggle("is-warn", areaM2 > MAX_ZONE_AREA_M2);
-  }
-
-  function onBoxMouseDown(e) {
-    if (!boxDrawState) return;
-    if (e.originalEvent && e.originalEvent.button !== 0) return;
-
-    // Support both click-drag-release AND click-move-click
-    if (!boxDrawState.startLatLng) {
-      boxDrawState.startLatLng = e.latlng;
-      boxDrawState.startedAt = Date.now();
-      boxDrawState.moved = false;
-      const bounds = L.latLngBounds(e.latlng, e.latlng);
-      boxDrawState.previewLayer = L.rectangle(bounds, drawStyle).addTo(map);
+  function styleFirstMarker(marker, canClose, isHovering) {
+    if (!marker) return;
+    if (canClose && isHovering) {
+      marker.setRadius(9);
+      marker.setStyle({
+        color: "#ffffff",
+        weight: 2.5,
+        fillColor: "#16a34a",
+        fillOpacity: 1,
+      });
+    } else if (canClose) {
+      marker.setRadius(7);
+      marker.setStyle({
+        color: "#1f1d1e",
+        weight: 2.5,
+        fillColor: "#16a34a",
+        fillOpacity: 0.95,
+      });
     } else {
-      // Second click finishes click-move-click mode
-      finishBoxDraw(e.latlng, Boolean(e.originalEvent && e.originalEvent.shiftKey));
+      marker.setRadius(6);
+      marker.setStyle({
+        color: "#1f1d1e",
+        weight: 2,
+        fillColor: "#ebb41c",
+        fillOpacity: 1,
+      });
     }
   }
 
-  function onBoxMouseMove(e) {
-    if (!boxDrawState || !boxDrawState.startLatLng) return;
-    boxDrawState.moved = true;
-    const forceSquare =
-      boxDrawState.mode === "square" || Boolean(e.originalEvent && e.originalEvent.shiftKey);
-    const bounds = computeBoxBounds(boxDrawState.startLatLng, e.latlng, forceSquare);
-    boxDrawState.previewLayer.setBounds(bounds);
-    updateLiveBoxDimensions(bounds);
+  function isNearFirstPoint(latlng) {
+    if (!polyDrawState || polyDrawState.points.length < 3) return false;
+    const p0 = map.latLngToContainerPoint(polyDrawState.points[0]);
+    const pCurr = map.latLngToContainerPoint(latlng);
+    return p0.distanceTo(pCurr) <= CLOSE_LOOP_PX;
   }
 
-  function onBoxMouseUp(e) {
-    if (!boxDrawState || !boxDrawState.startLatLng) return;
-    const draggedEnough =
-      boxDrawState.moved &&
-      map.latLngToContainerPoint(boxDrawState.startLatLng).distanceTo(
-        map.latLngToContainerPoint(e.latlng)
-      ) > 10;
-    if (draggedEnough) {
-      finishBoxDraw(e.latlng, Boolean(e.originalEvent && e.originalEvent.shiftKey));
+  function updatePolyPreview(cursorLatLng) {
+    if (!polyDrawState) return;
+    const pts = polyDrawState.points;
+    const canClose = pts.length >= 3;
+    const nearFirst = Boolean(cursorLatLng && isNearFirstPoint(cursorLatLng));
+    polyDrawState.hoverClose = nearFirst;
+
+    polyDrawState.polyline.setLatLngs(pts);
+
+    if (pts.length > 0 && cursorLatLng) {
+      const target = nearFirst ? pts[0] : cursorLatLng;
+      polyDrawState.rubberLine.setLatLngs([pts[pts.length - 1], target]);
+    } else {
+      polyDrawState.rubberLine.setLatLngs([]);
     }
+
+    if (canClose) {
+      const previewRing = cursorLatLng && !nearFirst ? [...pts, cursorLatLng] : pts;
+      polyDrawState.previewPoly.setLatLngs(previewRing);
+      const areaM2 = computePolygonAreaM2(previewRing);
+      drawLiveDims.hidden = false;
+      drawLiveDims.textContent = `${pts.length} pts · ${formatArea(areaM2)}`;
+      drawLiveDims.classList.toggle("is-warn", areaM2 > MAX_ZONE_AREA_M2);
+    } else if (pts.length > 0) {
+      polyDrawState.previewPoly.setLatLngs([]);
+      drawLiveDims.hidden = false;
+      drawLiveDims.textContent = `${pts.length} pt${pts.length > 1 ? "s" : ""}`;
+      drawLiveDims.classList.remove("is-warn");
+    } else {
+      polyDrawState.previewPoly.setLatLngs([]);
+      drawLiveDims.hidden = true;
+    }
+
+    if (undoDrawBtn) undoDrawBtn.hidden = pts.length === 0;
+    drawBannerText.textContent = nearFirst ? t("closeLoopHint") : t("selectHint");
+    styleFirstMarker(polyDrawState.markers[0], canClose, nearFirst);
   }
 
-  function finishBoxDraw(endLatLng, shiftHeld) {
-    if (!boxDrawState || !boxDrawState.startLatLng) return;
-    const forceSquare = boxDrawState.mode === "square" || shiftHeld;
-    const bounds = computeBoxBounds(boxDrawState.startLatLng, endLatLng, forceSquare);
+  function finishPolyDraw() {
+    if (!polyDrawState || polyDrawState.points.length < 3) return;
+    const finalPts = polyDrawState.points.slice();
     stopActiveDraw();
-    const finalRect = L.rectangle(bounds, drawStyle);
-    setZoneLayer(finalRect);
+    const finalPoly = L.polygon(finalPts, drawStyle);
+    setZoneLayer(finalPoly);
   }
 
-  function startBoxDraw() {
-    const alreadyActive = Boolean(boxDrawState);
+  function undoLastPoint() {
+    if (!polyDrawState || !polyDrawState.points.length) return;
+    polyDrawState.points.pop();
+    const removed = polyDrawState.markers.pop();
+    if (removed) polyDrawState.group.removeLayer(removed);
+    updatePolyPreview(polyDrawState.lastCursor || null);
+  }
+
+  function onPolyMapClick(e) {
+    if (!polyDrawState) return;
+    const pts = polyDrawState.points;
+
+    // Close loop when clicking the first point once >= 3 points exist
+    if (pts.length >= 3 && isNearFirstPoint(e.latlng)) {
+      finishPolyDraw();
+      return;
+    }
+
+    // Ignore accidental duplicate micro-click on the previous vertex
+    if (pts.length > 0) {
+      const prevPt = map.latLngToContainerPoint(pts[pts.length - 1]);
+      const currPt = map.latLngToContainerPoint(e.latlng);
+      if (prevPt.distanceTo(currPt) < 4) return;
+    }
+
+    pts.push(e.latlng);
+    const isFirst = pts.length === 1;
+    const marker = L.circleMarker(e.latlng, {
+      radius: isFirst ? 6 : 5,
+      color: "#1f1d1e",
+      weight: 2,
+      fillColor: "#ebb41c",
+      fillOpacity: 1,
+      interactive: isFirst,
+    }).addTo(polyDrawState.group);
+
+    if (isFirst) {
+      marker.on("click", (ev) => {
+        L.DomEvent.stopPropagation(ev);
+        if (polyDrawState && polyDrawState.points.length >= 3) {
+          finishPolyDraw();
+        }
+      });
+    }
+
+    polyDrawState.markers.push(marker);
+    polyDrawState.lastCursor = e.latlng;
+    updatePolyPreview(e.latlng);
+  }
+
+  function onPolyMouseMove(e) {
+    if (!polyDrawState) return;
+    polyDrawState.lastCursor = e.latlng;
+    updatePolyPreview(e.latlng);
+  }
+
+  function startPolyDraw() {
+    const alreadyActive = Boolean(polyDrawState);
     stopActiveDraw();
     if (alreadyActive) return;
 
-    boxDrawState = { mode: "rect", startLatLng: null, previewLayer: null, moved: false };
-    map.dragging.disable();
+    const group = L.layerGroup().addTo(map);
+    const previewPoly = L.polygon([], {
+      color: "transparent",
+      weight: 0,
+      fillColor: "#ebb41c",
+      fillOpacity: 0.16,
+      interactive: false,
+    }).addTo(group);
+    const polyline = L.polyline([], {
+      color: "#ebb41c",
+      weight: 3,
+      interactive: false,
+    }).addTo(group);
+    const rubberLine = L.polyline([], {
+      color: "#ebb41c",
+      weight: 2.5,
+      dashArray: "6 5",
+      interactive: false,
+    }).addTo(group);
+
+    polyDrawState = {
+      points: [],
+      group,
+      polyline,
+      rubberLine,
+      previewPoly,
+      markers: [],
+      hoverClose: false,
+      lastCursor: null,
+    };
+
     map.doubleClickZoom.disable();
     mapContainer.classList.add("is-drawing");
 
-    map.on("mousedown", onBoxMouseDown);
-    map.on("mousemove", onBoxMouseMove);
-    map.on("mouseup", onBoxMouseUp);
+    map.on("click", onPolyMapClick);
+    map.on("mousemove", onPolyMouseMove);
 
     document.getElementById("selectZoneBtn").classList.add("is-active");
     drawBannerText.textContent = t("selectHint");
     drawLiveDims.hidden = true;
+    if (undoDrawBtn) undoDrawBtn.hidden = true;
     drawBanner.hidden = false;
     document.getElementById("mapHint").hidden = true;
   }
 
   function stopActiveDraw() {
-    if (boxDrawState) {
-      if (boxDrawState.previewLayer) {
-        map.removeLayer(boxDrawState.previewLayer);
-      }
-      map.off("mousedown", onBoxMouseDown);
-      map.off("mousemove", onBoxMouseMove);
-      map.off("mouseup", onBoxMouseUp);
-      map.dragging.enable();
+    if (polyDrawState) {
+      map.removeLayer(polyDrawState.group);
+      map.off("click", onPolyMapClick);
+      map.off("mousemove", onPolyMouseMove);
       map.doubleClickZoom.enable();
       mapContainer.classList.remove("is-drawing");
-      boxDrawState = null;
+      polyDrawState = null;
     }
     drawBanner.hidden = true;
     drawLiveDims.hidden = true;
+    if (undoDrawBtn) undoDrawBtn.hidden = true;
     document.getElementById("selectZoneBtn").classList.remove("is-active");
   }
 
   document.getElementById("selectZoneBtn").addEventListener("click", () => {
-    startBoxDraw();
+    startPolyDraw();
   });
 
+  if (undoDrawBtn) {
+    undoDrawBtn.addEventListener("click", undoLastPoint);
+  }
   document.getElementById("cancelDrawBtn").addEventListener("click", stopActiveDraw);
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape") stopActiveDraw();
+    if (!polyDrawState) return;
+    const tag = e.target && e.target.tagName;
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+    if (e.key === "Escape") {
+      stopActiveDraw();
+    } else if (e.key === "Backspace") {
+      e.preventDefault();
+      undoLastPoint();
+    } else if (e.key === "Enter" && polyDrawState.points.length >= 3) {
+      e.preventDefault();
+      finishPolyDraw();
+    }
   });
 
   document.getElementById("clearZoneBtn").addEventListener("click", () => {
