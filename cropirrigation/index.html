@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Swinging Bottle Lab — Crop Irrigation Advisor</title>
+  <meta name="description" content="AI & satellite-driven irrigation advisory for agricultural parcels in France powered by IGN RPG, Sentinel-2 L2A, Météo-France AROME, FAO-56, and Modal." />
+  <link rel="icon" type="image/png" href="../assets/favicon.png?v=2" />
+  <link rel="apple-touch-icon" href="../assets/favicon.png?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Leaflet -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+
+  <!-- Swinging Bottle base styles + Crop Irrigation workbench styles -->
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="irrigation.css?v=1" />
+</head>
+<body class="sp-body">
+  <header class="site-header">
+    <a class="site-brand" href="/">
+      <img src="../assets/favicon.png?v=2" alt="Swinging Bottle" class="site-brand__logo" />
+      <span class="site-brand__name">Swinging Bottle</span>
+      <span class="site-brand__page">Crop Irrigation</span>
+    </a>
+
+    <div class="site-header__right">
+      <nav class="site-nav" id="siteNav" aria-label="Primary navigation">
+        <a href="/lab" class="is-active" aria-current="page">Lab</a>
+        <a href="/factory">Factory</a>
+        <a href="/portfolio">Portfolio</a>
+        <a href="/founder" data-ci-i18n="navFounder">Founder</a>
+        <a href="/contact" data-ci-i18n="navContact">Contact</a>
+        <a href="/about" aria-label="About Swinging Bottle">?</a>
+      </nav>
+
+      <div class="lang-switch" id="langSwitch">
+        <button type="button" class="lang-switch__btn" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Language: English">
+          <span class="lang-switch__flag" id="langFlag">
+            <svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#ffffff" stroke-width="7"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V40 M0,20 H60" stroke="#ffffff" stroke-width="11"/><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="6.5"/></svg>
+          </span>
+          <svg class="lang-switch__arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <div class="lang-switch__menu" role="menu">
+          <button type="button" class="lang-switch__option is-active" role="menuitemradio" aria-checked="true" data-lang-option="en">
+            <span class="lang-switch__flag"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#ffffff" stroke-width="7"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V40 M0,20 H60" stroke="#ffffff" stroke-width="11"/><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="6.5"/></svg></span>
+            <span>English</span>
+          </button>
+          <button type="button" class="lang-switch__option" role="menuitemradio" aria-checked="false" data-lang-option="fr">
+            <span class="lang-switch__flag"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#002395"/><rect x="20" width="20" height="40" fill="#ffffff"/><rect x="40" width="20" height="40" fill="#ED2939"/></svg></span>
+            <span>Français</span>
+          </button>
+        </div>
+      </div>
+
+      <button type="button" class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="siteNav">
+        <svg viewBox="0 0 18 18" fill="none" aria-hidden="true">
+          <path d="M2.5 4.5H15.5M2.5 9H15.5M2.5 13.5H15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="sp-workspace">
+    <!-- Left Sidebar -->
+    <aside class="sp-sidebar" id="ciSidebar" aria-label="Crop Irrigation Advisor controls and results">
+      <div class="sp-sidebar__scroll">
+        <!-- Intro & API Health -->
+        <section class="sp-panel sp-panel--intro">
+          <div class="sp-title-row">
+            <div>
+              <span class="sp-eyebrow">SB Lab · IGN RPG + Sentinel-2 + AROME</span>
+              <h1 class="sp-title" data-ci-i18n="appTitle">Crop Irrigation Advisor</h1>
+            </div>
+            <span class="sp-status-pill sp-status-pill--checking" id="apiStatusPill" title="Modal Backend Status">
+              <span class="sp-status-dot"></span>
+              <span id="apiStatusText" data-ci-i18n="apiChecking">Connecting…</span>
+            </span>
+          </div>
+          <p class="sp-subtitle" data-ci-i18n="appSubtitle">
+            Select an agricultural area in France, pick a detected RPG parcel and crop type, and compute a daily FAO-56 irrigation plan driven by Sentinel-2 L2A &amp; Météo-France AROME.
+          </p>
+        </section>
+
+        <!-- Search & Presets -->
+        <section class="sp-panel">
+          <label class="sp-label" for="addressInput" data-ci-i18n="searchLabel">Search a French commune or locality</label>
+          <div class="sp-search-wrap">
+            <input
+              id="addressInput"
+              type="text"
+              class="sp-input"
+              autocomplete="off"
+              data-ci-placeholder="searchPlaceholder"
+              placeholder="e.g. Castanet-Tolosan, Chartres, Saint-Émilion…"
+            />
+            <button type="button" class="sp-icon-btn" id="searchBtn" aria-label="Search">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="9" cy="9" r="6" />
+                <path d="M13.5 13.5L17.5 17.5" />
+              </svg>
+            </button>
+            <ul class="sp-search-results" id="searchResults" hidden></ul>
+          </div>
+
+          <div class="sp-presets">
+            <span class="sp-presets__label" data-ci-i18n="quickZones">Quick agricultural demo zones:</span>
+            <div class="sp-presets__chips">
+              <button type="button" class="sp-chip" data-preset="lauragais">Lauragais (31)</button>
+              <button type="button" class="sp-chip" data-preset="beauce">Beauce (28)</button>
+              <button type="button" class="sp-chip" data-preset="saint_emilion">Saint-Émilion (33)</button>
+              <button type="button" class="sp-chip" data-preset="durance">Durance (84)</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Step 1: Zone Scan -->
+        <section class="sp-panel">
+          <div class="sp-label-row">
+            <span class="sp-label" data-ci-i18n="zoneLabel">1. Scan Agricultural Zone (IGN RPG)</span>
+            <span class="sp-area-wrap" id="zoneAreaWrap" hidden>
+              <span class="sp-area-badge" id="zoneAreaBadge">0 ha</span>
+              <button type="button" class="sp-area-clear" id="clearZoneBtn" title="Clear zone" aria-label="Clear zone">&times;</button>
+            </span>
+          </div>
+
+          <div class="ci-btn-row">
+            <button type="button" class="sp-btn sp-btn--secondary" id="selectZoneBtn">
+              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="4,6 13,3.5 16.5,11 10,16.5 3.5,13" />
+                <circle cx="4" cy="6" r="1.4" fill="currentColor" />
+                <circle cx="13" cy="3.5" r="1.4" fill="currentColor" />
+                <circle cx="16.5" cy="11" r="1.4" fill="currentColor" />
+                <circle cx="10" cy="16.5" r="1.4" fill="currentColor" />
+                <circle cx="3.5" cy="13" r="1.4" fill="currentColor" />
+              </svg>
+              <span data-ci-i18n="selectZone">Draw Zone</span>
+            </button>
+            <button type="button" class="sp-btn sp-btn--primary" id="scanZoneBtn" disabled>
+              <span id="scanZoneBtnLabel" data-ci-i18n="scanZoneBtn">Scan RPG Parcels</span>
+            </button>
+          </div>
+
+          <div class="sp-alert sp-alert--error" id="errorBanner" hidden></div>
+
+          <!-- Detected RPG Parcels List -->
+          <div class="ci-parcel-section" id="parcelsSection" hidden>
+            <div class="sp-label-row">
+              <span class="ci-sublabel" id="parcelsCountLabel">0 parcels detected</span>
+              <span class="ci-source-pill" id="rpgSourceBadge">IGN RPG</span>
+            </div>
+            <div class="ci-parcel-list" id="parcelList"></div>
+          </div>
+        </section>
+
+        <!-- Step 2: Parcel Crop Selection & Analysis -->
+        <section class="sp-panel" id="parcelConfigSection" hidden>
+          <div class="sp-label-row">
+            <span class="sp-label" data-ci-i18n="configHeading">2. Selected Parcel &amp; Crop</span>
+            <span class="sp-area-badge" id="selectedParcelBadge">—</span>
+          </div>
+
+          <div class="ci-selected-meta" id="selectedParcelMeta"></div>
+
+          <div class="sp-field">
+            <label for="cropSelect" data-ci-i18n="cropLabel">Crop / plantation type</label>
+            <select id="cropSelect" class="sp-input sp-input--sm ci-select"></select>
+          </div>
+
+          <details class="sp-details" id="advancedDetails">
+            <summary data-ci-i18n="advancedOptions">Field &amp; Irrigation Parameters (Optional)</summary>
+            <div class="sp-options-grid">
+              <div class="sp-field">
+                <label for="soilTextureSelect" data-ci-i18n="optSoilTexture">Soil texture</label>
+                <select id="soilTextureSelect" class="sp-input sp-input--sm ci-select">
+                  <option value="" data-ci-i18n="soilDefault">Default (140 mm/m)</option>
+                  <option value="sandy" data-ci-i18n="soilSandy">Sandy (90 mm/m)</option>
+                  <option value="loamy_sand" data-ci-i18n="soilLoamySand">Loamy sand (115 mm/m)</option>
+                  <option value="loam" data-ci-i18n="soilLoam">Loam (145 mm/m)</option>
+                  <option value="silt_loam" data-ci-i18n="soilSiltLoam">Silt loam (170 mm/m)</option>
+                  <option value="clay_loam" data-ci-i18n="soilClayLoam">Clay loam (180 mm/m)</option>
+                  <option value="clay" data-ci-i18n="soilClay">Clay (155 mm/m)</option>
+                </select>
+              </div>
+              <div class="sp-field">
+                <label for="soilAwcInput" data-ci-i18n="optSoilAwc">Custom AWC</label>
+                <div class="sp-input-unit">
+                  <input id="soilAwcInput" type="number" min="40" max="280" step="5" placeholder="140" class="sp-input sp-input--sm" />
+                  <span>mm/m</span>
+                </div>
+              </div>
+              <div class="sp-field">
+                <label for="sowingDateInput" data-ci-i18n="optSowingDate">Sowing date</label>
+                <input id="sowingDateInput" type="date" class="sp-input sp-input--sm" />
+              </div>
+              <div class="sp-field">
+                <label for="horizonSelect" data-ci-i18n="optHorizon">Forecast horizon</label>
+                <select id="horizonSelect" class="sp-input sp-input--sm ci-select">
+                  <option value="7" selected>7 days</option>
+                  <option value="10">10 days</option>
+                  <option value="14">14 days</option>
+                </select>
+              </div>
+              <div class="sp-field">
+                <label for="efficiencyInput" data-ci-i18n="optEfficiency">System efficiency (η)</label>
+                <div class="sp-input-unit">
+                  <input id="efficiencyInput" type="number" min="40" max="98" step="1" placeholder="82" class="sp-input sp-input--sm" />
+                  <span>%</span>
+                </div>
+              </div>
+              <div class="sp-field">
+                <label for="wettedFractionInput" data-ci-i18n="optWetted">Wetted fraction (fw)</label>
+                <div class="sp-input-unit">
+                  <input id="wettedFractionInput" type="number" min="15" max="100" step="5" placeholder="100" class="sp-input sp-input--sm" />
+                  <span>%</span>
+                </div>
+              </div>
+              <div class="sp-field">
+                <label for="maxDoseInput" data-ci-i18n="optMaxDose">Max dose / event</label>
+                <div class="sp-input-unit">
+                  <input id="maxDoseInput" type="number" min="5" max="100" step="5" placeholder="—" class="sp-input sp-input--sm" />
+                  <span>mm</span>
+                </div>
+              </div>
+              <div class="sp-field ci-checkbox-field">
+                <label class="ci-checkbox-label">
+                  <input id="interRowGrassInput" type="checkbox" />
+                  <span data-ci-i18n="optInterRow">Inter-row grass cover</span>
+                </label>
+              </div>
+            </div>
+          </details>
+
+          <div class="ci-btn-row">
+            <button type="button" class="sp-btn sp-btn--primary" id="analyzeBtn">
+              <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M10 2.5C10 2.5 4.5 8.8 4.5 12.6a5.5 5.5 0 1 0 11 0C15.5 8.8 10 2.5 10 2.5Zm0 13.5a3.5 3.5 0 0 1-3.5-3.4c0-1.9 2-5.1 3.5-7 1.5 1.9 3.5 5.1 3.5 7A3.5 3.5 0 0 1 10 16Z" />
+              </svg>
+              <span id="analyzeBtnLabel" data-ci-i18n="analyzeBtn">Run Irrigation Analysis</span>
+            </button>
+            <button type="button" class="sp-btn sp-btn--secondary" id="recomputeBtn" hidden>
+              <span data-ci-i18n="recomputeBtn">Recompute</span>
+            </button>
+          </div>
+
+          <!-- Async Job Progress -->
+          <div class="sp-progress" id="progressCard" hidden>
+            <div class="sp-progress__top">
+              <span class="sp-progress__stage" id="progressStage">Pending…</span>
+              <span class="sp-progress__pct" id="progressPct">0%</span>
+            </div>
+            <div class="sp-progress__bar">
+              <div class="sp-progress__fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            <p class="sp-progress__msg" id="progressMsg"></p>
+          </div>
+        </section>
+
+        <!-- Step 3: Advisory Results -->
+        <section class="sp-panel sp-results" id="resultsSection" hidden>
+          <div class="sp-label-row">
+            <span class="sp-label" data-ci-i18n="resultsHeading">3. FAO-56 Irrigation Advisory</span>
+            <div class="sp-export-btns">
+              <button type="button" class="sp-mini-btn" id="exportJsonBtn" title="Download JSON">JSON</button>
+              <button type="button" class="sp-mini-btn" id="exportCsvBtn" title="Download CSV">CSV</button>
+            </div>
+          </div>
+
+          <!-- Status Banner -->
+          <div class="ci-status-card" id="statusBanner">
+            <div class="ci-status-card__top">
+              <span class="ci-status-badge" id="statusBadge">Optimal</span>
+              <strong class="ci-status-date" id="statusDate">—</strong>
+            </div>
+            <p class="ci-status-reason" id="statusReason"></p>
+          </div>
+
+          <!-- 4 KPI Cards -->
+          <div class="sp-kpi-grid">
+            <div class="sp-kpi sp-kpi--highlight">
+              <span class="sp-kpi__label" data-ci-i18n="kpiDose">Recommended Gross Dose</span>
+              <strong class="sp-kpi__value" id="kpiDose">—</strong>
+              <span class="sp-kpi__sub" id="kpiVolume">— m³/ha</span>
+            </div>
+            <div class="sp-kpi">
+              <span class="sp-kpi__label" data-ci-i18n="kpiDepletion">Root-Zone Depletion</span>
+              <strong class="sp-kpi__value" id="kpiDepletion">—</strong>
+              <span class="sp-kpi__sub" id="kpiRawTaw">RAW — / TAW —</span>
+            </div>
+            <div class="sp-kpi">
+              <span class="sp-kpi__label" data-ci-i18n="kpiKcKs">Canopy Kc / Stress Ks</span>
+              <strong class="sp-kpi__value" id="kpiKcKs">—</strong>
+              <span class="sp-kpi__sub" id="kpiRootDepth">Root Zr: — m</span>
+            </div>
+            <div class="sp-kpi">
+              <span class="sp-kpi__label" data-ci-i18n="kpiConfidence">Confidence Score</span>
+              <strong class="sp-kpi__value" id="kpiConfidence">—</strong>
+              <span class="sp-kpi__sub" id="kpiConfLevel">—</span>
+            </div>
+          </div>
+
+          <!-- FAO-56 Daily Water Balance SVG Chart -->
+          <div class="ci-chart-card">
+            <div class="ci-chart-card__header">
+              <span class="ci-sublabel" data-ci-i18n="chartTitle">Daily Soil Depletion (Dr) vs RAW &amp; Trigger</span>
+              <div class="ci-chart-legend">
+                <span><i style="background:#2563eb"></i> Dr</span>
+                <span><i style="background:#ebb41c"></i> Trigger</span>
+                <span><i style="background:#16a34a"></i> Rain/Irr</span>
+              </div>
+            </div>
+            <div id="balanceChart" class="ci-chart-svg-wrap"></div>
+          </div>
+
+          <!-- Sentinel-2 L2A Spectral Indices -->
+          <div class="ci-spectral-card" id="spectralCard">
+            <div class="ci-chart-card__header">
+              <span class="ci-sublabel" data-ci-i18n="spectralTitle">Sentinel-2 L2A Spectral Indices (SCL Masked)</span>
+              <span class="ci-source-pill" id="spectralDateBadge">—</span>
+            </div>
+            <div class="ci-spectral-grid" id="spectralGrid"></div>
+          </div>
+
+          <!-- Weather & Confidence Details -->
+          <div class="sp-meta-strip" id="weatherMetaStrip"></div>
+          <ul class="ci-warnings-list" id="confidenceWarnings" hidden></ul>
+
+          <!-- Field Event Logger (POST /v1/parcels/{id}/events) -->
+          <details class="sp-details" id="eventLoggerDetails">
+            <summary data-ci-i18n="logEventHeading">Log Applied Irrigation or Rain Gauge</summary>
+            <div class="sp-options-grid">
+              <div class="sp-field">
+                <label for="eventTypeSelect" data-ci-i18n="eventType">Event type</label>
+                <select id="eventTypeSelect" class="sp-input sp-input--sm ci-select">
+                  <option value="irrigation" data-ci-i18n="eventIrr">Applied Irrigation</option>
+                  <option value="rain_gauge" data-ci-i18n="eventRain">Local Rain Gauge</option>
+                </select>
+              </div>
+              <div class="sp-field">
+                <label for="eventDateInput" data-ci-i18n="eventDate">Date</label>
+                <input id="eventDateInput" type="date" class="sp-input sp-input--sm" />
+              </div>
+              <div class="sp-field">
+                <label for="eventAmountInput" data-ci-i18n="eventAmount">Amount</label>
+                <div class="sp-input-unit">
+                  <input id="eventAmountInput" type="number" min="0" max="250" step="1" value="20" class="sp-input sp-input--sm" />
+                  <span>mm</span>
+                </div>
+              </div>
+              <div class="sp-field ci-event-submit">
+                <button type="button" class="sp-btn sp-btn--secondary sp-btn--full" id="recordEventBtn" data-ci-i18n="recordEventBtn">
+                  Record &amp; Recompute
+                </button>
+              </div>
+            </div>
+            <div class="ci-events-list" id="recordedEventsList"></div>
+          </details>
+        </section>
+      </div>
+    </aside>
+
+    <!-- Map Canvas -->
+    <section class="sp-map-wrap" aria-label="Interactive aerial agricultural map">
+      <div id="map" class="sp-map"></div>
+
+      <!-- Floating Basemap & Layer Switcher -->
+      <div class="sp-map-controls">
+        <div class="sp-basemap-bar" role="group" aria-label="Basemap">
+          <button type="button" class="sp-basemap-btn is-active" data-basemap="ortho" data-ci-i18n="mapOrtho">IGN Ortho 20cm</button>
+          <button type="button" class="sp-basemap-btn" data-basemap="plan" data-ci-i18n="mapPlan">IGN Plan</button>
+          <button type="button" class="sp-basemap-btn" data-basemap="osm">OSM</button>
+        </div>
+        <label class="sp-cadastre-toggle">
+          <input type="checkbox" id="rpgOverlayToggle" checked />
+          <span data-ci-i18n="mapRpgOverlay">RPG Layer</span>
+        </label>
+        <label class="sp-cadastre-toggle">
+          <input type="checkbox" id="cadastreToggle" />
+          <span data-ci-i18n="mapCadastre">Cadastre</span>
+        </label>
+      </div>
+
+      <!-- Floating Legend -->
+      <div class="sp-legend" aria-label="Crop family legend">
+        <div class="sp-legend__title" data-ci-i18n="legendTitle">Detected RPG Parcels</div>
+        <div class="sp-legend__scale">
+          <span class="sp-legend__item"><i style="background:#ebb41c"></i> <span data-ci-i18n="legAnnual">Annual Field</span></span>
+          <span class="sp-legend__item"><i style="background:#16a34a"></i> <span data-ci-i18n="legGrass">Grassland</span></span>
+          <span class="sp-legend__item"><i style="background:#7c3aed"></i> <span data-ci-i18n="legPerennial">Vine / Orchard</span></span>
+          <span class="sp-legend__item"><i style="background:#ea580c"></i> <span data-ci-i18n="legVeg">Vegetable</span></span>
+        </div>
+      </div>
+
+      <!-- Floating Draw Banner -->
+      <div class="sp-draw-banner" id="drawBanner" hidden>
+        <span id="drawBannerText">Click on the map to place points; click the 1st point to close</span>
+        <span class="sp-draw-banner__dims" id="drawLiveDims" hidden></span>
+        <button type="button" class="sp-draw-banner__cancel" id="undoDrawBtn" data-ci-i18n="undoPoint" hidden>Undo</button>
+        <button type="button" class="sp-draw-banner__cancel" id="cancelDrawBtn" data-ci-i18n="cancelDraw">Cancel (Esc)</button>
+      </div>
+
+      <!-- Empty-state Map Hint -->
+      <div class="sp-map-hint" id="mapHint">
+        <span data-ci-i18n="mapHint">Pick a demo zone or click Draw Zone to detect IGN RPG agricultural parcels.</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="irrigation.js?v=1"></script>
+</body>
+</html>
