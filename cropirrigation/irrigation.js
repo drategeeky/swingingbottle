@@ -106,6 +106,19 @@
       kpiDepletion: "Root-Zone Depletion",
       kpiKcKs: "Canopy Kc / Stress Ks",
       kpiConfidence: "Confidence Score",
+      heatmapCardTitle: "Intra-Parcel Irrigation Priority",
+      hmHigh: "High",
+      hmModerate: "Moderate",
+      hmLow: "Low",
+      hmOpacity: "Opacity",
+      hmHoverTip: "Hover over the parcel on the map to inspect local irrigation need, NDMI moisture & NDVI.",
+      hmDoseSpread: "Zone dose range:",
+      hmNoDoseNeeded: "Relative moisture variation (no irrigation needed yet)",
+      hmLegendTitle: "Irrigation Need (Sentinel-2 + FAO-56)",
+      hmScaleLow: "Low (Moist)",
+      hmScaleMod: "Moderate",
+      hmScaleHigh: "Urgent (Dry)",
+      mapHeatmap: "Irrigation Heatmap",
       chartTitle: "Daily Soil Depletion (Dr) vs RAW & Trigger",
       spectralTitle: "Sentinel-2 L2A Spectral Indices (SCL Masked)",
       logEventHeading: "Log Applied Irrigation or Rain Gauge",
@@ -197,6 +210,19 @@
       kpiDepletion: "Déficit racinaire (Dr)",
       kpiKcKs: "Kc couvert / Stress Ks",
       kpiConfidence: "Indice de confiance",
+      heatmapCardTitle: "Zones prioritaires d'irrigation",
+      hmHigh: "Forte",
+      hmModerate: "Modérée",
+      hmLow: "Faible",
+      hmOpacity: "Opacité",
+      hmHoverTip: "Survolez la parcelle sur la carte pour voir le besoin local, l'humidité NDMI et le NDVI.",
+      hmDoseSpread: "Dose estimée par zone :",
+      hmNoDoseNeeded: "Variation relative d'humidité (pas d'irrigation requise)",
+      hmLegendTitle: "Besoin d'irrigation (Sentinel-2 + FAO-56)",
+      hmScaleLow: "Faible (Humide)",
+      hmScaleMod: "Modéré",
+      hmScaleHigh: "Urgent (Sec)",
+      mapHeatmap: "Carte thermique",
       chartTitle: "Déficit hydrique journalier (Dr) vs RFU & Seuil",
       spectralTitle: "Indices spectraux Sentinel-2 L2A (Masque SCL)",
       logEventHeading: "Saisir une irrigation ou un pluviomètre local",
@@ -297,6 +323,20 @@
     kpiRootDepth: document.getElementById("kpiRootDepth"),
     kpiConfidence: document.getElementById("kpiConfidence"),
     kpiConfLevel: document.getElementById("kpiConfLevel"),
+    heatmapSummaryCard: document.getElementById("heatmapSummaryCard"),
+    heatmapMetaBadge: document.getElementById("heatmapMetaBadge"),
+    hmBarHigh: document.getElementById("hmBarHigh"),
+    hmBarMod: document.getElementById("hmBarMod"),
+    hmBarLow: document.getElementById("hmBarLow"),
+    hmPctHigh: document.getElementById("hmPctHigh"),
+    hmPctMod: document.getElementById("hmPctMod"),
+    hmPctLow: document.getElementById("hmPctLow"),
+    hmDoseRange: document.getElementById("hmDoseRange"),
+    heatmapOpacitySlider: document.getElementById("heatmapOpacitySlider"),
+    heatmapToggleWrap: document.getElementById("heatmapToggleWrap"),
+    heatmapToggle: document.getElementById("heatmapToggle"),
+    heatmapLegend: document.getElementById("heatmapLegend"),
+    familyLegend: document.getElementById("familyLegend"),
     balanceChart: document.getElementById("balanceChart"),
     spectralDateBadge: document.getElementById("spectralDateBadge"),
     spectralGrid: document.getElementById("spectralGrid"),
@@ -328,6 +368,8 @@
   let currentPlan = null;
   let isSelectingParcel = false;
   let selectedParcelLayer = null;
+  let heatmapOverlayLayer = null;
+  let activeHeatmapData = null;
   let clickMarker = null;
   let activeLookupController = null;
   let lookupSeq = 0;
@@ -454,6 +496,7 @@
       activeBasemap.addTo(map);
       if (el.rpgOverlayToggle.checked) rpgOverlay.bringToFront();
       if (el.cadastreToggle.checked) cadastreOverlay.bringToFront();
+      if (heatmapOverlayLayer && map.hasLayer(heatmapOverlayLayer)) heatmapOverlayLayer.bringToFront();
       if (selectedParcelLayer) selectedParcelLayer.bringToFront();
       document.querySelectorAll("[data-basemap]").forEach((b) => b.classList.toggle("is-active", b === btn));
     });
@@ -464,6 +507,7 @@
     if (visible) {
       if (!map.hasLayer(rpgOverlay)) rpgOverlay.addTo(map);
       rpgOverlay.bringToFront();
+      if (heatmapOverlayLayer && map.hasLayer(heatmapOverlayLayer)) heatmapOverlayLayer.bringToFront();
       if (selectedParcelLayer) selectedParcelLayer.bringToFront();
     } else if (map.hasLayer(rpgOverlay)) {
       map.removeLayer(rpgOverlay);
@@ -478,6 +522,7 @@
     if (el.cadastreToggle.checked) {
       cadastreOverlay.addTo(map);
       cadastreOverlay.bringToFront();
+      if (heatmapOverlayLayer && map.hasLayer(heatmapOverlayLayer)) heatmapOverlayLayer.bringToFront();
       if (selectedParcelLayer) selectedParcelLayer.bringToFront();
     } else {
       map.removeLayer(cadastreOverlay);
@@ -746,6 +791,7 @@
       map.removeLayer(selectedParcelLayer);
       selectedParcelLayer = null;
     }
+    clearHeatmapOverlay();
 
     selectedParcel = null;
     currentPlan = null;
@@ -811,6 +857,16 @@
           `<strong>${parcel.parcel_id}</strong> · ${parcel.area_ha.toFixed(2)} ha${parcel.rpg_code ? ` · RPG ${parcel.rpg_code}` : ""}`,
           { sticky: true }
         );
+        layer.on("mousemove", (ev) => {
+          if (!activeHeatmapData || !el.heatmapToggle.checked) return;
+          const html = buildHeatmapHoverTooltip(ev.latlng.lat, ev.latlng.lng, activeHeatmapData, currentPlan);
+          if (html) layer.setTooltipContent(html);
+        });
+        layer.on("mouseout", () => {
+          layer.setTooltipContent(
+            `<strong>${parcel.parcel_id}</strong> · ${parcel.area_ha.toFixed(2)} ha${parcel.rpg_code ? ` · RPG ${parcel.rpg_code}` : ""}`
+          );
+        });
         layer.on("click", (ev) => {
           L.DomEvent.stopPropagation(ev);
           if (isSelectingParcel) stopParcelSelection();
@@ -826,6 +882,7 @@
 
   function selectParcel(parcel, source = "IGN RPG", { fitMap = false } = {}) {
     if (activePollTimer) clearTimeout(activePollTimer);
+    clearHeatmapOverlay();
     selectedParcel = parcel;
     selectedParcelSource = source;
     currentPlan = null;
@@ -1107,6 +1164,262 @@
   el.recordEventBtn.addEventListener("click", recordFieldEvent);
 
   // =========================================================================
+  // Intra-Parcel Irrigation Need Heatmap Renderer (Polygon-Clipped Canvas)
+  // =========================================================================
+  const HEATMAP_STOPS = [
+    { v: 0.0, rgb: [14, 165, 233] },   // #0ea5e9 moist / low need
+    { v: 0.28, rgb: [34, 197, 94] },   // #22c55e optimal
+    { v: 0.55, rgb: [250, 204, 21] },  // #facc15 moderate / watch
+    { v: 0.78, rgb: [249, 115, 22] },  // #f97316 high need
+    { v: 1.0, rgb: [220, 38, 38] },    // #dc2626 urgent / dry
+  ];
+
+  function scoreToRGB(score) {
+    const s = Math.min(Math.max(Number(score) || 0, 0), 1);
+    for (let i = 0; i < HEATMAP_STOPS.length - 1; i++) {
+      const a = HEATMAP_STOPS[i];
+      const b = HEATMAP_STOPS[i + 1];
+      if (s <= b.v) {
+        const f = (s - a.v) / Math.max(b.v - a.v, 1e-6);
+        return [
+          Math.round(a.rgb[0] + (b.rgb[0] - a.rgb[0]) * f),
+          Math.round(a.rgb[1] + (b.rgb[1] - a.rgb[1]) * f),
+          Math.round(a.rgb[2] + (b.rgb[2] - a.rgb[2]) * f),
+        ];
+      }
+    }
+    return HEATMAP_STOPS[HEATMAP_STOPS.length - 1].rgb;
+  }
+
+  function dilateGridEdges(grid, rows, cols, passes = 3) {
+    let cur = grid.map((r) => r.slice());
+    const dirs = [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [-1, 1], [1, -1], [1, 1]];
+    for (let p = 0; p < passes; p++) {
+      const next = cur.map((r) => r.slice());
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          if (cur[r][c] != null) continue;
+          let sum = 0;
+          let cnt = 0;
+          for (const [dr, dc] of dirs) {
+            const nr = r + dr;
+            const nc = c + dc;
+            if (nr >= 0 && nr < rows && nc >= 0 && nc < cols && cur[nr][nc] != null) {
+              sum += cur[nr][nc];
+              cnt += 1;
+            }
+          }
+          if (cnt > 0) next[r][c] = sum / cnt;
+        }
+      }
+      cur = next;
+    }
+    return cur;
+  }
+
+  function traceParcelGeoJSONPath(ctx, geom, bounds, width, height) {
+    const [minLon, minLat, maxLon, maxLat] = bounds;
+    const lonSpan = Math.max(maxLon - minLon, 1e-9);
+    const latSpan = Math.max(maxLat - minLat, 1e-9);
+    const toX = (lon) => ((lon - minLon) / lonSpan) * width;
+    const toY = (lat) => ((maxLat - lat) / latSpan) * height;
+
+    const polygons = geom.type === "MultiPolygon" ? geom.coordinates : [geom.coordinates];
+    ctx.beginPath();
+    polygons.forEach((poly) => {
+      poly.forEach((ring) => {
+        ring.forEach((pt, idx) => {
+          const x = toX(pt[0]);
+          const y = toY(pt[1]);
+          if (idx === 0) ctx.moveTo(x, y);
+          else ctx.lineTo(x, y);
+        });
+        ctx.closePath();
+      });
+    });
+  }
+
+  function buildHeatmapCanvasDataUrl(heatmap, parcelGeometry) {
+    const { rows, cols, bounds, values } = heatmap;
+    if (!rows || !cols || !values || !values.length) return null;
+
+    const filled = dilateGridEdges(values, rows, cols, 4);
+    const srcCanvas = document.createElement("canvas");
+    srcCanvas.width = cols;
+    srcCanvas.height = rows;
+    const sctx = srcCanvas.getContext("2d");
+    const imgData = sctx.createImageData(cols, rows);
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const val = filled[r][c];
+        const idx = (r * cols + c) * 4;
+        if (val == null) {
+          imgData.data[idx + 3] = 0;
+        } else {
+          const [R, G, B] = scoreToRGB(val);
+          imgData.data[idx] = R;
+          imgData.data[idx + 1] = G;
+          imgData.data[idx + 2] = B;
+          imgData.data[idx + 3] = 255;
+        }
+      }
+    }
+    sctx.putImageData(imgData, 0, 0);
+
+    const [minLon, minLat, maxLon, maxLat] = bounds;
+    const midLatRad = ((minLat + maxLat) * 0.5 * Math.PI) / 180;
+    const aspect = ((maxLon - minLon) * Math.cos(midLatRad)) / Math.max(maxLat - minLat, 1e-9);
+    const maxSide = 512;
+    const outW = aspect >= 1 ? maxSide : Math.max(128, Math.round(maxSide * aspect));
+    const outH = aspect >= 1 ? Math.max(128, Math.round(maxSide / aspect)) : maxSide;
+
+    const outCanvas = document.createElement("canvas");
+    outCanvas.width = outW;
+    outCanvas.height = outH;
+    const octx = outCanvas.getContext("2d");
+    octx.imageSmoothingEnabled = true;
+    octx.imageSmoothingQuality = "high";
+    octx.drawImage(srcCanvas, 0, 0, outW, outH);
+
+    // Clip smoothly upscaled heatmap precisely to the IGN RPG parcel polygon
+    if (parcelGeometry && (parcelGeometry.type === "Polygon" || parcelGeometry.type === "MultiPolygon")) {
+      octx.globalCompositeOperation = "destination-in";
+      traceParcelGeoJSONPath(octx, parcelGeometry, bounds, outW, outH);
+      octx.fillStyle = "#000000";
+      octx.fill("evenodd");
+      octx.globalCompositeOperation = "source-over";
+    }
+
+    return outCanvas.toDataURL("image/png");
+  }
+
+  function buildHeatmapHoverTooltip(lat, lon, heatmap, plan) {
+    const [minLon, minLat, maxLon, maxLat] = heatmap.bounds;
+    if (lon < minLon || lon > maxLon || lat < minLat || lat > maxLat) return null;
+    const c = Math.min(heatmap.cols - 1, Math.max(0, Math.floor(((lon - minLon) / (maxLon - minLon)) * heatmap.cols)));
+    const r = Math.min(heatmap.rows - 1, Math.max(0, Math.floor(((maxLat - lat) / (maxLat - minLat)) * heatmap.rows)));
+
+    const score = heatmap.values[r] && heatmap.values[r][c];
+    if (score == null) return null;
+
+    const pct = Math.round(score * 100);
+    const tier = score >= 0.66 ? t("hmHigh") : score >= 0.33 ? t("hmModerate") : t("hmLow");
+    const ndmi = heatmap.ndmi_values && heatmap.ndmi_values[r] ? heatmap.ndmi_values[r][c] : null;
+    const ndvi = heatmap.ndvi_values && heatmap.ndvi_values[r] ? heatmap.ndvi_values[r][c] : null;
+
+    let dosePart = "";
+    if (plan && plan.recommendation && plan.recommendation.gross_dose_mm > 0 && heatmap.dose_max_mm > 0) {
+      const span = Math.max(heatmap.max_score - heatmap.min_score, 0.05);
+      const frac = Math.min(Math.max((score - heatmap.min_score) / span, 0), 1);
+      const localDose = heatmap.dose_min_mm + frac * (heatmap.dose_max_mm - heatmap.dose_min_mm);
+      dosePart = ` · ~${localDose.toFixed(0)} mm`;
+    }
+
+    const idxParts = [];
+    if (ndmi != null) idxParts.push(`NDMI ${ndmi.toFixed(2)}`);
+    if (ndvi != null) idxParts.push(`NDVI ${ndvi.toFixed(2)}`);
+
+    return `<strong>${tier} (${pct}%)</strong>${dosePart}${idxParts.length ? `<br/>${idxParts.join(" · ")}` : ""}`;
+  }
+
+  function clearHeatmapOverlay() {
+    if (heatmapOverlayLayer) {
+      map.removeLayer(heatmapOverlayLayer);
+      heatmapOverlayLayer = null;
+    }
+    activeHeatmapData = null;
+    el.heatmapSummaryCard.hidden = true;
+    el.heatmapToggleWrap.hidden = true;
+    el.heatmapLegend.hidden = true;
+    el.familyLegend.hidden = false;
+  }
+
+  function syncHeatmapVisibility() {
+    const visible = Boolean(heatmapOverlayLayer && el.heatmapToggle.checked);
+    if (heatmapOverlayLayer) {
+      if (visible) {
+        if (!map.hasLayer(heatmapOverlayLayer)) heatmapOverlayLayer.addTo(map);
+        heatmapOverlayLayer.setOpacity(Number(el.heatmapOpacitySlider.value) / 100);
+        heatmapOverlayLayer.bringToFront();
+      } else if (map.hasLayer(heatmapOverlayLayer)) {
+        map.removeLayer(heatmapOverlayLayer);
+      }
+    }
+    el.heatmapLegend.hidden = !visible;
+    el.familyLegend.hidden = visible;
+
+    // Keep parcel boundary crisp on top without dulling the heatmap colors
+    if (selectedParcelLayer && selectedParcel) {
+      const col = getParcelColor(selectedParcel);
+      selectedParcelLayer.setStyle({
+        color: "#1f1d1e",
+        weight: visible ? 3 : 3.5,
+        fillColor: col,
+        fillOpacity: visible ? 0.0 : 0.42,
+      });
+      selectedParcelLayer.bringToFront();
+    }
+  }
+
+  function renderIrrigationHeatmap(heatmap, parcel) {
+    const isNewHeatmap = activeHeatmapData !== heatmap;
+    if (heatmapOverlayLayer) {
+      map.removeLayer(heatmapOverlayLayer);
+      heatmapOverlayLayer = null;
+    }
+    activeHeatmapData = heatmap || null;
+
+    if (!heatmap || !parcel) {
+      el.heatmapSummaryCard.hidden = true;
+      el.heatmapToggleWrap.hidden = true;
+      el.heatmapLegend.hidden = true;
+      el.familyLegend.hidden = false;
+      return;
+    }
+
+    // Sidebar summary card
+    el.heatmapSummaryCard.hidden = false;
+    el.heatmapMetaBadge.textContent = `${Math.round(heatmap.resolution_m)}m · ${heatmap.acquisition_date}`;
+    el.hmBarHigh.style.width = `${heatmap.high_priority_pct}%`;
+    el.hmBarMod.style.width = `${heatmap.moderate_priority_pct}%`;
+    el.hmBarLow.style.width = `${heatmap.low_priority_pct}%`;
+    el.hmPctHigh.textContent = `${Math.round(heatmap.high_priority_pct)}%`;
+    el.hmPctMod.textContent = `${Math.round(heatmap.moderate_priority_pct)}%`;
+    el.hmPctLow.textContent = `${Math.round(heatmap.low_priority_pct)}%`;
+    el.hmDoseRange.textContent =
+      heatmap.dose_max_mm > 0
+        ? `${t("hmDoseSpread")} ${heatmap.dose_min_mm.toFixed(0)}–${heatmap.dose_max_mm.toFixed(0)} mm`
+        : t("hmNoDoseNeeded");
+
+    // Map canvas overlay clipped to exact parcel geometry
+    const dataUrl = buildHeatmapCanvasDataUrl(heatmap, parcel.geometry);
+    if (!dataUrl) return;
+
+    const [minLon, minLat, maxLon, maxLat] = heatmap.bounds;
+    const opacity = Number(el.heatmapOpacitySlider.value) / 100;
+    heatmapOverlayLayer = L.imageOverlay(
+      dataUrl,
+      [
+        [minLat, minLon],
+        [maxLat, maxLon],
+      ],
+      { opacity, interactive: false }
+    );
+
+    el.heatmapToggleWrap.hidden = false;
+    if (isNewHeatmap) el.heatmapToggle.checked = true;
+    syncHeatmapVisibility();
+  }
+
+  el.heatmapToggle.addEventListener("change", syncHeatmapVisibility);
+  el.heatmapOpacitySlider.addEventListener("input", () => {
+    if (heatmapOverlayLayer) {
+      heatmapOverlayLayer.setOpacity(Number(el.heatmapOpacitySlider.value) / 100);
+    }
+  });
+
+  // =========================================================================
   // Render Irrigation Plan, SVG Water Balance Chart, Spectral Strip & Events
   // =========================================================================
   function renderPlan(plan) {
@@ -1139,6 +1452,9 @@
 
     el.kpiConfidence.textContent = `${conf.score}/100`;
     el.kpiConfLevel.textContent = `${conf.level.toUpperCase()} · S2 ${conf.sentinel_age_days != null ? `${conf.sentinel_age_days}d` : "GDD"}`;
+
+    // Intra-parcel irrigation need heatmap overlay + breakdown card
+    renderIrrigationHeatmap(plan.irrigation_heatmap, selectedParcel);
 
     // Water balance SVG chart
     renderBalanceChart(plan.daily_series, plan.reference_date);

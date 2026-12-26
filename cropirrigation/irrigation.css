@@ -932,6 +932,122 @@
   display: block;
 }
 
+/* Intra-Parcel Heatmap Breakdown Card */
+.ci-heatmap-card {
+  border: 1px solid var(--sp-border);
+  border-radius: 10px;
+  padding: 10px 11px;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ci-hm-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: #f5f5f4;
+  gap: 1px;
+}
+
+.ci-hm-bar__seg {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.ci-hm-bar__seg--high { background: linear-gradient(90deg, #dc2626, #f97316); }
+.ci-hm-bar__seg--mod { background: #facc15; }
+.ci-hm-bar__seg--low { background: linear-gradient(90deg, #22c55e, #0ea5e9); }
+
+.ci-hm-zones {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.ci-hm-zone {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.72rem;
+  color: var(--sp-muted);
+  background: var(--sp-surface);
+  border: 1px solid var(--sp-border);
+  border-radius: 7px;
+  padding: 5px 7px;
+}
+
+.ci-hm-zone strong {
+  margin-left: auto;
+  color: var(--sp-ink);
+  font-size: 0.75rem;
+}
+
+.ci-hm-zone__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: none;
+}
+
+.ci-hm-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ci-hm-dose-range {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--sp-ink);
+}
+
+.ci-hm-opacity {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--sp-muted);
+}
+
+.ci-hm-opacity input[type="range"] {
+  width: 78px;
+  accent-color: var(--sp-gold);
+  cursor: pointer;
+}
+
+.ci-hm-caption {
+  font-size: 0.7rem;
+  line-height: 1.38;
+  color: var(--sp-muted);
+}
+
+/* Map Heatmap Gradient Legend */
+.ci-hm-legend {
+  min-width: 230px;
+}
+
+.ci-hm-gradient {
+  height: 10px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #0ea5e9 0%, #22c55e 28%, #facc15 55%, #f97316 78%, #dc2626 100%);
+  border: 1px solid rgba(51, 49, 50, 0.12);
+}
+
+.ci-hm-gradient-labels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--sp-muted);
+  margin-top: 4px;
+}
+
 /* Spectral Indices Grid */
 .ci-spectral-grid {
   display: grid;

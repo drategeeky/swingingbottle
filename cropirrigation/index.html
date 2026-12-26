@@ -17,7 +17,7 @@
 
   <!-- Swinging Bottle base styles + Crop Irrigation workbench styles -->
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="irrigation.css?v=3" />
+  <link rel="stylesheet" href="irrigation.css?v=4" />
 </head>
 <body class="sp-body">
   <header class="site-header">
@@ -349,6 +349,46 @@
             </div>
           </div>
 
+          <!-- Intra-Parcel Irrigation Need Heatmap Breakdown -->
+          <div class="ci-heatmap-card" id="heatmapSummaryCard" hidden>
+            <div class="ci-chart-card__header">
+              <span class="ci-sublabel" data-ci-i18n="heatmapCardTitle">Intra-Parcel Irrigation Priority</span>
+              <span class="ci-source-pill" id="heatmapMetaBadge">10m S2</span>
+            </div>
+            <div class="ci-hm-bar" id="heatmapZoneBar" role="img" aria-label="Intra-parcel irrigation priority distribution">
+              <span class="ci-hm-bar__seg ci-hm-bar__seg--high" id="hmBarHigh" style="width: 0%"></span>
+              <span class="ci-hm-bar__seg ci-hm-bar__seg--mod" id="hmBarMod" style="width: 0%"></span>
+              <span class="ci-hm-bar__seg ci-hm-bar__seg--low" id="hmBarLow" style="width: 0%"></span>
+            </div>
+            <div class="ci-hm-zones">
+              <div class="ci-hm-zone">
+                <span class="ci-hm-zone__dot" style="background:#dc2626"></span>
+                <span data-ci-i18n="hmHigh">High</span>
+                <strong id="hmPctHigh">0%</strong>
+              </div>
+              <div class="ci-hm-zone">
+                <span class="ci-hm-zone__dot" style="background:#f59e0b"></span>
+                <span data-ci-i18n="hmModerate">Moderate</span>
+                <strong id="hmPctMod">0%</strong>
+              </div>
+              <div class="ci-hm-zone">
+                <span class="ci-hm-zone__dot" style="background:#16a34a"></span>
+                <span data-ci-i18n="hmLow">Low</span>
+                <strong id="hmPctLow">0%</strong>
+              </div>
+            </div>
+            <div class="ci-hm-controls">
+              <span class="ci-hm-dose-range" id="hmDoseRange"></span>
+              <label class="ci-hm-opacity">
+                <span data-ci-i18n="hmOpacity">Opacity</span>
+                <input type="range" id="heatmapOpacitySlider" min="35" max="95" value="80" />
+              </label>
+            </div>
+            <p class="ci-hm-caption" data-ci-i18n="hmHoverTip">
+              Hover over the parcel on the map to inspect local irrigation need, NDMI moisture &amp; NDVI.
+            </p>
+          </div>
+
           <!-- FAO-56 Daily Water Balance SVG Chart -->
           <div class="ci-chart-card">
             <div class="ci-chart-card__header">
@@ -420,6 +460,10 @@
           <button type="button" class="sp-basemap-btn" data-basemap="plan" data-ci-i18n="mapPlan">IGN Plan</button>
           <button type="button" class="sp-basemap-btn" data-basemap="osm">OSM</button>
         </div>
+        <label class="sp-cadastre-toggle" id="heatmapToggleWrap" hidden>
+          <input type="checkbox" id="heatmapToggle" checked />
+          <span data-ci-i18n="mapHeatmap">Irrigation Heatmap</span>
+        </label>
         <label class="sp-cadastre-toggle">
           <input type="checkbox" id="rpgOverlayToggle" checked />
           <span data-ci-i18n="mapRpgOverlay">RPG Layer</span>
@@ -443,8 +487,19 @@
         <button type="button" class="ci-map-toast__close" id="mapToastClose" aria-label="Close">&times;</button>
       </div>
 
+      <!-- Floating Heatmap Gradient Legend (visible when heatmap is active) -->
+      <div class="sp-legend ci-hm-legend" id="heatmapLegend" aria-label="Irrigation need heatmap legend" hidden>
+        <div class="sp-legend__title" data-ci-i18n="hmLegendTitle">Irrigation Need (Sentinel-2 + FAO-56)</div>
+        <div class="ci-hm-gradient"></div>
+        <div class="ci-hm-gradient-labels">
+          <span data-ci-i18n="hmScaleLow">Low (Moist)</span>
+          <span data-ci-i18n="hmScaleMod">Moderate</span>
+          <span data-ci-i18n="hmScaleHigh">Urgent (Dry)</span>
+        </div>
+      </div>
+
       <!-- Floating Legend -->
-      <div class="sp-legend" aria-label="Crop family legend">
+      <div class="sp-legend" id="familyLegend" aria-label="Crop family legend">
         <div class="sp-legend__title" data-ci-i18n="legendTitle">Parcel Crop Family</div>
         <div class="sp-legend__scale">
           <span class="sp-legend__item"><i style="background:#ebb41c"></i> <span data-ci-i18n="legAnnual">Annual Field</span></span>
@@ -462,6 +517,6 @@
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="irrigation.js?v=3"></script>
+  <script src="irrigation.js?v=4"></script>
 </body>
 </html>
