@@ -6,42 +6,29 @@
   const urlParams = new URLSearchParams(window.location.search);
   const API_BASE = (urlParams.get("api") || DEFAULT_API_BASE).replace(/\/+$/, "");
 
-  const MAX_SCAN_AREA_HA = 2500;
-  const MIN_SCAN_AREA_HA = 0.05;
+  const FRANCE_BOUNDS = { minLon: -5.5, minLat: 41.2, maxLon: 9.8, maxLat: 51.3 };
 
-  // French agricultural demo zones (IGN RPG coverage)
+  // Verified French agricultural demo parcels (real IGN RPG interior points)
   const PRESETS = {
     lauragais: {
-      center: [43.528, 1.531],
-      zoom: 15,
-      bounds: [
-        [43.521, 1.521],
-        [43.535, 1.542],
-      ],
+      center: [43.523043, 1.528917],
+      zoom: 16,
+      point: [43.523043, 1.528917],
     },
     beauce: {
-      center: [48.352, 1.552],
-      zoom: 14,
-      bounds: [
-        [48.344, 1.538],
-        [48.360, 1.566],
-      ],
+      center: [48.350692, 1.539063],
+      zoom: 15,
+      point: [48.350692, 1.539063],
     },
     saint_emilion: {
-      center: [44.892, -0.156],
-      zoom: 15,
-      bounds: [
-        [44.886, -0.165],
-        [44.898, -0.146],
-      ],
+      center: [44.894808, -0.167283],
+      zoom: 16,
+      point: [44.894808, -0.167283],
     },
     durance: {
-      center: [43.822, 5.048],
-      zoom: 15,
-      bounds: [
-        [43.816, 5.039],
-        [43.828, 5.058],
-      ],
+      center: [43.815978, 5.053094],
+      zoom: 16,
+      point: [43.815978, 5.053094],
     },
   };
 
@@ -62,18 +49,33 @@
       navContact: "Contact",
       appTitle: "Crop Irrigation Advisor",
       appSubtitle:
-        "Select an agricultural area in France, pick a detected RPG parcel and crop type, and compute a daily FAO-56 irrigation plan driven by Sentinel-2 L2A & Météo-France AROME.",
+        "Click any agricultural parcel on the map in France to inspect its IGN RPG data, confirm or override the crop type, and compute a daily FAO-56 irrigation plan driven by Sentinel-2 L2A & Météo-France AROME.",
       apiChecking: "Connecting…",
       apiOnline: "Modal API Ready",
       apiOffline: "API Unreachable",
       searchLabel: "Search a French commune or locality",
       searchPlaceholder: "e.g. Castanet-Tolosan, Chartres, Saint-Émilion…",
-      quickZones: "Quick agricultural demo zones:",
-      zoneLabel: "1. Scan Agricultural Zone (IGN RPG)",
-      selectZone: "Draw Zone",
-      scanZoneBtn: "Scan RPG Parcels",
-      scanningBtn: "Scanning IGN RPG…",
-      configHeading: "2. Selected Parcel & Crop",
+      quickZones: "Quick demo parcels:",
+      step1Heading: "1. Selected Parcel (IGN RPG)",
+      lookingUpParcel: "Checking IGN RPG parcel at clicked point…",
+      notParcelTitle: "Not an agricultural parcel",
+      notParcelMsg:
+        "No registered IGN RPG agricultural parcel was found at this spot (e.g. road, building, forest, or non-agricultural land). Click inside a shaded agricultural parcel.",
+      outsideFranceTitle: "Outside Metropolitan France",
+      outsideFranceMsg:
+        "IGN RPG agricultural parcel boundaries only cover Metropolitan France. Pan back to France and click an agricultural parcel.",
+      showRpgLayer: "Show RPG Layer",
+      emptyParcelTitle: "No parcel selected yet",
+      emptyParcelBody:
+        "Click directly on any shaded agricultural parcel on the map to highlight it and inspect its IGN RPG data.",
+      metaAreaLabel: "Area (Lambert-93)",
+      metaRpgCodeLabel: "RPG Code",
+      metaSuggestedLabel: "Suggested Crop",
+      metaGpsLabel: "Centroid (GPS)",
+      clickAnotherHint: "Click another parcel on the map to switch",
+      openSkyWarning:
+        "This RPG code may include covered/greenhouse crops. Sentinel-2 optical indices are only valid for open-sky fields.",
+      configHeading: "2. Crop & Field Parameters",
       cropLabel: "Crop / plantation type",
       advancedOptions: "Field & Irrigation Parameters (Optional)",
       optSoilTexture: "Soil texture",
@@ -112,41 +114,54 @@
       mapPlan: "IGN Plan",
       mapRpgOverlay: "RPG Layer",
       mapCadastre: "Cadastre",
-      legendTitle: "Detected RPG Parcels",
+      legendTitle: "Parcel Crop Family",
       legAnnual: "Annual Field",
       legGrass: "Grassland",
       legPerennial: "Vine / Orchard",
       legVeg: "Vegetable",
-      undoPoint: "Undo",
-      cancelDraw: "Cancel (Esc)",
-      selectHint: "Click to place points; click the 1st point to close",
-      closeLoopHint: "Click the highlighted 1st point to close polygon",
-      mapHint: "Pick a demo zone or click Draw Zone to detect IGN RPG agricultural parcels.",
+      mapHint:
+        "Click any agricultural parcel on the map (or pick a demo parcel) to highlight it and load its RPG data.",
+      toastNotParcel: "Not an agricultural parcel — click inside a shaded IGN RPG parcel.",
+      toastOutsideFrance: "Outside Metropolitan France — IGN RPG parcels only cover Metropolitan France.",
       statusOptimal: "Optimal Moisture",
       statusWatch: "Watch Closely",
       statusSoon: "Irrigate Soon",
       statusNow: "Irrigate Now",
       noIrrigationNeeded: "No irrigation needed",
-      parcelsDetected: "parcels detected",
-      noParcelsFound: "No RPG agricultural parcels found in this zone. Try another agricultural area.",
+      groupPrefix: "Group",
     },
     fr: {
       navFounder: "Fondateur",
       navContact: "Contact",
       appTitle: "Conseil d'Irrigation Parcellaire",
       appSubtitle:
-        "Sélectionnez une zone agricole en France, choisissez une parcelle RPG et la culture, puis calculez le bilan hydrique FAO-56 piloté par Sentinel-2 L2A & Météo-France AROME.",
+        "Cliquez sur une parcelle agricole sur la carte en France pour afficher ses données IGN RPG, confirmer ou modifier la culture, et calculer le bilan hydrique FAO-56 (Sentinel-2 L2A & Météo-France AROME).",
       apiChecking: "Connexion…",
       apiOnline: "API Modal Prête",
       apiOffline: "API Indisponible",
       searchLabel: "Rechercher une commune ou un lieu-dit en France",
       searchPlaceholder: "ex. Castanet-Tolosan, Chartres, Saint-Émilion…",
-      quickZones: "Zones agricoles de démo :",
-      zoneLabel: "1. Scanner une zone agricole (IGN RPG)",
-      selectZone: "Tracer une zone",
-      scanZoneBtn: "Scanner le RPG",
-      scanningBtn: "Scan IGN RPG…",
-      configHeading: "2. Parcelle sélectionnée & Culture",
+      quickZones: "Parcelles de démo :",
+      step1Heading: "1. Parcelle sélectionnée (IGN RPG)",
+      lookingUpParcel: "Recherche de la parcelle IGN RPG au point cliqué…",
+      notParcelTitle: "Ce n'est pas une parcelle agricole",
+      notParcelMsg:
+        "Aucune parcelle agricole IGN RPG n'est enregistrée à cet endroit (route, bâtiment, forêt ou terrain non agricole). Cliquez à l'intérieur d'une parcelle agricole colorée.",
+      outsideFranceTitle: "Hors France métropolitaine",
+      outsideFranceMsg:
+        "Les contours parcellaires IGN RPG couvrent uniquement la France métropolitaine. Revenez sur la France et cliquez sur une parcelle agricole.",
+      showRpgLayer: "Afficher la couche RPG",
+      emptyParcelTitle: "Aucune parcelle sélectionnée",
+      emptyParcelBody:
+        "Cliquez directement sur une parcelle agricole colorée sur la carte pour la mettre en surbrillance et afficher ses données IGN RPG.",
+      metaAreaLabel: "Surface (Lambert-93)",
+      metaRpgCodeLabel: "Code RPG",
+      metaSuggestedLabel: "Culture suggérée",
+      metaGpsLabel: "Centroïde (GPS)",
+      clickAnotherHint: "Cliquez sur une autre parcelle pour changer",
+      openSkyWarning:
+        "Ce code RPG peut inclure des cultures sous serre ou tunnel. Les indices optiques Sentinel-2 ne sont fiables qu'en plein champ.",
+      configHeading: "2. Culture & Paramètres",
       cropLabel: "Type de culture / plantation",
       advancedOptions: "Paramètres sol & irrigation (Optionnel)",
       optSoilTexture: "Texture du sol",
@@ -185,23 +200,21 @@
       mapPlan: "IGN Plan",
       mapRpgOverlay: "Couche RPG",
       mapCadastre: "Cadastre",
-      legendTitle: "Parcelles RPG détectées",
+      legendTitle: "Famille culturale",
       legAnnual: "Grande culture",
       legGrass: "Prairie",
       legPerennial: "Vigne / Verger",
       legVeg: "Maraîchage / PdT",
-      undoPoint: "Annuler pt",
-      cancelDraw: "Annuler (Échap)",
-      selectHint: "Cliquez pour placer les sommets ; cliquez sur le 1er point pour fermer",
-      closeLoopHint: "Cliquez sur le 1er sommet en surbrillance pour fermer",
-      mapHint: "Choisissez une zone de démo ou cliquez sur Tracer une zone pour détecter les parcelles RPG.",
+      mapHint:
+        "Cliquez sur une parcelle agricole sur la carte (ou choisissez une parcelle de démo) pour la sélectionner.",
+      toastNotParcel: "Ce n'est pas une parcelle agricole — cliquez sur une parcelle IGN RPG colorée.",
+      toastOutsideFrance: "Hors France métropolitaine — le RPG couvre uniquement la France métropolitaine.",
       statusOptimal: "Réserve optimale",
       statusWatch: "Sous surveillance",
       statusSoon: "Irriguer bientôt",
       statusNow: "Irriguer maintenant",
       noIrrigationNeeded: "Pas d'irrigation requise",
-      parcelsDetected: "parcelles détectées",
-      noParcelsFound: "Aucune parcelle agricole RPG trouvée dans cette zone. Essayez une zone agricole.",
+      groupPrefix: "Groupe",
     },
   };
 
@@ -217,20 +230,29 @@
     addressInput: document.getElementById("addressInput"),
     searchBtn: document.getElementById("searchBtn"),
     searchResults: document.getElementById("searchResults"),
-    zoneAreaWrap: document.getElementById("zoneAreaWrap"),
-    zoneAreaBadge: document.getElementById("zoneAreaBadge"),
-    clearZoneBtn: document.getElementById("clearZoneBtn"),
-    selectZoneBtn: document.getElementById("selectZoneBtn"),
-    scanZoneBtn: document.getElementById("scanZoneBtn"),
-    scanZoneBtnLabel: document.getElementById("scanZoneBtnLabel"),
-    errorBanner: document.getElementById("errorBanner"),
-    parcelsSection: document.getElementById("parcelsSection"),
-    parcelsCountLabel: document.getElementById("parcelsCountLabel"),
-    rpgSourceBadge: document.getElementById("rpgSourceBadge"),
-    parcelList: document.getElementById("parcelList"),
-    parcelConfigSection: document.getElementById("parcelConfigSection"),
+    selectedParcelWrap: document.getElementById("selectedParcelWrap"),
     selectedParcelBadge: document.getElementById("selectedParcelBadge"),
-    selectedParcelMeta: document.getElementById("selectedParcelMeta"),
+    clearParcelBtn: document.getElementById("clearParcelBtn"),
+    lookupLoading: document.getElementById("lookupLoading"),
+    lookupLoadingText: document.getElementById("lookupLoadingText"),
+    notParcelBanner: document.getElementById("notParcelBanner"),
+    notParcelTitle: document.getElementById("notParcelTitle"),
+    notParcelMessage: document.getElementById("notParcelMessage"),
+    notParcelCoords: document.getElementById("notParcelCoords"),
+    dismissNotParcelBtn: document.getElementById("dismissNotParcelBtn"),
+    enableRpgLayerBtn: document.getElementById("enableRpgLayerBtn"),
+    errorBanner: document.getElementById("errorBanner"),
+    parcelEmptyState: document.getElementById("parcelEmptyState"),
+    parcelDetailsCard: document.getElementById("parcelDetailsCard"),
+    metaParcelId: document.getElementById("metaParcelId"),
+    metaBioBadge: document.getElementById("metaBioBadge"),
+    metaArea: document.getElementById("metaArea"),
+    metaRpgCode: document.getElementById("metaRpgCode"),
+    metaSuggestedCrop: document.getElementById("metaSuggestedCrop"),
+    metaGps: document.getElementById("metaGps"),
+    metaSourceBadge: document.getElementById("metaSourceBadge"),
+    openSkyWarning: document.getElementById("openSkyWarning"),
+    parcelConfigSection: document.getElementById("parcelConfigSection"),
     cropSelect: document.getElementById("cropSelect"),
     soilTextureSelect: document.getElementById("soilTextureSelect"),
     soilAwcInput: document.getElementById("soilAwcInput"),
@@ -273,11 +295,10 @@
     recordedEventsList: document.getElementById("recordedEventsList"),
     exportJsonBtn: document.getElementById("exportJsonBtn"),
     exportCsvBtn: document.getElementById("exportCsvBtn"),
-    drawBanner: document.getElementById("drawBanner"),
-    drawBannerText: document.getElementById("drawBannerText"),
-    drawLiveDims: document.getElementById("drawLiveDims"),
-    undoDrawBtn: document.getElementById("undoDrawBtn"),
-    cancelDrawBtn: document.getElementById("cancelDrawBtn"),
+    mapToast: document.getElementById("mapToast"),
+    mapToastIcon: document.getElementById("mapToastIcon"),
+    mapToastText: document.getElementById("mapToastText"),
+    mapToastClose: document.getElementById("mapToastClose"),
     mapHint: document.getElementById("mapHint"),
     rpgOverlayToggle: document.getElementById("rpgOverlayToggle"),
     cadastreToggle: document.getElementById("cadastreToggle"),
@@ -288,20 +309,17 @@
   // =========================================================================
   let cropsCatalog = [];
   let cropsByKey = {};
-  let selectedZoneGeoJSON = null;
-  let scannedParcels = [];
   let selectedParcel = null;
+  let selectedParcelSource = "IGN RPG";
   let currentPlan = null;
-  let isDrawing = false;
-  let drawPoints = [];
-  let drawVertexMarkers = [];
-  let drawPolyline = null;
-  let drawPreviewLine = null;
-  let drawPreviewPoly = null;
-  let zoneLayer = null;
-  let parcelsGeoLayer = null;
-  let parcelLayerById = new Map();
+  let selectedParcelLayer = null;
+  let clickMarker = null;
+  let activeLookupController = null;
+  let lookupSeq = 0;
   let activePollTimer = null;
+  let toastTimer = null;
+  let missMarkerTimer = null;
+  let lastNotParcelState = null;
 
   // =========================================================================
   // Header Navigation & Language Switcher
@@ -329,7 +347,10 @@
       btn.setAttribute("aria-checked", String(active));
     });
     populateCropSelector(el.cropSelect.value);
-    if (scannedParcels.length) renderParcelList();
+    if (selectedParcel) renderSelectedParcelData(selectedParcel, selectedParcelSource);
+    if (lastNotParcelState) {
+      showNotParcelNotice(lastNotParcelState.reason, lastNotParcelState.lat, lastNotParcelState.lon, false);
+    }
     if (currentPlan) renderPlan(currentPlan);
   }
 
@@ -394,7 +415,7 @@
     layers: "LANDUSE.AGRICULTURE.LATEST",
     format: "image/png",
     transparent: true,
-    opacity: 0.45,
+    opacity: 0.48,
     attribution: "© IGN RPG",
   });
 
@@ -417,44 +438,39 @@
       activeBasemap.addTo(map);
       if (el.rpgOverlayToggle.checked) rpgOverlay.bringToFront();
       if (el.cadastreToggle.checked) cadastreOverlay.bringToFront();
+      if (selectedParcelLayer) selectedParcelLayer.bringToFront();
       document.querySelectorAll("[data-basemap]").forEach((b) => b.classList.toggle("is-active", b === btn));
     });
   });
 
-  el.rpgOverlayToggle.addEventListener("change", () => {
-    if (el.rpgOverlayToggle.checked) {
-      rpgOverlay.addTo(map);
+  function setRpgOverlayVisible(visible) {
+    el.rpgOverlayToggle.checked = visible;
+    if (visible) {
+      if (!map.hasLayer(rpgOverlay)) rpgOverlay.addTo(map);
       rpgOverlay.bringToFront();
-    } else {
+      if (selectedParcelLayer) selectedParcelLayer.bringToFront();
+    } else if (map.hasLayer(rpgOverlay)) {
       map.removeLayer(rpgOverlay);
     }
-  });
+    el.enableRpgLayerBtn.hidden = visible;
+  }
+
+  el.rpgOverlayToggle.addEventListener("change", () => setRpgOverlayVisible(el.rpgOverlayToggle.checked));
+  el.enableRpgLayerBtn.addEventListener("click", () => setRpgOverlayVisible(true));
 
   el.cadastreToggle.addEventListener("change", () => {
     if (el.cadastreToggle.checked) {
       cadastreOverlay.addTo(map);
       cadastreOverlay.bringToFront();
+      if (selectedParcelLayer) selectedParcelLayer.bringToFront();
     } else {
       map.removeLayer(cadastreOverlay);
     }
   });
 
   // =========================================================================
-  // Geometry Helpers (WGS84 geodesic area in hectares)
+  // Feedback Helpers (Errors, Not-a-Parcel Notice, Map Toast, Click Marker)
   // =========================================================================
-  function polygonAreaHa(latlngs) {
-    if (!latlngs || latlngs.length < 3) return 0;
-    const R = 6378137;
-    const rad = Math.PI / 180;
-    let area = 0;
-    for (let i = 0; i < latlngs.length; i++) {
-      const p1 = latlngs[i];
-      const p2 = latlngs[(i + 1) % latlngs.length];
-      area += (p2.lng - p1.lng) * rad * (2 + Math.sin(p1.lat * rad) + Math.sin(p2.lat * rad));
-    }
-    return Math.abs((area * R * R) / 2) / 10000;
-  }
-
   function showError(msg) {
     if (!msg) {
       el.errorBanner.hidden = true;
@@ -465,173 +481,312 @@
     el.errorBanner.hidden = false;
   }
 
-  // =========================================================================
-  // Polygon Drawing Mode
-  // =========================================================================
-  function clearDrawPreview() {
-    drawVertexMarkers.forEach((m) => map.removeLayer(m));
-    drawVertexMarkers = [];
-    if (drawPolyline) { map.removeLayer(drawPolyline); drawPolyline = null; }
-    if (drawPreviewLine) { map.removeLayer(drawPreviewLine); drawPreviewLine = null; }
-    if (drawPreviewPoly) { map.removeLayer(drawPreviewPoly); drawPreviewPoly = null; }
-  }
-
-  function stopDrawing() {
-    isDrawing = false;
-    drawPoints = [];
-    clearDrawPreview();
-    document.getElementById("map").classList.remove("is-drawing");
-    el.selectZoneBtn.classList.remove("is-active");
-    el.drawBanner.hidden = true;
-    el.drawLiveDims.hidden = true;
-    el.undoDrawBtn.hidden = true;
-  }
-
-  function startDrawing() {
-    clearZoneSelection();
-    isDrawing = true;
-    drawPoints = [];
-    document.getElementById("map").classList.add("is-drawing");
-    el.selectZoneBtn.classList.add("is-active");
-    el.drawBannerText.textContent = t("selectHint");
-    el.drawBanner.hidden = false;
-    el.mapHint.hidden = true;
-    showError(null);
-  }
-
-  function updateDrawPreview(hoverLatLng) {
-    if (drawPolyline) map.removeLayer(drawPolyline);
-    if (drawPreviewLine) map.removeLayer(drawPreviewLine);
-    if (drawPreviewPoly) map.removeLayer(drawPreviewPoly);
-
-    if (drawPoints.length >= 2) {
-      drawPolyline = L.polyline(drawPoints, { color: "#ebb41c", weight: 2.5 }).addTo(map);
+  function hideMapToast() {
+    if (toastTimer) {
+      clearTimeout(toastTimer);
+      toastTimer = null;
     }
-    if (hoverLatLng && drawPoints.length >= 1) {
-      drawPreviewLine = L.polyline([drawPoints[drawPoints.length - 1], hoverLatLng], {
-        color: "#ebb41c",
-        weight: 2,
-        dashArray: "5,6",
-      }).addTo(map);
-    }
-    const ring = hoverLatLng && drawPoints.length >= 2 ? [...drawPoints, hoverLatLng] : drawPoints;
-    if (ring.length >= 3) {
-      drawPreviewPoly = L.polygon(ring, {
-        color: "#ebb41c",
-        weight: 1,
-        fillColor: "#ebb41c",
-        fillOpacity: 0.16,
-      }).addTo(map);
-      const ha = polygonAreaHa(ring);
-      el.drawLiveDims.textContent = `${ha.toFixed(1)} ha`;
-      el.drawLiveDims.classList.toggle("is-warn", ha > MAX_SCAN_AREA_HA);
-      el.drawLiveDims.hidden = false;
-    } else {
-      el.drawLiveDims.hidden = true;
-    }
-    el.undoDrawBtn.hidden = drawPoints.length === 0;
-    el.drawBannerText.textContent = drawPoints.length >= 3 ? t("closeLoopHint") : t("selectHint");
+    el.mapToast.hidden = true;
   }
 
-  function finishDrawnPolygon(latlngs) {
-    const ha = polygonAreaHa(latlngs);
-    stopDrawing();
-    if (ha < MIN_SCAN_AREA_HA || ha > MAX_SCAN_AREA_HA) {
-      showError(`Zone area (${ha.toFixed(2)} ha) must be between ${MIN_SCAN_AREA_HA} ha and ${MAX_SCAN_AREA_HA} ha.`);
-      return;
+  function showMapToast(message, variant = "warn", durationMs = 6000) {
+    if (toastTimer) clearTimeout(toastTimer);
+    el.mapToast.className = `ci-map-toast${variant === "warn" ? " ci-map-toast--warn" : ""}`;
+    el.mapToastIcon.textContent = variant === "warn" ? "!" : "i";
+    el.mapToastText.textContent = message;
+    el.mapToast.hidden = false;
+    if (durationMs > 0) {
+      toastTimer = setTimeout(hideMapToast, durationMs);
     }
-    const coords = latlngs.map((ll) => [Number(ll.lng.toFixed(6)), Number(ll.lat.toFixed(6))]);
-    coords.push(coords[0]);
-    setTargetZone({ type: "Polygon", coordinates: [coords] }, latlngs, ha);
-    runZoneScan();
   }
 
-  function setTargetZone(geojson, latlngs, ha) {
-    if (zoneLayer) map.removeLayer(zoneLayer);
-    selectedZoneGeoJSON = geojson;
-    zoneLayer = L.polygon(latlngs, {
-      color: "#ebb41c",
+  function clearClickMarker() {
+    if (missMarkerTimer) {
+      clearTimeout(missMarkerTimer);
+      missMarkerTimer = null;
+    }
+    if (clickMarker) {
+      map.removeLayer(clickMarker);
+      clickMarker = null;
+    }
+  }
+
+  function showClickMarker(lat, lon, kind = "loading") {
+    clearClickMarker();
+    const isMiss = kind === "miss";
+    clickMarker = L.circleMarker([lat, lon], {
+      radius: isMiss ? 8 : 7,
+      color: isMiss ? "#dc2626" : "#333132",
       weight: 2.5,
-      dashArray: "6,5",
-      fillColor: "#ebb41c",
-      fillOpacity: 0.08,
+      fillColor: isMiss ? "#f97316" : "#ebb41c",
+      fillOpacity: isMiss ? 0.55 : 0.85,
+      interactive: false,
     }).addTo(map);
-    el.zoneAreaBadge.textContent = `${ha.toFixed(1)} ha`;
-    el.zoneAreaWrap.hidden = false;
-    el.scanZoneBtn.disabled = false;
-    el.mapHint.hidden = true;
+
+    if (isMiss) {
+      missMarkerTimer = setTimeout(clearClickMarker, 5500);
+    }
   }
 
-  function clearZoneSelection() {
-    if (zoneLayer) { map.removeLayer(zoneLayer); zoneLayer = null; }
-    if (parcelsGeoLayer) { map.removeLayer(parcelsGeoLayer); parcelsGeoLayer = null; }
-    parcelLayerById.clear();
-    selectedZoneGeoJSON = null;
-    scannedParcels = [];
-    selectedParcel = null;
-    currentPlan = null;
-    el.zoneAreaWrap.hidden = true;
-    el.scanZoneBtn.disabled = true;
-    el.parcelsSection.hidden = true;
-    el.parcelConfigSection.hidden = true;
-    el.resultsSection.hidden = true;
-    el.progressCard.hidden = true;
+  function hideNotParcelNotice() {
+    lastNotParcelState = null;
+    el.notParcelBanner.hidden = true;
+  }
+
+  function showNotParcelNotice(reason, lat, lon, triggerToast = true) {
+    lastNotParcelState = { reason, lat, lon };
+    const isOutside = reason === "outside_france";
+    el.notParcelTitle.textContent = isOutside ? t("outsideFranceTitle") : t("notParcelTitle");
+    el.notParcelMessage.textContent = isOutside ? t("outsideFranceMsg") : t("notParcelMsg");
+    el.notParcelCoords.textContent = `GPS: ${lat.toFixed(5)}, ${lon.toFixed(5)}`;
+    el.enableRpgLayerBtn.hidden = isOutside || el.rpgOverlayToggle.checked;
+    el.notParcelBanner.hidden = false;
+
+    if (triggerToast) {
+      showClickMarker(lat, lon, "miss");
+      showMapToast(isOutside ? t("toastOutsideFrance") : t("toastNotParcel"), "warn", 6500);
+    }
+  }
+
+  el.dismissNotParcelBtn.addEventListener("click", () => {
+    hideNotParcelNotice();
+    hideMapToast();
+    clearClickMarker();
+  });
+  el.mapToastClose.addEventListener("click", hideMapToast);
+
+  // =========================================================================
+  // Client-side Point-in-Polygon (Fallback only if /v1/parcels/lookup is 404)
+  // =========================================================================
+  function pointInRing(lon, lat, ring) {
+    let inside = false;
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const xi = ring[i][0], yi = ring[i][1];
+      const xj = ring[j][0], yj = ring[j][1];
+      const intersect = ((yi > lat) !== (yj > lat)) && (lon < ((xj - xi) * (lat - yi)) / ((yj - yi) || 1e-12) + xi);
+      if (intersect) inside = !inside;
+    }
+    return inside;
+  }
+
+  function pointInPolygonCoords(lon, lat, polyCoords) {
+    if (!polyCoords || !polyCoords.length) return false;
+    if (!pointInRing(lon, lat, polyCoords[0])) return false;
+    for (let h = 1; h < polyCoords.length; h++) {
+      if (pointInRing(lon, lat, polyCoords[h])) return false;
+    }
+    return true;
+  }
+
+  function pointInGeoJSON(lon, lat, geom) {
+    if (!geom || !geom.type) return false;
+    if (geom.type === "Polygon") return pointInPolygonCoords(lon, lat, geom.coordinates);
+    if (geom.type === "MultiPolygon") {
+      return (geom.coordinates || []).some((poly) => pointInPolygonCoords(lon, lat, poly));
+    }
+    return false;
+  }
+
+  function isInsideMetropolitanFrance(lat, lon) {
+    return (
+      lon >= FRANCE_BOUNDS.minLon &&
+      lon <= FRANCE_BOUNDS.maxLon &&
+      lat >= FRANCE_BOUNDS.minLat &&
+      lat <= FRANCE_BOUNDS.maxLat
+    );
+  }
+
+  // =========================================================================
+  // Single-Parcel Click Selection & Lookup
+  // =========================================================================
+  async function fetchParcelAtPoint(lat, lon, signal) {
+    const resp = await fetch(`${API_BASE}/v1/parcels/lookup`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ lat, lon }),
+      signal,
+    });
+
+    if (resp.status === 404) {
+      // Backwards-compatible fallback against older backend deployments without /v1/parcels/lookup
+      if (!isInsideMetropolitanFrance(lat, lon)) {
+        return { found: false, reason: "outside_france", source: "bounds_check", parcel: null };
+      }
+      const d = 0.00025;
+      const scanResp = await fetch(`${API_BASE}/v1/zones/scan`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ bbox: [lon - d, lat - d, lon + d, lat + d], max_parcels: 10 }),
+        signal,
+      });
+      const scanData = await scanResp.json();
+      if (!scanResp.ok) throw new Error(scanData.detail || `HTTP ${scanResp.status}`);
+      const matches = (scanData.parcels || []).filter((p) => pointInGeoJSON(lon, lat, p.geometry));
+      matches.sort((a, b) => a.area_ha - b.area_ha);
+      if (matches.length > 0) {
+        return { found: true, source: scanData.source || "IGN RPG", parcel: matches[0] };
+      }
+      return { found: false, reason: "not_a_parcel", source: scanData.source || "IGN RPG", parcel: null };
+    }
+
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.detail || `HTTP ${resp.status}`);
+    return data;
+  }
+
+  async function lookupParcelAtPoint(lat, lon, { fitMap = true } = {}) {
+    if (activeLookupController) activeLookupController.abort();
+    const controller = new AbortController();
+    activeLookupController = controller;
+    const seq = ++lookupSeq;
+
     showError(null);
+    hideMapToast();
+    el.lookupLoading.hidden = false;
+    showClickMarker(lat, lon, "loading");
+
+    try {
+      const data = await fetchParcelAtPoint(lat, lon, controller.signal);
+      if (seq !== lookupSeq) return;
+
+      el.lookupLoading.hidden = true;
+
+      if (!data.found || !data.parcel) {
+        showNotParcelNotice(data.reason || "not_a_parcel", lat, lon, true);
+        return;
+      }
+
+      clearClickMarker();
+      hideNotParcelNotice();
+      selectParcel(data.parcel, data.source || "IGN RPG", { fitMap });
+    } catch (err) {
+      if (err && err.name === "AbortError") return;
+      if (seq !== lookupSeq) return;
+      el.lookupLoading.hidden = true;
+      clearClickMarker();
+      showError(err.message || String(err));
+    }
   }
 
   map.on("click", (e) => {
-    if (!isDrawing) return;
-    // Close loop if clicking near first vertex with >= 3 points
-    if (drawPoints.length >= 3) {
-      const p0 = map.latLngToContainerPoint(drawPoints[0]);
-      const pClick = map.latLngToContainerPoint(e.latlng);
-      if (p0.distanceTo(pClick) <= 16) {
-        finishDrawnPolygon(drawPoints);
-        return;
-      }
+    const { lat, lng } = e.latlng;
+    lookupParcelAtPoint(Number(lat.toFixed(6)), Number(lng.toFixed(6)), { fitMap: false });
+  });
+
+  function clearSelectedParcel() {
+    if (activeLookupController) activeLookupController.abort();
+    if (activePollTimer) clearTimeout(activePollTimer);
+    clearClickMarker();
+    hideMapToast();
+    hideNotParcelNotice();
+    showError(null);
+
+    if (selectedParcelLayer) {
+      map.removeLayer(selectedParcelLayer);
+      selectedParcelLayer = null;
     }
-    drawPoints.push(e.latlng);
-    const isFirst = drawPoints.length === 1;
-    const marker = L.circleMarker(e.latlng, {
-      radius: isFirst ? 7 : 5,
-      color: "#333132",
-      weight: 2,
-      fillColor: isFirst ? "#16a34a" : "#ebb41c",
-      fillOpacity: 1,
+
+    selectedParcel = null;
+    currentPlan = null;
+    el.lookupLoading.hidden = true;
+    el.selectedParcelWrap.hidden = true;
+    el.parcelDetailsCard.hidden = true;
+    el.parcelEmptyState.hidden = false;
+    el.parcelConfigSection.hidden = true;
+    el.resultsSection.hidden = true;
+    el.recomputeBtn.hidden = true;
+    el.progressCard.hidden = true;
+    el.mapHint.hidden = false;
+  }
+
+  el.clearParcelBtn.addEventListener("click", clearSelectedParcel);
+
+  function renderSelectedParcelData(parcel, source) {
+    const rpgDisplay = parcel.rpg_code
+      ? `${parcel.rpg_code}${parcel.rpg_group ? ` (${t("groupPrefix")} ${parcel.rpg_group})` : ""}`
+      : "—";
+    const suggestedDisplay = parcel.suggested_crop_type
+      ? cropDisplayName(parcel.suggested_crop_type)
+      : "—";
+
+    el.selectedParcelBadge.textContent = `${parcel.area_ha.toFixed(2)} ha`;
+    el.selectedParcelWrap.hidden = false;
+    el.parcelEmptyState.hidden = true;
+    el.parcelDetailsCard.hidden = false;
+
+    el.metaParcelId.textContent = parcel.parcel_id;
+    el.metaBioBadge.hidden = !parcel.bio;
+    el.metaArea.textContent = `${parcel.area_ha.toFixed(2)} ha`;
+    el.metaRpgCode.textContent = rpgDisplay;
+    el.metaSuggestedCrop.textContent = suggestedDisplay;
+    el.metaGps.textContent = `${parcel.centroid.lat.toFixed(4)}, ${parcel.centroid.lon.toFixed(4)}`;
+    el.metaSourceBadge.textContent = (source || "IGN RPG").replace("ign_wfs:", "");
+    el.openSkyWarning.hidden = !parcel.requires_open_sky_warning;
+  }
+
+  function highlightSingleParcelOnMap(parcel, { fitMap = false } = {}) {
+    if (selectedParcelLayer) {
+      map.removeLayer(selectedParcelLayer);
+      selectedParcelLayer = null;
+    }
+
+    const col = getParcelColor(parcel);
+    const feature = {
+      type: "Feature",
+      properties: { parcel_id: parcel.parcel_id },
+      geometry: parcel.geometry,
+    };
+
+    selectedParcelLayer = L.geoJSON(feature, {
+      style: {
+        color: "#1f1d1e",
+        weight: 3.5,
+        fillColor: col,
+        fillOpacity: 0.42,
+      },
+      onEachFeature: (_feat, layer) => {
+        layer.bindTooltip(
+          `<strong>${parcel.parcel_id}</strong> · ${parcel.area_ha.toFixed(2)} ha${parcel.rpg_code ? ` · RPG ${parcel.rpg_code}` : ""}`,
+          { sticky: true }
+        );
+        layer.on("click", (ev) => {
+          L.DomEvent.stopPropagation(ev);
+        });
+      },
     }).addTo(map);
-    if (isFirst) {
-      marker.on("click", (ev) => {
-        L.DomEvent.stopPropagation(ev);
-        if (isDrawing && drawPoints.length >= 3) {
-          finishDrawnPolygon(drawPoints);
-        }
-      });
+    selectedParcelLayer.bringToFront();
+
+    if (fitMap) {
+      map.fitBounds(selectedParcelLayer.getBounds(), { padding: [70, 70], maxZoom: 16 });
     }
-    drawVertexMarkers.push(marker);
-    updateDrawPreview(null);
-  });
+  }
 
-  map.on("mousemove", (e) => {
-    if (isDrawing && drawPoints.length > 0) updateDrawPreview(e.latlng);
-  });
+  function selectParcel(parcel, source = "IGN RPG", { fitMap = false } = {}) {
+    if (activePollTimer) clearTimeout(activePollTimer);
+    selectedParcel = parcel;
+    selectedParcelSource = source;
+    currentPlan = null;
 
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && isDrawing) stopDrawing();
-  });
+    el.resultsSection.hidden = true;
+    el.recomputeBtn.hidden = true;
+    el.progressCard.hidden = true;
+    el.analyzeBtn.disabled = false;
+    el.analyzeBtnLabel.textContent = t("analyzeBtn");
+    el.mapHint.hidden = true;
 
-  el.selectZoneBtn.addEventListener("click", () => (isDrawing ? stopDrawing() : startDrawing()));
-  el.cancelDrawBtn.addEventListener("click", stopDrawing);
-  el.undoDrawBtn.addEventListener("click", () => {
-    if (!drawPoints.length) return;
-    drawPoints.pop();
-    const m = drawVertexMarkers.pop();
-    if (m) map.removeLayer(m);
-    updateDrawPreview(null);
-  });
-  el.clearZoneBtn.addEventListener("click", clearZoneSelection);
+    renderSelectedParcelData(parcel, source);
+
+    // Pre-fill crop selector with RPG suggestion (user can freely override!)
+    const initialCrop = parcel.suggested_crop_type || "mais_grain";
+    populateCropSelector(initialCrop);
+    applyCropDefaultsToPlaceholders(initialCrop);
+    el.parcelConfigSection.hidden = false;
+
+    highlightSingleParcelOnMap(parcel, { fitMap });
+  }
 
   // =========================================================================
-  // Address Search (French BAN) & Agricultural Presets
+  // Address Search (French BAN) & Agricultural Demo Presets
   // =========================================================================
   async function runAddressSearch() {
     const q = el.addressInput.value.trim();
@@ -673,18 +828,13 @@
     chip.addEventListener("click", () => {
       const p = PRESETS[chip.getAttribute("data-preset")];
       if (!p) return;
-      stopDrawing();
-      const [[s, w], [n, e]] = p.bounds;
-      const latlngs = [L.latLng(s, w), L.latLng(s, e), L.latLng(n, e), L.latLng(n, w)];
-      const coords = [[w, s], [e, s], [e, n], [w, n], [w, s]];
-      map.fitBounds(p.bounds, { padding: [32, 32] });
-      setTargetZone({ type: "Polygon", coordinates: [coords] }, latlngs, polygonAreaHa(latlngs));
-      runZoneScan();
+      map.setView(p.center, p.zoom);
+      lookupParcelAtPoint(p.point[0], p.point[1], { fitMap: true });
     });
   });
 
   // =========================================================================
-  // API Integration: Health, Crops, Scan, Analyze, Poll, Patch, Events
+  // API Integration: Health, Crops, Analyze, Poll, Patch, Events
   // =========================================================================
   async function checkHealthAndLoadCrops() {
     try {
@@ -697,7 +847,13 @@
       cropsCatalog = cropsData.crops || [];
       cropsByKey = {};
       cropsCatalog.forEach((c) => { cropsByKey[c.key] = c; });
-      populateCropSelector();
+      populateCropSelector(selectedParcel ? selectedParcel.suggested_crop_type || "mais_grain" : undefined);
+      if (selectedParcel) {
+        renderSelectedParcelData(selectedParcel, selectedParcelSource);
+        if (selectedParcelLayer) {
+          selectedParcelLayer.setStyle({ fillColor: getParcelColor(selectedParcel) });
+        }
+      }
 
       el.apiStatusPill.classList.remove("sp-status-pill--checking", "sp-status-pill--offline");
       el.apiStatusPill.classList.add("sp-status-pill--online");
@@ -731,142 +887,6 @@
   function getParcelColor(parcel) {
     const c = parcel.suggested_crop_type ? cropsByKey[parcel.suggested_crop_type] : null;
     return FAMILY_COLORS[c ? c.family : "unknown"] || FAMILY_COLORS.unknown;
-  }
-
-  async function runZoneScan() {
-    if (!selectedZoneGeoJSON) return;
-    showError(null);
-    el.scanZoneBtn.disabled = true;
-    el.scanZoneBtnLabel.textContent = t("scanningBtn");
-    try {
-      const resp = await fetch(`${API_BASE}/v1/zones/scan`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ geometry: selectedZoneGeoJSON, max_parcels: 100 }),
-      });
-      const data = await resp.json();
-      if (!resp.ok) throw new Error(data.detail || `HTTP ${resp.status}`);
-
-      scannedParcels = data.parcels || [];
-      el.rpgSourceBadge.textContent = (data.source || "IGN RPG").replace("ign_wfs:", "");
-      el.parcelsCountLabel.textContent = `${scannedParcels.length} ${t("parcelsDetected")}`;
-      el.parcelsSection.hidden = false;
-
-      renderParcelsOnMap();
-      renderParcelList();
-
-      if (scannedParcels.length > 0) {
-        selectParcel(scannedParcels[0]);
-      } else {
-        showError(t("noParcelsFound"));
-      }
-    } catch (err) {
-      showError(err.message || String(err));
-    } finally {
-      el.scanZoneBtn.disabled = !selectedZoneGeoJSON;
-      el.scanZoneBtnLabel.textContent = t("scanZoneBtn");
-    }
-  }
-
-  el.scanZoneBtn.addEventListener("click", runZoneScan);
-
-  function renderParcelsOnMap() {
-    if (parcelsGeoLayer) map.removeLayer(parcelsGeoLayer);
-    parcelLayerById.clear();
-
-    const fc = {
-      type: "FeatureCollection",
-      features: scannedParcels.map((p) => ({
-        type: "Feature",
-        properties: { parcel_id: p.parcel_id },
-        geometry: p.geometry,
-      })),
-    };
-
-    parcelsGeoLayer = L.geoJSON(fc, {
-      style: (feat) => {
-        const p = scannedParcels.find((x) => x.parcel_id === feat.properties.parcel_id);
-        const col = getParcelColor(p);
-        const isSel = selectedParcel && selectedParcel.parcel_id === p.parcel_id;
-        return {
-          color: isSel ? "#1f1d1e" : col,
-          weight: isSel ? 3 : 1.8,
-          fillColor: col,
-          fillOpacity: isSel ? 0.42 : 0.24,
-        };
-      },
-      onEachFeature: (feat, layer) => {
-        const p = scannedParcels.find((x) => x.parcel_id === feat.properties.parcel_id);
-        parcelLayerById.set(p.parcel_id, layer);
-        layer.bindTooltip(
-          `<strong>${p.parcel_id}</strong> · ${p.area_ha} ha${p.rpg_code ? ` · RPG ${p.rpg_code}` : ""}`,
-          { sticky: true }
-        );
-        layer.on("click", (ev) => {
-          L.DomEvent.stopPropagation(ev);
-          selectParcel(p);
-        });
-      },
-    }).addTo(map);
-  }
-
-  function renderParcelList() {
-    el.parcelList.innerHTML = "";
-    scannedParcels.forEach((p) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = `ci-parcel-card${selectedParcel && selectedParcel.parcel_id === p.parcel_id ? " is-selected" : ""}`;
-      const sugLabel = p.suggested_crop_type ? cropDisplayName(p.suggested_crop_type) : (p.rpg_code || "—");
-      btn.innerHTML = `
-        <div class="ci-parcel-card__left">
-          <span class="ci-parcel-card__title">${p.parcel_id}${p.bio ? " · BIO" : ""}</span>
-          <span class="ci-parcel-card__sub">RPG ${p.rpg_code || "N/A"} → ${sugLabel}</span>
-        </div>
-        <span class="ci-parcel-card__area">${p.area_ha.toFixed(2)} ha</span>
-      `;
-      btn.addEventListener("click", () => selectParcel(p));
-      el.parcelList.appendChild(btn);
-    });
-  }
-
-  function selectParcel(parcel) {
-    selectedParcel = parcel;
-    currentPlan = null;
-    el.resultsSection.hidden = true;
-    el.recomputeBtn.hidden = true;
-    el.progressCard.hidden = true;
-    el.parcelConfigSection.hidden = false;
-    el.selectedParcelBadge.textContent = `${parcel.area_ha.toFixed(2)} ha`;
-    el.selectedParcelMeta.innerHTML = `
-      <span><strong>ID:</strong> ${parcel.parcel_id}</span>
-      <span><strong>RPG:</strong> ${parcel.rpg_code || "—"}</span>
-      <span><strong>GPS:</strong> ${parcel.centroid.lat.toFixed(4)}, ${parcel.centroid.lon.toFixed(4)}</span>
-    `;
-
-    // Pre-fill crop selector with RPG suggestion (user can freely override!)
-    const initialCrop = parcel.suggested_crop_type || "mais_grain";
-    populateCropSelector(initialCrop);
-    applyCropDefaultsToPlaceholders(initialCrop);
-
-    // Highlight on map & list
-    renderParcelList();
-    if (parcelsGeoLayer) {
-      parcelsGeoLayer.eachLayer((layer) => {
-        const pid = layer.feature.properties.parcel_id;
-        const p = scannedParcels.find((x) => x.parcel_id === pid);
-        const col = getParcelColor(p);
-        const isSel = pid === parcel.parcel_id;
-        layer.setStyle({
-          color: isSel ? "#1f1d1e" : col,
-          weight: isSel ? 3 : 1.8,
-          fillColor: col,
-          fillOpacity: isSel ? 0.45 : 0.22,
-        });
-        if (isSel) layer.bringToFront();
-      });
-    }
-    const targetLayer = parcelLayerById.get(parcel.parcel_id);
-    if (targetLayer) map.fitBounds(targetLayer.getBounds(), { padding: [50, 50], maxZoom: 16 });
   }
 
   function applyCropDefaultsToPlaceholders(cropKey) {

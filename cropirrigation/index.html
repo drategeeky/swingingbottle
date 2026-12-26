@@ -17,7 +17,7 @@
 
   <!-- Swinging Bottle base styles + Crop Irrigation workbench styles -->
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="irrigation.css?v=1" />
+  <link rel="stylesheet" href="irrigation.css?v=2" />
 </head>
 <body class="sp-body">
   <header class="site-header">
@@ -83,7 +83,7 @@
             </span>
           </div>
           <p class="sp-subtitle" data-ci-i18n="appSubtitle">
-            Select an agricultural area in France, pick a detected RPG parcel and crop type, and compute a daily FAO-56 irrigation plan driven by Sentinel-2 L2A &amp; Météo-France AROME.
+            Click any agricultural parcel on the map in France to inspect its IGN RPG data, confirm or override the crop type, and compute a daily FAO-56 irrigation plan driven by Sentinel-2 L2A &amp; Météo-France AROME.
           </p>
         </section>
 
@@ -109,7 +109,7 @@
           </div>
 
           <div class="sp-presets">
-            <span class="sp-presets__label" data-ci-i18n="quickZones">Quick agricultural demo zones:</span>
+            <span class="sp-presets__label" data-ci-i18n="quickZones">Quick demo parcels:</span>
             <div class="sp-presets__chips">
               <button type="button" class="sp-chip" data-preset="lauragais">Lauragais (31)</button>
               <button type="button" class="sp-chip" data-preset="beauce">Beauce (28)</button>
@@ -119,53 +119,89 @@
           </div>
         </section>
 
-        <!-- Step 1: Zone Scan -->
-        <section class="sp-panel">
+        <!-- Step 1: Selected Parcel -->
+        <section class="sp-panel" id="parcelPanel">
           <div class="sp-label-row">
-            <span class="sp-label" data-ci-i18n="zoneLabel">1. Scan Agricultural Zone (IGN RPG)</span>
-            <span class="sp-area-wrap" id="zoneAreaWrap" hidden>
-              <span class="sp-area-badge" id="zoneAreaBadge">0 ha</span>
-              <button type="button" class="sp-area-clear" id="clearZoneBtn" title="Clear zone" aria-label="Clear zone">&times;</button>
+            <span class="sp-label" data-ci-i18n="step1Heading">1. Selected Parcel (IGN RPG)</span>
+            <span class="sp-area-wrap" id="selectedParcelWrap" hidden>
+              <span class="sp-area-badge" id="selectedParcelBadge">—</span>
+              <button type="button" class="sp-area-clear" id="clearParcelBtn" title="Clear selected parcel" aria-label="Clear selected parcel">&times;</button>
             </span>
           </div>
 
-          <div class="ci-btn-row">
-            <button type="button" class="sp-btn sp-btn--secondary" id="selectZoneBtn">
-              <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <polygon points="4,6 13,3.5 16.5,11 10,16.5 3.5,13" />
-                <circle cx="4" cy="6" r="1.4" fill="currentColor" />
-                <circle cx="13" cy="3.5" r="1.4" fill="currentColor" />
-                <circle cx="16.5" cy="11" r="1.4" fill="currentColor" />
-                <circle cx="10" cy="16.5" r="1.4" fill="currentColor" />
-                <circle cx="3.5" cy="13" r="1.4" fill="currentColor" />
-              </svg>
-              <span data-ci-i18n="selectZone">Draw Zone</span>
-            </button>
-            <button type="button" class="sp-btn sp-btn--primary" id="scanZoneBtn" disabled>
-              <span id="scanZoneBtnLabel" data-ci-i18n="scanZoneBtn">Scan RPG Parcels</span>
-            </button>
+          <!-- Lookup in-progress indicator -->
+          <div class="ci-lookup-loading" id="lookupLoading" hidden>
+            <span class="ci-spinner" aria-hidden="true"></span>
+            <span id="lookupLoadingText" data-ci-i18n="lookingUpParcel">Checking IGN RPG parcel at clicked point…</span>
           </div>
 
+          <!-- Not-a-parcel warning notice -->
+          <div class="ci-notice ci-notice--warn" id="notParcelBanner" role="status" hidden>
+            <div class="ci-notice__head">
+              <strong id="notParcelTitle" data-ci-i18n="notParcelTitle">Not an agricultural parcel</strong>
+              <button type="button" class="ci-notice__close" id="dismissNotParcelBtn" aria-label="Dismiss">&times;</button>
+            </div>
+            <p class="ci-notice__body" id="notParcelMessage"></p>
+            <div class="ci-notice__foot">
+              <span class="ci-notice__coords" id="notParcelCoords"></span>
+              <button type="button" class="sp-mini-btn" id="enableRpgLayerBtn" data-ci-i18n="showRpgLayer" hidden>Show RPG Layer</button>
+            </div>
+          </div>
+
+          <!-- General API Error Banner -->
           <div class="sp-alert sp-alert--error" id="errorBanner" hidden></div>
 
-          <!-- Detected RPG Parcels List -->
-          <div class="ci-parcel-section" id="parcelsSection" hidden>
-            <div class="sp-label-row">
-              <span class="ci-sublabel" id="parcelsCountLabel">0 parcels detected</span>
-              <span class="ci-source-pill" id="rpgSourceBadge">IGN RPG</span>
+          <!-- Empty State (no parcel clicked yet) -->
+          <div class="ci-empty-state" id="parcelEmptyState">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-6.5-5.3-6.5-11a6.5 6.5 0 1 1 13 0c0 5.7-6.5 11-6.5 11Z" />
+              <circle cx="12" cy="10" r="2.3" />
+            </svg>
+            <div>
+              <strong data-ci-i18n="emptyParcelTitle">No parcel selected yet</strong>
+              <p data-ci-i18n="emptyParcelBody">Click directly on any shaded agricultural parcel on the map to highlight it and inspect its IGN RPG data.</p>
             </div>
-            <div class="ci-parcel-list" id="parcelList"></div>
+          </div>
+
+          <!-- Selected Parcel Data Card -->
+          <div class="ci-parcel-details" id="parcelDetailsCard" hidden>
+            <div class="ci-parcel-details__header">
+              <span class="ci-parcel-details__id" id="metaParcelId">—</span>
+              <span class="ci-bio-badge" id="metaBioBadge" hidden>BIO</span>
+            </div>
+            <div class="ci-parcel-data-grid">
+              <div class="ci-data-cell">
+                <span class="ci-data-cell__label" data-ci-i18n="metaAreaLabel">Area (Lambert-93)</span>
+                <strong class="ci-data-cell__val" id="metaArea">—</strong>
+              </div>
+              <div class="ci-data-cell">
+                <span class="ci-data-cell__label" data-ci-i18n="metaRpgCodeLabel">RPG Code</span>
+                <strong class="ci-data-cell__val" id="metaRpgCode">—</strong>
+              </div>
+              <div class="ci-data-cell">
+                <span class="ci-data-cell__label" data-ci-i18n="metaSuggestedLabel">Suggested Crop</span>
+                <strong class="ci-data-cell__val" id="metaSuggestedCrop">—</strong>
+              </div>
+              <div class="ci-data-cell">
+                <span class="ci-data-cell__label" data-ci-i18n="metaGpsLabel">Centroid (GPS)</span>
+                <strong class="ci-data-cell__val" id="metaGps">—</strong>
+              </div>
+            </div>
+            <div class="ci-parcel-details__footer">
+              <span class="ci-source-pill" id="metaSourceBadge">IGN RPG</span>
+              <span class="ci-switch-hint" data-ci-i18n="clickAnotherHint">Click another parcel on the map to switch</span>
+            </div>
+            <div class="ci-open-sky-warn" id="openSkyWarning" hidden data-ci-i18n="openSkyWarning">
+              This RPG code may include covered/greenhouse crops. Sentinel-2 optical indices are only valid for open-sky fields.
+            </div>
           </div>
         </section>
 
-        <!-- Step 2: Parcel Crop Selection & Analysis -->
+        <!-- Step 2: Crop Selection & Analysis -->
         <section class="sp-panel" id="parcelConfigSection" hidden>
           <div class="sp-label-row">
-            <span class="sp-label" data-ci-i18n="configHeading">2. Selected Parcel &amp; Crop</span>
-            <span class="sp-area-badge" id="selectedParcelBadge">—</span>
+            <span class="sp-label" data-ci-i18n="configHeading">2. Crop &amp; Field Parameters</span>
           </div>
-
-          <div class="ci-selected-meta" id="selectedParcelMeta"></div>
 
           <div class="sp-field">
             <label for="cropSelect" data-ci-i18n="cropLabel">Crop / plantation type</label>
@@ -385,9 +421,16 @@
         </label>
       </div>
 
+      <!-- Floating Map Toast (Not a parcel / lookup status) -->
+      <div class="ci-map-toast" id="mapToast" role="status" aria-live="polite" hidden>
+        <span class="ci-map-toast__icon" id="mapToastIcon" aria-hidden="true">!</span>
+        <span class="ci-map-toast__text" id="mapToastText"></span>
+        <button type="button" class="ci-map-toast__close" id="mapToastClose" aria-label="Close">&times;</button>
+      </div>
+
       <!-- Floating Legend -->
       <div class="sp-legend" aria-label="Crop family legend">
-        <div class="sp-legend__title" data-ci-i18n="legendTitle">Detected RPG Parcels</div>
+        <div class="sp-legend__title" data-ci-i18n="legendTitle">Parcel Crop Family</div>
         <div class="sp-legend__scale">
           <span class="sp-legend__item"><i style="background:#ebb41c"></i> <span data-ci-i18n="legAnnual">Annual Field</span></span>
           <span class="sp-legend__item"><i style="background:#16a34a"></i> <span data-ci-i18n="legGrass">Grassland</span></span>
@@ -396,22 +439,14 @@
         </div>
       </div>
 
-      <!-- Floating Draw Banner -->
-      <div class="sp-draw-banner" id="drawBanner" hidden>
-        <span id="drawBannerText">Click on the map to place points; click the 1st point to close</span>
-        <span class="sp-draw-banner__dims" id="drawLiveDims" hidden></span>
-        <button type="button" class="sp-draw-banner__cancel" id="undoDrawBtn" data-ci-i18n="undoPoint" hidden>Undo</button>
-        <button type="button" class="sp-draw-banner__cancel" id="cancelDrawBtn" data-ci-i18n="cancelDraw">Cancel (Esc)</button>
-      </div>
-
       <!-- Empty-state Map Hint -->
       <div class="sp-map-hint" id="mapHint">
-        <span data-ci-i18n="mapHint">Pick a demo zone or click Draw Zone to detect IGN RPG agricultural parcels.</span>
+        <span data-ci-i18n="mapHint">Click any agricultural parcel on the map (or pick a demo parcel) to highlight it and load its RPG data.</span>
       </div>
     </section>
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="irrigation.js?v=1"></script>
+  <script src="irrigation.js?v=2"></script>
 </body>
 </html>
