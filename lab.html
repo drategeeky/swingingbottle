@@ -78,7 +78,7 @@
           <h2 class="catalog-hero__title" data-i18n="labHeading">Research projects</h2>
         </div>
 
-        <section class="project-showcase is-single" data-showcase aria-label="SB Lab projects showcase">
+        <section class="project-showcase" data-showcase aria-label="SB Lab projects showcase">
         <button type="button" class="showcase-arrow showcase-arrow--prev is-hidden" data-showcase-prev aria-label="Previous project" disabled>
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M12.5 4.5L7 10L12.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
@@ -103,16 +103,33 @@
                 </a>
               </div>
             </article>
+
+            <article class="showcase-slide" data-showcase-slide data-slide-id="parking-prospecting" aria-hidden="true">
+              <h2 class="showcase-slide__title" data-i18n="labP4Title">AI-assisted car park prospecting for solar canopies (Loi Huwart)</h2>
+
+              <p class="profile-prose" data-i18n="labP4Desc">
+                Computer vision and geospatial modeling over IGN aerial imagery and LiDAR to detect outdoor car parks, assess Loi APER / Loi Huwart solar canopy obligations (≥ 1,500 m²), and score photovoltaic yield.
+              </p>
+
+              <div class="showcase-demo">
+                <a class="showcase-demo__launch" href="/parkingprospector">
+                  <svg class="showcase-demo__play-icon" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                    <path d="M3 2.25a.6.6 0 0 1 .9-.52l6.1 3.75a.6.6 0 0 1 0 1.04l-6.1 3.75A.6.6 0 0 1 3 9.75V2.25Z" />
+                  </svg>
+                  <span data-i18n="tryDemo">Try Demo</span>
+                </a>
+              </div>
+            </article>
           </div>
         </div>
 
-        <button type="button" class="showcase-arrow showcase-arrow--next is-hidden" data-showcase-next aria-label="Next project" disabled>
+        <button type="button" class="showcase-arrow showcase-arrow--next" data-showcase-next aria-label="Next project">
           <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
             <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
 
-        <span class="showcase-counter" data-showcase-counter aria-live="polite">1 / 1</span>
+        <span class="showcase-counter" data-showcase-counter aria-live="polite">1 / 2</span>
         </section>
 
         <p class="showcase-portfolio-note" data-i18n-html="seeFullPortfolio">
@@ -133,6 +150,6 @@
     <p>&copy; <span id="year">2026</span> Swinging Bottle. <span data-i18n="rights">All rights reserved.</span></p>
   </footer>
 
-  <script src="script.js?v=84"></script>
+  <script src="script.js?v=85"></script>
 </body>
 </html>
