@@ -17,7 +17,7 @@
 
   <!-- Swinging Bottle base styles + Crop Irrigation workbench styles -->
   <link rel="stylesheet" href="../styles.css" />
-  <link rel="stylesheet" href="irrigation.css?v=2" />
+  <link rel="stylesheet" href="irrigation.css?v=3" />
 </head>
 <body class="sp-body">
   <header class="site-header">
@@ -83,7 +83,7 @@
             </span>
           </div>
           <p class="sp-subtitle" data-ci-i18n="appSubtitle">
-            Click any agricultural parcel on the map in France to inspect its IGN RPG data, confirm or override the crop type, and compute a daily FAO-56 irrigation plan driven by Sentinel-2 L2A &amp; Météo-France AROME.
+            Explore the map freely, click Select Parcel to pick an agricultural parcel in France, confirm or override the crop type, and compute a daily FAO-56 irrigation plan driven by Sentinel-2 L2A &amp; Météo-France AROME.
           </p>
         </section>
 
@@ -129,6 +129,15 @@
             </span>
           </div>
 
+          <button type="button" class="sp-btn sp-btn--secondary sp-btn--full" id="selectParcelBtn">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="10" cy="10" r="6.5" />
+              <path d="M10 1.8v2.6M10 15.6v2.6M1.8 10h2.6M15.6 10h2.6" />
+              <circle cx="10" cy="10" r="1.5" fill="currentColor" />
+            </svg>
+            <span id="selectParcelBtnLabel" data-ci-i18n="selectParcelBtn">Select Parcel on Map</span>
+          </button>
+
           <!-- Lookup in-progress indicator -->
           <div class="ci-lookup-loading" id="lookupLoading" hidden>
             <span class="ci-spinner" aria-hidden="true"></span>
@@ -159,7 +168,7 @@
             </svg>
             <div>
               <strong data-ci-i18n="emptyParcelTitle">No parcel selected yet</strong>
-              <p data-ci-i18n="emptyParcelBody">Click directly on any shaded agricultural parcel on the map to highlight it and inspect its IGN RPG data.</p>
+              <p data-ci-i18n="emptyParcelBody">Pan and zoom freely on the map, then click "Select Parcel on Map" and click any shaded agricultural parcel to inspect its IGN RPG data.</p>
             </div>
           </div>
 
@@ -189,7 +198,7 @@
             </div>
             <div class="ci-parcel-details__footer">
               <span class="ci-source-pill" id="metaSourceBadge">IGN RPG</span>
-              <span class="ci-switch-hint" data-ci-i18n="clickAnotherHint">Click another parcel on the map to switch</span>
+              <span class="ci-switch-hint" data-ci-i18n="clickAnotherHint">Use "Select Another Parcel" to switch</span>
             </div>
             <div class="ci-open-sky-warn" id="openSkyWarning" hidden data-ci-i18n="openSkyWarning">
               This RPG code may include covered/greenhouse crops. Sentinel-2 optical indices are only valid for open-sky fields.
@@ -421,6 +430,12 @@
         </label>
       </div>
 
+      <!-- Floating Selection Mode Banner -->
+      <div class="ci-select-banner" id="selectBanner" hidden>
+        <span id="selectBannerText" data-ci-i18n="selectBannerText">Click an agricultural parcel on the map to select it</span>
+        <button type="button" class="ci-select-banner__cancel" id="cancelSelectBtn" data-ci-i18n="cancelSelect">Cancel (Esc)</button>
+      </div>
+
       <!-- Floating Map Toast (Not a parcel / lookup status) -->
       <div class="ci-map-toast" id="mapToast" role="status" aria-live="polite" hidden>
         <span class="ci-map-toast__icon" id="mapToastIcon" aria-hidden="true">!</span>
@@ -441,12 +456,12 @@
 
       <!-- Empty-state Map Hint -->
       <div class="sp-map-hint" id="mapHint">
-        <span data-ci-i18n="mapHint">Click any agricultural parcel on the map (or pick a demo parcel) to highlight it and load its RPG data.</span>
+        <span data-ci-i18n="mapHint">Drag to explore the map, then click "Select Parcel on Map" (or pick a demo parcel) to highlight a field.</span>
       </div>
     </section>
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="irrigation.js?v=2"></script>
+  <script src="irrigation.js?v=3"></script>
 </body>
 </html>

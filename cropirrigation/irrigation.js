@@ -49,7 +49,7 @@
       navContact: "Contact",
       appTitle: "Crop Irrigation Advisor",
       appSubtitle:
-        "Click any agricultural parcel on the map in France to inspect its IGN RPG data, confirm or override the crop type, and compute a daily FAO-56 irrigation plan driven by Sentinel-2 L2A & Météo-France AROME.",
+        "Explore the map freely, click Select Parcel to pick an agricultural parcel in France, confirm or override the crop type, and compute a daily FAO-56 irrigation plan driven by Sentinel-2 L2A & Météo-France AROME.",
       apiChecking: "Connecting…",
       apiOnline: "Modal API Ready",
       apiOffline: "API Unreachable",
@@ -57,6 +57,11 @@
       searchPlaceholder: "e.g. Castanet-Tolosan, Chartres, Saint-Émilion…",
       quickZones: "Quick demo parcels:",
       step1Heading: "1. Selected Parcel (IGN RPG)",
+      selectParcelBtn: "Select Parcel on Map",
+      changeParcelBtn: "Select Another Parcel",
+      cancelSelectBtn: "Cancel Selection",
+      selectBannerText: "Click an agricultural parcel on the map to select it",
+      cancelSelect: "Cancel (Esc)",
       lookingUpParcel: "Checking IGN RPG parcel at clicked point…",
       notParcelTitle: "Not an agricultural parcel",
       notParcelMsg:
@@ -67,12 +72,12 @@
       showRpgLayer: "Show RPG Layer",
       emptyParcelTitle: "No parcel selected yet",
       emptyParcelBody:
-        "Click directly on any shaded agricultural parcel on the map to highlight it and inspect its IGN RPG data.",
+        "Pan and zoom freely on the map, then click \"Select Parcel on Map\" and click any shaded agricultural parcel to inspect its IGN RPG data.",
       metaAreaLabel: "Area (Lambert-93)",
       metaRpgCodeLabel: "RPG Code",
       metaSuggestedLabel: "Suggested Crop",
       metaGpsLabel: "Centroid (GPS)",
-      clickAnotherHint: "Click another parcel on the map to switch",
+      clickAnotherHint: "Use \"Select Another Parcel\" to switch",
       openSkyWarning:
         "This RPG code may include covered/greenhouse crops. Sentinel-2 optical indices are only valid for open-sky fields.",
       configHeading: "2. Crop & Field Parameters",
@@ -120,7 +125,7 @@
       legPerennial: "Vine / Orchard",
       legVeg: "Vegetable",
       mapHint:
-        "Click any agricultural parcel on the map (or pick a demo parcel) to highlight it and load its RPG data.",
+        "Drag to explore the map, then click \"Select Parcel on Map\" (or pick a demo parcel) to highlight a field.",
       toastNotParcel: "Not an agricultural parcel — click inside a shaded IGN RPG parcel.",
       toastOutsideFrance: "Outside Metropolitan France — IGN RPG parcels only cover Metropolitan France.",
       statusOptimal: "Optimal Moisture",
@@ -135,7 +140,7 @@
       navContact: "Contact",
       appTitle: "Conseil d'Irrigation Parcellaire",
       appSubtitle:
-        "Cliquez sur une parcelle agricole sur la carte en France pour afficher ses données IGN RPG, confirmer ou modifier la culture, et calculer le bilan hydrique FAO-56 (Sentinel-2 L2A & Météo-France AROME).",
+        "Explorez la carte librement, cliquez sur Sélectionner une parcelle pour choisir une parcelle agricole en France, confirmez la culture et calculez le bilan hydrique FAO-56 (Sentinel-2 L2A & Météo-France AROME).",
       apiChecking: "Connexion…",
       apiOnline: "API Modal Prête",
       apiOffline: "API Indisponible",
@@ -143,6 +148,11 @@
       searchPlaceholder: "ex. Castanet-Tolosan, Chartres, Saint-Émilion…",
       quickZones: "Parcelles de démo :",
       step1Heading: "1. Parcelle sélectionnée (IGN RPG)",
+      selectParcelBtn: "Sélectionner une parcelle",
+      changeParcelBtn: "Changer de parcelle",
+      cancelSelectBtn: "Annuler la sélection",
+      selectBannerText: "Cliquez sur une parcelle agricole sur la carte pour la sélectionner",
+      cancelSelect: "Annuler (Échap)",
       lookingUpParcel: "Recherche de la parcelle IGN RPG au point cliqué…",
       notParcelTitle: "Ce n'est pas une parcelle agricole",
       notParcelMsg:
@@ -153,12 +163,12 @@
       showRpgLayer: "Afficher la couche RPG",
       emptyParcelTitle: "Aucune parcelle sélectionnée",
       emptyParcelBody:
-        "Cliquez directement sur une parcelle agricole colorée sur la carte pour la mettre en surbrillance et afficher ses données IGN RPG.",
+        "Déplacez et zoomez librement la carte, puis cliquez sur « Sélectionner une parcelle » avant de cliquer sur une parcelle agricole colorée.",
       metaAreaLabel: "Surface (Lambert-93)",
       metaRpgCodeLabel: "Code RPG",
       metaSuggestedLabel: "Culture suggérée",
       metaGpsLabel: "Centroïde (GPS)",
-      clickAnotherHint: "Cliquez sur une autre parcelle pour changer",
+      clickAnotherHint: "Cliquez sur « Changer de parcelle » pour basculer",
       openSkyWarning:
         "Ce code RPG peut inclure des cultures sous serre ou tunnel. Les indices optiques Sentinel-2 ne sont fiables qu'en plein champ.",
       configHeading: "2. Culture & Paramètres",
@@ -206,7 +216,7 @@
       legPerennial: "Vigne / Verger",
       legVeg: "Maraîchage / PdT",
       mapHint:
-        "Cliquez sur une parcelle agricole sur la carte (ou choisissez une parcelle de démo) pour la sélectionner.",
+        "Déplacez la carte librement, puis cliquez sur « Sélectionner une parcelle » (ou choisissez une parcelle de démo).",
       toastNotParcel: "Ce n'est pas une parcelle agricole — cliquez sur une parcelle IGN RPG colorée.",
       toastOutsideFrance: "Hors France métropolitaine — le RPG couvre uniquement la France métropolitaine.",
       statusOptimal: "Réserve optimale",
@@ -233,6 +243,10 @@
     selectedParcelWrap: document.getElementById("selectedParcelWrap"),
     selectedParcelBadge: document.getElementById("selectedParcelBadge"),
     clearParcelBtn: document.getElementById("clearParcelBtn"),
+    selectParcelBtn: document.getElementById("selectParcelBtn"),
+    selectParcelBtnLabel: document.getElementById("selectParcelBtnLabel"),
+    selectBanner: document.getElementById("selectBanner"),
+    cancelSelectBtn: document.getElementById("cancelSelectBtn"),
     lookupLoading: document.getElementById("lookupLoading"),
     lookupLoadingText: document.getElementById("lookupLoadingText"),
     notParcelBanner: document.getElementById("notParcelBanner"),
@@ -312,6 +326,7 @@
   let selectedParcel = null;
   let selectedParcelSource = "IGN RPG";
   let currentPlan = null;
+  let isSelectingParcel = false;
   let selectedParcelLayer = null;
   let clickMarker = null;
   let activeLookupController = null;
@@ -347,6 +362,7 @@
       btn.setAttribute("aria-checked", String(active));
     });
     populateCropSelector(el.cropSelect.value);
+    updateSelectButtonLabel();
     if (selectedParcel) renderSelectedParcelData(selectedParcel, selectedParcelSource);
     if (lastNotParcelState) {
       showNotParcelNotice(lastNotParcelState.reason, lastNotParcelState.lat, lastNotParcelState.lon, false);
@@ -597,8 +613,50 @@
   }
 
   // =========================================================================
-  // Single-Parcel Click Selection & Lookup
+  // Single-Parcel Selection Mode & Click Lookup
   // =========================================================================
+  function updateSelectButtonLabel() {
+    if (isSelectingParcel) {
+      el.selectParcelBtnLabel.textContent = t("cancelSelectBtn");
+    } else if (selectedParcel) {
+      el.selectParcelBtnLabel.textContent = t("changeParcelBtn");
+    } else {
+      el.selectParcelBtnLabel.textContent = t("selectParcelBtn");
+    }
+  }
+
+  function startParcelSelection() {
+    isSelectingParcel = true;
+    document.getElementById("map").classList.add("is-selecting");
+    el.selectParcelBtn.classList.add("is-active");
+    el.selectBanner.hidden = false;
+    el.mapHint.hidden = true;
+    showError(null);
+    hideMapToast();
+    updateSelectButtonLabel();
+  }
+
+  function stopParcelSelection() {
+    isSelectingParcel = false;
+    document.getElementById("map").classList.remove("is-selecting");
+    el.selectParcelBtn.classList.remove("is-active");
+    el.selectBanner.hidden = true;
+    if (!selectedParcel) el.mapHint.hidden = false;
+    updateSelectButtonLabel();
+  }
+
+  el.selectParcelBtn.addEventListener("click", () => {
+    if (isSelectingParcel) {
+      stopParcelSelection();
+    } else {
+      startParcelSelection();
+    }
+  });
+  el.cancelSelectBtn.addEventListener("click", stopParcelSelection);
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isSelectingParcel) stopParcelSelection();
+  });
+
   async function fetchParcelAtPoint(lat, lon, signal) {
     const resp = await fetch(`${API_BASE}/v1/parcels/lookup`, {
       method: "POST",
@@ -658,6 +716,7 @@
 
       clearClickMarker();
       hideNotParcelNotice();
+      stopParcelSelection();
       selectParcel(data.parcel, data.source || "IGN RPG", { fitMap });
     } catch (err) {
       if (err && err.name === "AbortError") return;
@@ -669,6 +728,7 @@
   }
 
   map.on("click", (e) => {
+    if (!isSelectingParcel) return;
     const { lat, lng } = e.latlng;
     lookupParcelAtPoint(Number(lat.toFixed(6)), Number(lng.toFixed(6)), { fitMap: false });
   });
@@ -676,6 +736,7 @@
   function clearSelectedParcel() {
     if (activeLookupController) activeLookupController.abort();
     if (activePollTimer) clearTimeout(activePollTimer);
+    stopParcelSelection();
     clearClickMarker();
     hideMapToast();
     hideNotParcelNotice();
@@ -697,6 +758,7 @@
     el.recomputeBtn.hidden = true;
     el.progressCard.hidden = true;
     el.mapHint.hidden = false;
+    updateSelectButtonLabel();
   }
 
   el.clearParcelBtn.addEventListener("click", clearSelectedParcel);
@@ -751,6 +813,7 @@
         );
         layer.on("click", (ev) => {
           L.DomEvent.stopPropagation(ev);
+          if (isSelectingParcel) stopParcelSelection();
         });
       },
     }).addTo(map);
@@ -775,6 +838,7 @@
     el.mapHint.hidden = true;
 
     renderSelectedParcelData(parcel, source);
+    updateSelectButtonLabel();
 
     // Pre-fill crop selector with RPG suggestion (user can freely override!)
     const initialCrop = parcel.suggested_crop_type || "mais_grain";
@@ -828,6 +892,7 @@
     chip.addEventListener("click", () => {
       const p = PRESETS[chip.getAttribute("data-preset")];
       if (!p) return;
+      stopParcelSelection();
       map.setView(p.center, p.zoom);
       lookupParcelAtPoint(p.point[0], p.point[1], { fitMap: true });
     });
