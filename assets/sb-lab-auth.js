@@ -1,49 +1,51 @@
 (() => {
   // =========================================================================
-  // Swinging Bottle Lab — Shared Frontend Authentication Gate (SSO across Lab)
-  // Zero credentials stored here; all IDs & passwords are verified on Modal.
+  // Swinging Bottle Lab — Project-Scoped Frontend Authentication Gate
+  // - Zero credentials stored here; all IDs & passwords are verified on Modal.
+  // - Memory-only session: nothing saved in localStorage, sessionStorage, or
+  //   cookies, and browser password-saving/autofill is disabled.
+  // - Demands sign-in again every time the URL is opened, reloaded, or
+  //   revisited (including browser bfcache navigation).
   // =========================================================================
-  const TOKEN_KEY = "sb_lab_auth_token";
-  const USER_KEY = "sb_lab_auth_user";
+  const LEGACY_TOKEN_KEY = "sb_lab_auth_token";
+  const LEGACY_USER_KEY = "sb_lab_auth_user";
 
   const I18N = {
     en: {
-      eyebrow: "SB Lab · Protected Access",
+      eyebrow: "SB Lab · Project Access",
       title: "Sign in to continue",
-      subtitlePrefix: "Enter your SB Lab ID and password to access",
-      subtitleSuffix: "and all SB Lab tools.",
+      subtitlePrefix: "Enter your ID and password to access",
+      subtitleSuffix: ".",
       idLabel: "ID",
-      idPlaceholder: "Enter your SB Lab ID",
+      idPlaceholder: "Enter your ID",
       pwLabel: "Password",
       pwPlaceholder: "Enter your password",
       submit: "Sign in",
       signingIn: "Verifying…",
-      checkingSession: "Checking session…",
-      invalidCreds: "Invalid ID or password. Please try again.",
+      invalidCreds: "Invalid ID or password for this project. Please try again.",
       sessionExpired: "Your session expired. Please sign in again.",
       networkError: "Unable to reach the authentication server. Please try again.",
       backToLab: "← Back to SB Lab",
-      ssoNote: "1 login unlocks all SB Lab demos",
+      scopeNote: "Project-specific access · Required each visit",
       signOut: "Sign out",
       togglePw: "Show or hide password",
     },
     fr: {
-      eyebrow: "SB Lab · Accès protégé",
+      eyebrow: "SB Lab · Accès projet",
       title: "Connexion requise",
-      subtitlePrefix: "Saisissez votre identifiant et mot de passe SB Lab pour accéder à",
-      subtitleSuffix: "et à tous les projets SB Lab.",
+      subtitlePrefix: "Saisissez votre identifiant et mot de passe pour accéder à",
+      subtitleSuffix: ".",
       idLabel: "Identifiant",
-      idPlaceholder: "Votre identifiant SB Lab",
+      idPlaceholder: "Votre identifiant",
       pwLabel: "Mot de passe",
       pwPlaceholder: "Votre mot de passe",
       submit: "Se connecter",
       signingIn: "Vérification…",
-      checkingSession: "Vérification de la session…",
-      invalidCreds: "Identifiant ou mot de passe incorrect.",
+      invalidCreds: "Identifiant ou mot de passe incorrect pour ce projet.",
       sessionExpired: "Votre session a expiré. Veuillez vous reconnecter.",
       networkError: "Impossible de joindre le serveur d'authentification.",
       backToLab: "← Retour à SB Lab",
-      ssoNote: "1 connexion débloque tous les projets SB Lab",
+      scopeNote: "Accès dédié au projet · Requis à chaque visite",
       signOut: "Déconnexion",
       togglePw: "Afficher ou masquer le mot de passe",
     },
@@ -53,39 +55,61 @@
   const t = (key) => (I18N[getLang()] && I18N[getLang()][key]) || I18N.en[key] || key;
 
   const nativeFetch = window.fetch.bind(window);
+  const supportsTextSecurity =
+    typeof CSS !== "undefined" &&
+    typeof CSS.supports === "function" &&
+    CSS.supports("-webkit-text-security", "disc");
 
   let configuredApiBase = "";
   let configuredProjectName = "SB Lab";
   let onAuthCallbacks = [];
   let isAuthenticated = false;
+  let activeToken = "";
+  let activeUserId = "";
+  let pwVisible = false;
   let fetchPatched = false;
+  let lifecycleBound = false;
   let domRefs = null;
   let lastErrorKey = null;
   let lastErrorCustom = null;
 
-  function getStoredToken() {
+  function purgeLegacyStorage() {
     try {
-      return localStorage.getItem(TOKEN_KEY) || "";
+      localStorage.removeItem(LEGACY_TOKEN_KEY);
+      localStorage.removeItem(LEGACY_USER_KEY);
     } catch {
-      return "";
+      // Ignore storage access errors
+    }
+    try {
+      sessionStorage.removeItem(LEGACY_TOKEN_KEY);
+      sessionStorage.removeItem(LEGACY_USER_KEY);
+    } catch {
+      // Ignore storage access errors
     }
   }
 
-  function setStoredSession(token, userId) {
-    try {
-      localStorage.setItem(TOKEN_KEY, token);
-      localStorage.setItem(USER_KEY, userId);
-    } catch {
-      // Ignore storage quota errors
-    }
+  function clearMemorySession() {
+    activeToken = "";
+    activeUserId = "";
+    isAuthenticated = false;
+    purgeLegacyStorage();
   }
 
-  function clearStoredSession() {
-    try {
-      localStorage.removeItem(TOKEN_KEY);
-      localStorage.removeItem(USER_KEY);
-    } catch {
-      // Ignore
+  function clearInputs() {
+    if (!domRefs) return;
+    domRefs.idInput.value = "";
+    domRefs.pwInput.value = "";
+    setPasswordVisibility(false);
+  }
+
+  function setPasswordVisibility(visible) {
+    pwVisible = Boolean(visible);
+    if (!domRefs) return;
+    if (supportsTextSecurity) {
+      domRefs.pwInput.type = "text";
+      domRefs.pwInput.classList.toggle("sbl-auth-input--masked", !pwVisible);
+    } else {
+      domRefs.pwInput.type = pwVisible ? "text" : "password";
     }
   }
 
@@ -109,31 +133,55 @@
         return nativeFetch(input, init);
       }
 
-      const token = getStoredToken();
       const nextInit = init ? { ...init } : {};
       const headers = new Headers(
         nextInit.headers || (typeof input !== "string" && input && input.headers ? input.headers : undefined)
       );
-      if (token && !headers.has("Authorization")) {
-        headers.set("Authorization", `Bearer ${token}`);
+      if (activeToken && !headers.has("Authorization")) {
+        headers.set("Authorization", `Bearer ${activeToken}`);
       }
       nextInit.headers = headers;
 
       const resp = await nativeFetch(input, nextInit);
       if (resp.status === 401) {
-        clearStoredSession();
-        isAuthenticated = false;
+        clearMemorySession();
+        clearInputs();
         showAuthOverlay("sessionExpired");
       }
       return resp;
     };
   }
 
+  function bindPageLifecycleGuards() {
+    if (lifecycleBound) return;
+    lifecycleBound = true;
+
+    // Clear in-memory credentials whenever the page is left so bfcache or reopen always demands login
+    window.addEventListener("pagehide", () => {
+      clearMemorySession();
+      clearInputs();
+      if (domRefs) {
+        document.body.classList.add("sbl-auth-locked");
+        domRefs.backdrop.hidden = false;
+        if (domRefs.userChip) domRefs.userChip.hidden = true;
+      }
+    });
+
+    window.addEventListener("pageshow", (event) => {
+      purgeLegacyStorage();
+      if (event.persisted) {
+        clearMemorySession();
+        clearInputs();
+        showAuthOverlay(null);
+      }
+    });
+  }
+
   function updateModalTranslations() {
     if (!domRefs) return;
     domRefs.eyebrow.textContent = t("eyebrow");
     domRefs.title.textContent = t("title");
-    domRefs.subtitle.textContent = `${t("subtitlePrefix")} ${configuredProjectName} ${t("subtitleSuffix")}`;
+    domRefs.subtitle.textContent = `${t("subtitlePrefix")} ${configuredProjectName}${t("subtitleSuffix")}`;
     domRefs.idLabel.textContent = t("idLabel");
     domRefs.idInput.placeholder = t("idPlaceholder");
     domRefs.pwLabel.textContent = t("pwLabel");
@@ -142,7 +190,7 @@
       domRefs.submitBtn.textContent = t("submit");
     }
     domRefs.backLink.textContent = t("backToLab");
-    domRefs.ssoNote.textContent = t("ssoNote");
+    domRefs.scopeNote.textContent = t("scopeNote");
     domRefs.eyeBtn.setAttribute("aria-label", t("togglePw"));
     if (domRefs.logoutBtn) domRefs.logoutBtn.textContent = t("signOut");
 
@@ -191,6 +239,12 @@
   function mountAuthDom() {
     if (domRefs) return;
 
+    const nonce = Math.random().toString(36).slice(2, 10);
+    const pwInputType = supportsTextSecurity ? "text" : "password";
+    const pwMaskedClass = supportsTextSecurity ? " sbl-auth-input--masked" : "";
+    const pwAutocomplete = supportsTextSecurity ? "off" : "new-password";
+    const pwReadonlyAttr = supportsTextSecurity ? "" : "readonly";
+
     const backdrop = document.createElement("div");
     backdrop.className = "sbl-auth-backdrop";
     backdrop.id = "sblAuthBackdrop";
@@ -198,6 +252,8 @@
     backdrop.setAttribute("aria-modal", "true");
     backdrop.setAttribute("aria-labelledby", "sblAuthTitle");
 
+    // Deliberately avoid <form>, username/password field names, and password autocomplete
+    // tokens so browsers do not offer to save or autofill credentials.
     backdrop.innerHTML = `
       <div class="sbl-auth-card">
         <div class="sbl-auth-card__brand">
@@ -209,15 +265,22 @@
         </div>
         <p class="sbl-auth-card__subtitle" id="sblAuthSubtitle"></p>
 
-        <form class="sbl-auth-form" id="sblAuthForm" novalidate>
+        <div class="sbl-auth-form" id="sblAuthForm" role="group">
           <div class="sbl-auth-field">
             <label for="sblAuthId" id="sblAuthIdLabel"></label>
             <input
               id="sblAuthId"
-              name="username"
+              name="sbl_entry_id_${nonce}"
               type="text"
               class="sbl-auth-input"
-              autocomplete="username"
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              data-lpignore="true"
+              data-1p-ignore="true"
+              data-bwignore="true"
+              data-form-type="other"
               required
             />
           </div>
@@ -227,10 +290,18 @@
             <div class="sbl-auth-input-wrap">
               <input
                 id="sblAuthPw"
-                name="password"
-                type="password"
-                class="sbl-auth-input sbl-auth-input--pw"
-                autocomplete="current-password"
+                name="sbl_entry_code_${nonce}"
+                type="${pwInputType}"
+                class="sbl-auth-input sbl-auth-input--pw${pwMaskedClass}"
+                autocomplete="${pwAutocomplete}"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                data-lpignore="true"
+                data-1p-ignore="true"
+                data-bwignore="true"
+                data-form-type="other"
+                ${pwReadonlyAttr}
                 required
               />
               <button type="button" class="sbl-auth-eye" id="sblAuthEye">
@@ -244,12 +315,12 @@
 
           <div class="sbl-auth-error" id="sblAuthError" role="alert" hidden></div>
 
-          <button type="submit" class="sbl-auth-submit" id="sblAuthSubmit"></button>
-        </form>
+          <button type="button" class="sbl-auth-submit" id="sblAuthSubmit"></button>
+        </div>
 
         <div class="sbl-auth-footer">
           <a class="sbl-auth-back" id="sblAuthBack" href="/lab"></a>
-          <span id="sblAuthSsoNote"></span>
+          <span id="sblAuthScopeNote"></span>
         </div>
       </div>
     `;
@@ -278,9 +349,8 @@
         headerRight.prepend(userChip);
       }
       logoutBtn.addEventListener("click", () => {
-        clearStoredSession();
-        isAuthenticated = false;
-        domRefs.pwInput.value = "";
+        clearMemorySession();
+        clearInputs();
         showAuthOverlay(null);
       });
     }
@@ -299,18 +369,33 @@
       errorBox: backdrop.querySelector("#sblAuthError"),
       submitBtn: backdrop.querySelector("#sblAuthSubmit"),
       backLink: backdrop.querySelector("#sblAuthBack"),
-      ssoNote: backdrop.querySelector("#sblAuthSsoNote"),
+      scopeNote: backdrop.querySelector("#sblAuthScopeNote"),
       userChip,
       userIdSpan,
       logoutBtn,
     };
 
+    if (!supportsTextSecurity) {
+      const unlockReadonly = () => {
+        domRefs.pwInput.removeAttribute("readonly");
+      };
+      domRefs.pwInput.addEventListener("focus", unlockReadonly);
+      domRefs.pwInput.addEventListener("pointerdown", unlockReadonly);
+    }
+
     domRefs.eyeBtn.addEventListener("click", () => {
-      const showing = domRefs.pwInput.type === "text";
-      domRefs.pwInput.type = showing ? "password" : "text";
+      setPasswordVisibility(!pwVisible);
     });
 
-    domRefs.form.addEventListener("submit", handleLoginSubmit);
+    domRefs.submitBtn.addEventListener("click", handleLoginSubmit);
+    [domRefs.idInput, domRefs.pwInput].forEach((inp) => {
+      inp.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          handleLoginSubmit();
+        }
+      });
+    });
 
     // Sync translations whenever user changes language in header
     document.querySelectorAll("[data-lang-option]").forEach((opt) => {
@@ -330,7 +415,11 @@
   }
 
   async function handleLoginSubmit(event) {
-    event.preventDefault();
+    if (event && typeof event.preventDefault === "function") {
+      event.preventDefault();
+    }
+    if (!domRefs || domRefs.submitBtn.disabled) return;
+
     const id = domRefs.idInput.value.trim();
     const password = domRefs.pwInput.value;
     if (!id || !password) {
@@ -346,13 +435,14 @@
       const resp = await nativeFetch(`${configuredApiBase}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        cache: "no-store",
         body: JSON.stringify({ id, password }),
       });
 
       if (resp.status === 401) {
         showError("invalidCreds");
+        domRefs.pwInput.value = "";
         domRefs.pwInput.focus();
-        domRefs.pwInput.select();
         return;
       }
       if (!resp.ok) {
@@ -368,52 +458,15 @@
       }
 
       const data = await resp.json();
-      setStoredSession(data.access_token, data.user_id || id);
-      isAuthenticated = true;
-      domRefs.pwInput.value = "";
-      hideAuthOverlay(data.user_id || id);
-      fireAuthenticatedCallbacks(data.user_id || id);
+      purgeLegacyStorage();
+      activeToken = data.access_token || "";
+      activeUserId = data.user_id || id;
+      isAuthenticated = Boolean(activeToken);
+      clearInputs();
+      hideAuthOverlay(activeUserId);
+      fireAuthenticatedCallbacks(activeUserId);
     } catch {
       showError("networkError");
-    } finally {
-      domRefs.submitBtn.disabled = false;
-      domRefs.submitBtn.textContent = t("submit");
-    }
-  }
-
-  async function validateExistingSession() {
-    const token = getStoredToken();
-    if (!token) {
-      showAuthOverlay(null);
-      return;
-    }
-
-    // Lock UI briefly while verifying token against backend
-    document.body.classList.add("sbl-auth-locked");
-    domRefs.backdrop.hidden = false;
-    domRefs.submitBtn.disabled = true;
-    domRefs.submitBtn.textContent = t("checkingSession");
-
-    try {
-      const resp = await nativeFetch(`${configuredApiBase}/auth/me`, {
-        method: "GET",
-        headers: { Authorization: `Bearer ${token}` },
-      });
-
-      if (resp.ok) {
-        const data = await resp.json();
-        const uid = data.user_id || localStorage.getItem(USER_KEY) || "user";
-        isAuthenticated = true;
-        hideAuthOverlay(uid);
-        fireAuthenticatedCallbacks(uid);
-        return;
-      }
-
-      clearStoredSession();
-      showAuthOverlay(null);
-    } catch {
-      // Backend cold start / offline: keep login form available
-      showAuthOverlay(null);
     } finally {
       domRefs.submitBtn.disabled = false;
       domRefs.submitBtn.textContent = t("submit");
@@ -427,16 +480,20 @@
       if (typeof onAuthenticated === "function") {
         onAuthCallbacks.push(onAuthenticated);
       }
+      clearMemorySession();
       patchFetchForApiBase();
+      bindPageLifecycleGuards();
       mountAuthDom();
+      clearInputs();
       updateModalTranslations();
-      validateExistingSession();
+      // Always demand credentials on every page open
+      showAuthOverlay(null);
     },
     isAuthenticated: () => isAuthenticated,
-    getToken: getStoredToken,
+    getToken: () => activeToken,
     logout() {
-      clearStoredSession();
-      isAuthenticated = false;
+      clearMemorySession();
+      clearInputs();
       showAuthOverlay(null);
     },
   };
