@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#ffffff" />
   <title>Swinging Bottle Lab — Solar Prospector</title>
-  <meta name="description" content="AI & GPU-accelerated rooftop photovoltaic prospection across France powered by IGN Géoplateforme and Modal." />
+  <meta name="description" content="Identify and rank the highest-potential commercial and residential rooftops across France with aerial solar analysis." />
   <link rel="icon" type="image/png" href="../assets/favicon.png?v=2" />
   <link rel="apple-touch-icon" href="../assets/favicon.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -75,16 +75,16 @@
         <section class="sp-panel sp-panel--intro">
           <div class="sp-title-row">
             <div>
-              <span class="sp-eyebrow">SB Lab · France IGN + GPU</span>
+              <span class="sp-eyebrow">SB Lab · Solar Energy</span>
               <h1 class="sp-title" data-sp-i18n="appTitle">Solar Prospector</h1>
             </div>
-            <span class="sp-status-pill sp-status-pill--checking" id="apiStatusPill" title="Modal GPU Backend Status">
+            <span class="sp-status-pill sp-status-pill--checking" id="apiStatusPill" title="Service Status">
               <span class="sp-status-dot"></span>
               <span id="apiStatusText" data-sp-i18n="apiChecking">Connecting…</span>
             </span>
           </div>
           <p class="sp-subtitle" data-sp-i18n="appSubtitle">
-            Draw a zone anywhere in France to segment roof planes, subtract obstacles, compute 3D tilt &amp; shading on GPU, and score PV yield.
+            Draw a zone anywhere in France to identify high-potential rooftops, estimate annual solar production, and prioritize your best commercial and residential prospects.
           </p>
         </section>
 
@@ -123,7 +123,7 @@
         <!-- Zone Selection & Run -->
         <section class="sp-panel">
           <div class="sp-label-row">
-            <span class="sp-label" data-sp-i18n="zoneLabel">1. Target Zone (EPSG:4326)</span>
+            <span class="sp-label" data-sp-i18n="zoneLabel">1. Target Zone</span>
             <span class="sp-area-wrap" id="zoneAreaWrap" hidden>
               <span class="sp-area-badge" id="zoneAreaBadge">0 m²</span>
               <button type="button" class="sp-area-clear" id="clearZoneBtn" title="Clear selection" aria-label="Clear selection">&times;</button>
@@ -144,7 +144,7 @@
 
           <!-- Advanced Settings -->
           <details class="sp-details">
-            <summary data-sp-i18n="advancedOptions">PV &amp; Pipeline Parameters</summary>
+            <summary data-sp-i18n="advancedOptions">Solar Parameters</summary>
             <div class="sp-options-grid">
               <div class="sp-field">
                 <label for="efficiencyInput" data-sp-i18n="optEfficiency">Panel efficiency (η)</label>
@@ -281,6 +281,6 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../assets/sb-lab-auth.js?v=2"></script>
-  <script src="solar.js?v=6"></script>
+  <script src="solar.js?v=7"></script>
 </body>
 </html>
