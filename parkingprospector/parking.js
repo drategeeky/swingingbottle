@@ -1169,4 +1169,10 @@
   // Initialize
   applyLanguage(currentLang);
   checkApiHealth();
+  if (window.SBLabAuth) {
+    window.SBLabAuth.init({
+      apiBase: API_BASE,
+      projectName: "Parking Prospector",
+    });
+  }
 })();

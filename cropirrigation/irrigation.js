@@ -958,13 +958,24 @@
   // =========================================================================
   // API Integration: Health, Crops, Analyze, Poll, Patch, Events
   // =========================================================================
-  async function checkHealthAndLoadCrops() {
+  async function checkApiHealth() {
     try {
-      const [hRes, cRes] = await Promise.all([
-        fetch(`${API_BASE}/v1/health`),
-        fetch(`${API_BASE}/v1/crops`),
-      ]);
-      if (!hRes.ok || !cRes.ok) throw new Error("API error");
+      const hRes = await fetch(`${API_BASE}/v1/health`);
+      if (!hRes.ok) throw new Error("API error");
+      el.apiStatusPill.classList.remove("sp-status-pill--checking", "sp-status-pill--offline");
+      el.apiStatusPill.classList.add("sp-status-pill--online");
+      el.apiStatusText.textContent = t("apiOnline");
+    } catch {
+      el.apiStatusPill.classList.remove("sp-status-pill--checking", "sp-status-pill--online");
+      el.apiStatusPill.classList.add("sp-status-pill--offline");
+      el.apiStatusText.textContent = t("apiOffline");
+    }
+  }
+
+  async function loadCropsCatalog() {
+    try {
+      const cRes = await fetch(`${API_BASE}/v1/crops`);
+      if (!cRes.ok) throw new Error("Crops error");
       const cropsData = await cRes.json();
       cropsCatalog = cropsData.crops || [];
       cropsByKey = {};
@@ -976,14 +987,8 @@
           selectedParcelLayer.setStyle({ fillColor: getParcelColor(selectedParcel) });
         }
       }
-
-      el.apiStatusPill.classList.remove("sp-status-pill--checking", "sp-status-pill--offline");
-      el.apiStatusPill.classList.add("sp-status-pill--online");
-      el.apiStatusText.textContent = t("apiOnline");
     } catch {
-      el.apiStatusPill.classList.remove("sp-status-pill--checking", "sp-status-pill--online");
-      el.apiStatusPill.classList.add("sp-status-pill--offline");
-      el.apiStatusText.textContent = t("apiOffline");
+      // Handled by auth gate on 401 or retried on login
     }
   }
 
@@ -1612,5 +1617,16 @@
   // =========================================================================
   initHeaderControls();
   applyTranslations();
-  checkHealthAndLoadCrops();
+  checkApiHealth();
+  if (window.SBLabAuth) {
+    window.SBLabAuth.init({
+      apiBase: API_BASE,
+      projectName: "Crop Irrigation Advisor",
+      onAuthenticated: () => {
+        loadCropsCatalog();
+      },
+    });
+  } else {
+    loadCropsCatalog();
+  }
 })();

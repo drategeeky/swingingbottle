@@ -1,0 +1,271 @@
+/* ==========================================================================
+   Swinging Bottle Lab — Shared Authentication Gate & Session Header Control
+   Matches swingingbottle.com palette (#ffffff, #333132, #ebb41c gold)
+   ========================================================================== */
+
+.sbl-auth-locked .sp-workspace {
+  filter: blur(6px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.sbl-auth-backdrop {
+  position: fixed;
+  inset: 0;
+  top: 64px;
+  z-index: 1150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(51, 49, 50, 0.42);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+
+.sbl-auth-backdrop[hidden] {
+  display: none !important;
+}
+
+.sbl-auth-card {
+  width: 100%;
+  max-width: 410px;
+  background: #ffffff;
+  border: 1px solid #e7e5e4;
+  border-radius: 16px;
+  padding: 26px 26px 22px;
+  box-shadow: 0 24px 56px -14px rgba(51, 49, 50, 0.36);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-family: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  color: #333132;
+}
+
+.sbl-auth-card__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sbl-auth-card__logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  object-fit: contain;
+  flex: none;
+}
+
+.sbl-auth-card__eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ebb41c;
+}
+
+.sbl-auth-card__title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+  color: #333132;
+  margin: 0;
+}
+
+.sbl-auth-card__subtitle {
+  font-size: 0.83rem;
+  line-height: 1.48;
+  color: #6b686a;
+  margin: 0;
+}
+
+.sbl-auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sbl-auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.sbl-auth-field label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #333132;
+}
+
+.sbl-auth-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sbl-auth-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #e7e5e4;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  color: #333132;
+  background: #ffffff;
+  outline: none;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.sbl-auth-input--pw {
+  padding-right: 42px;
+}
+
+.sbl-auth-input:focus {
+  border-color: #ebb41c;
+  box-shadow: 0 0 0 3px rgba(235, 180, 28, 0.18);
+}
+
+.sbl-auth-eye {
+  position: absolute;
+  right: 7px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #6b686a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.sbl-auth-eye:hover {
+  color: #333132;
+  background: #fafaf9;
+}
+
+.sbl-auth-eye svg {
+  width: 17px;
+  height: 17px;
+}
+
+.sbl-auth-error {
+  padding: 9px 11px;
+  border-radius: 9px;
+  background: rgba(220, 38, 38, 0.08);
+  border: 1px solid rgba(220, 38, 38, 0.28);
+  color: #b91c1c;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.sbl-auth-error[hidden] {
+  display: none !important;
+}
+
+.sbl-auth-submit {
+  width: 100%;
+  padding: 11px 14px;
+  border: none;
+  border-radius: 10px;
+  background: #ebb41c;
+  color: #1f1d1e;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.16s ease, opacity 0.16s ease;
+}
+
+.sbl-auth-submit:hover:not(:disabled) {
+  background: #d8a210;
+}
+
+.sbl-auth-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.sbl-auth-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid #f0efee;
+  font-size: 0.76rem;
+  color: #6b686a;
+}
+
+.sbl-auth-back {
+  color: #333132;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sbl-auth-back:hover {
+  color: #b48408;
+  text-decoration: underline;
+}
+
+/* Authenticated user chip in header */
+.sbl-user-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px 4px 10px;
+  border-radius: 999px;
+  border: 1px solid #e7e5e4;
+  background: #fafaf9;
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #333132;
+}
+
+.sbl-user-chip[hidden] {
+  display: none !important;
+}
+
+.sbl-user-chip__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #16a34a;
+  flex: none;
+}
+
+.sbl-user-chip__id {
+  max-width: 110px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sbl-user-chip__logout {
+  border: none;
+  border-radius: 999px;
+  padding: 3px 8px;
+  background: #ffffff;
+  border: 1px solid #e7e5e4;
+  color: #333132;
+  font-family: inherit;
+  font-size: 0.7rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.14s ease;
+}
+
+.sbl-user-chip__logout:hover {
+  border-color: #dc2626;
+  color: #b91c1c;
+  background: rgba(220, 38, 38, 0.06);
+}
+
+@media (max-width: 640px) {
+  .sbl-user-chip__id {
+    display: none;
+  }
+}
