@@ -6,7 +6,7 @@
   const urlParams = new URLSearchParams(window.location.search);
   const API_BASE = (urlParams.get("api") || DEFAULT_API_BASE).replace(/\/+$/, "");
 
-  const MAX_ZONE_AREA_M2 = 10_000_000;
+  const MAX_ZONE_AREA_M2 = 1_000_000;
   const MIN_ZONE_AREA_M2 = 50;
 
   // Puy-de-Dôme (63) communes near Clermont-Ferrand with exact official boundaries (1-click full commune selection)
@@ -76,7 +76,8 @@
       stageScoring: "Estimating solar yield",
       stageCompleted: "Completed",
       noRoofs: "No roof planes match the current score filter.",
-      zoneTooLarge: "Zone exceeds the 10 km² (1,000 ha) limit. Draw a smaller polygon.",
+      zoneTooLarge:
+        "Selected zone is too large ({area}). Please choose a smaller selection zone (max 1 km² / 100 ha) for a quicker response.",
       zoneTooSmall: "Zone is too small (minimum 50 m²).",
       roofPlane: "Roof Plane",
       grossArea: "Gross Area",
@@ -127,7 +128,8 @@
       stageScoring: "Estimation production solaire",
       stageCompleted: "Terminé",
       noRoofs: "Aucun pan de toit ne correspond au filtre de score.",
-      zoneTooLarge: "La zone dépasse la limite de 10 km² (1 000 ha). Tracez un polygone plus petit.",
+      zoneTooLarge:
+        "La zone sélectionnée est trop grande ({area}). Veuillez choisir une zone de sélection plus petite (max 1 km² / 100 ha) pour une réponse plus rapide.",
       zoneTooSmall: "La zone est trop petite (minimum 50 m²).",
       roofPlane: "Pan de Toit",
       grossArea: "Surface Brute",
@@ -336,6 +338,16 @@
     return Math.abs(area) / 2;
   }
 
+  function computeLayerAreaM2(layer) {
+    const latlngs = layer.getLatLngs();
+    if (!Array.isArray(latlngs) || !latlngs.length) return 0;
+    // Polygon: [outerRing, ...holes]; MultiPolygon: [[outerRing, ...holes], ...]
+    if (Array.isArray(latlngs[0]) && latlngs[0].length && Array.isArray(latlngs[0][0])) {
+      return latlngs.reduce((sum, polyRings) => sum + computePolygonAreaM2(polyRings[0] || []), 0);
+    }
+    return computePolygonAreaM2(Array.isArray(latlngs[0]) ? latlngs[0] : latlngs);
+  }
+
   function formatArea(m2) {
     if (m2 >= 1_000_000) return `${(m2 / 1_000_000).toFixed(2)} km²`;
     if (m2 >= 10_000) return `${(m2 / 10_000).toFixed(2)} ha`;
@@ -345,24 +357,21 @@
   function setZoneLayer(layer) {
     drawnItems.clearLayers();
     drawnItems.addLayer(layer);
-    const ring = layer.getLatLngs()[0];
-    currentZoneAreaM2 = computePolygonAreaM2(ring);
+    currentZoneAreaM2 = computeLayerAreaM2(layer);
     currentPolygonGeoJSON = layer.toGeoJSON().geometry;
 
     const badge = document.getElementById("zoneAreaBadge");
     document.getElementById("zoneAreaWrap").hidden = false;
     badge.textContent = formatArea(currentZoneAreaM2);
-    const invalid =
-      currentZoneAreaM2 > MAX_ZONE_AREA_M2 || currentZoneAreaM2 < MIN_ZONE_AREA_M2;
-    badge.classList.toggle("sp-area-badge--warn", invalid);
+    const tooSmall = currentZoneAreaM2 < MIN_ZONE_AREA_M2;
+    const tooLarge = currentZoneAreaM2 > MAX_ZONE_AREA_M2;
+    badge.classList.toggle("sp-area-badge--warn", tooSmall || tooLarge);
 
-    document.getElementById("analyzeBtn").disabled = invalid || isRunning;
+    document.getElementById("analyzeBtn").disabled = tooSmall || isRunning;
     document.getElementById("mapHint").hidden = true;
 
     hideError();
-    if (currentZoneAreaM2 > MAX_ZONE_AREA_M2) {
-      showError(t("zoneTooLarge"));
-    } else if (currentZoneAreaM2 < MIN_ZONE_AREA_M2) {
+    if (tooSmall) {
       showError(t("zoneTooSmall"));
     }
   }
@@ -643,6 +652,34 @@
   const searchResults = document.getElementById("searchResults");
   let searchTimer = null;
 
+  async function highlightCommuneContour(citycode, fallbackLatLng, fallbackZoom) {
+    try {
+      const resp = await fetch(
+        `https://geo.api.gouv.fr/communes/${encodeURIComponent(citycode)}?fields=nom,contour&format=json`
+      );
+      if (!resp.ok) throw new Error("Commune contour unavailable");
+      const data = await resp.json();
+      const contour = data && data.contour;
+      if (!contour || !contour.coordinates) throw new Error("Empty contour");
+
+      let latlngs;
+      if (contour.type === "Polygon") {
+        latlngs = contour.coordinates[0].map(([lon, lat]) => [lat, lon]);
+      } else if (contour.type === "MultiPolygon") {
+        latlngs = contour.coordinates.map((poly) => poly[0].map(([lon, lat]) => [lat, lon]));
+      } else {
+        throw new Error("Unsupported geometry");
+      }
+
+      stopActiveDraw();
+      const poly = L.polygon(latlngs, drawStyle);
+      setZoneLayer(poly);
+      map.fitBounds(poly.getBounds(), { padding: [32, 32], maxZoom: 17, animate: true });
+    } catch (_) {
+      map.flyTo(fallbackLatLng, fallbackZoom, { duration: 0.8 });
+    }
+  }
+
   async function searchAddress(query) {
     const q = query.trim();
     if (q.length < 3) {
@@ -668,9 +705,13 @@
         )}</small>`;
         li.addEventListener("click", () => {
           const [lon, lat] = f.geometry.coordinates;
-          map.flyTo([lat, lon], 18, { duration: 0.8 });
           addressInput.value = f.properties.label;
           searchResults.hidden = true;
+          if (f.properties.type === "municipality" && f.properties.citycode) {
+            highlightCommuneContour(f.properties.citycode, [lat, lon], 14);
+          } else {
+            map.flyTo([lat, lon], 18, { duration: 0.8 });
+          }
         });
         searchResults.appendChild(li);
       });
@@ -741,6 +782,14 @@
 
   async function runAnalysis() {
     if (!currentPolygonGeoJSON || isRunning) return;
+    if (currentZoneAreaM2 < MIN_ZONE_AREA_M2) {
+      showError(t("zoneTooSmall"));
+      return;
+    }
+    if (currentZoneAreaM2 > MAX_ZONE_AREA_M2) {
+      showError(t("zoneTooLarge").replace("{area}", formatArea(currentZoneAreaM2)));
+      return;
+    }
     isRunning = true;
     hideError();
 
@@ -801,7 +850,7 @@
       document.getElementById("progressCard").hidden = true;
     } finally {
       isRunning = false;
-      btn.disabled = !currentPolygonGeoJSON || currentZoneAreaM2 > MAX_ZONE_AREA_M2;
+      btn.disabled = !currentPolygonGeoJSON || currentZoneAreaM2 < MIN_ZONE_AREA_M2;
       btnLabel.textContent = t("analyzeBtn");
     }
   }
