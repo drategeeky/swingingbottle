@@ -43,9 +43,6 @@
       appTitle: "Solar Prospector",
       appSubtitle:
         "Draw a zone anywhere in France to identify high-potential rooftops, estimate annual solar production, and prioritize your best commercial and residential prospects.",
-      apiChecking: "Connecting…",
-      apiOnline: "Service Ready",
-      apiOffline: "Service Offline",
       searchLabel: "Search a French address or city",
       searchPlaceholder: "e.g. Clermont-Ferrand, Aubière, Riom…",
       quickZones: "Quick demo zones:",
@@ -97,9 +94,6 @@
       appTitle: "Solar Prospector",
       appSubtitle:
         "Tracez une zone partout en France pour identifier les toitures les plus prometteuses, estimer leur production solaire annuelle et prioriser vos meilleurs prospects commerciaux et résidentiels.",
-      apiChecking: "Connexion…",
-      apiOnline: "Service Prêt",
-      apiOffline: "Service Hors-ligne",
       searchLabel: "Rechercher une adresse ou une ville en France",
       searchPlaceholder: "ex. Clermont-Ferrand, Aubière, Riom…",
       quickZones: "Zones de démo rapides :",
@@ -711,22 +705,6 @@
   // =========================================================================
   // Modal Backend API Client
   // =========================================================================
-  async function checkApiHealth() {
-    const pill = document.getElementById("apiStatusPill");
-    const txt = document.getElementById("apiStatusText");
-    try {
-      const resp = await fetch(`${API_BASE}/api/v1/health`, { method: "GET" });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      pill.className = "sp-status-pill sp-status-pill--online";
-      txt.textContent = t("apiOnline");
-      txt.setAttribute("data-sp-i18n", "apiOnline");
-    } catch (_) {
-      pill.className = "sp-status-pill sp-status-pill--offline";
-      txt.textContent = t("apiOffline");
-      txt.setAttribute("data-sp-i18n", "apiOffline");
-    }
-  }
-
   function showError(msg) {
     const el = document.getElementById("errorBanner");
     el.textContent = msg;
@@ -1049,7 +1027,6 @@
 
   // Initialize
   applyLanguage(currentLang);
-  checkApiHealth();
   if (window.SBLabAuth) {
     window.SBLabAuth.init({
       apiBase: API_BASE,

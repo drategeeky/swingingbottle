@@ -8,27 +8,27 @@
 
   const FRANCE_BOUNDS = { minLon: -5.5, minLat: 41.2, maxLon: 9.8, maxLat: 51.3 };
 
-  // Verified French agricultural demo parcels (real IGN RPG interior points)
+  // Verified Puy-de-Dôme (63) agricultural demo parcels near Clermont-Ferrand (real IGN RPG interior points)
   const PRESETS = {
-    lauragais: {
-      center: [43.523043, 1.528917],
+    limagne: {
+      center: [45.878230, 3.171155],
       zoom: 16,
-      point: [43.523043, 1.528917],
+      point: [45.878230, 3.171155],
     },
-    beauce: {
-      center: [48.350692, 1.539063],
-      zoom: 15,
-      point: [48.350692, 1.539063],
-    },
-    saint_emilion: {
-      center: [44.894808, -0.167283],
+    val_allier: {
+      center: [45.790154, 3.280218],
       zoom: 16,
-      point: [44.894808, -0.167283],
+      point: [45.790154, 3.280218],
     },
-    durance: {
-      center: [43.815978, 5.053094],
+    sarlieve: {
+      center: [45.728274, 3.157746],
       zoom: 16,
-      point: [43.815978, 5.053094],
+      point: [45.728274, 3.157746],
+    },
+    cotes_auvergne: {
+      center: [45.735948, 3.122892],
+      zoom: 16,
+      point: [45.735948, 3.122892],
     },
   };
 
@@ -50,11 +50,8 @@
       appTitle: "Crop Irrigation Advisor",
       appSubtitle:
         "Explore the map, select any agricultural parcel in France, confirm the crop type, and get a clear daily irrigation plan combining satellite imagery and local weather forecasts to save water and protect yields.",
-      apiChecking: "Connecting…",
-      apiOnline: "Service Ready",
-      apiOffline: "Service Offline",
       searchLabel: "Search a French commune or locality",
-      searchPlaceholder: "e.g. Castanet-Tolosan, Chartres, Saint-Émilion…",
+      searchPlaceholder: "e.g. Clermont-Ferrand, Gerzat, Pont-du-Château…",
       quickZones: "Quick demo parcels:",
       step1Heading: "1. Selected Parcel",
       selectParcelBtn: "Select Parcel on Map",
@@ -154,11 +151,8 @@
       appTitle: "Conseil d'Irrigation Parcellaire",
       appSubtitle:
         "Explorez la carte, sélectionnez n'importe quelle parcelle agricole en France, confirmez la culture et obtenez un plan d'irrigation journalier combinant imagerie satellite et prévisions météo locales pour économiser l'eau et sécuriser vos rendements.",
-      apiChecking: "Connexion…",
-      apiOnline: "Service Prêt",
-      apiOffline: "Service Hors-ligne",
       searchLabel: "Rechercher une commune ou un lieu-dit en France",
-      searchPlaceholder: "ex. Castanet-Tolosan, Chartres, Saint-Émilion…",
+      searchPlaceholder: "ex. Clermont-Ferrand, Gerzat, Pont-du-Château…",
       quickZones: "Parcelles de démo :",
       step1Heading: "1. Parcelle sélectionnée",
       selectParcelBtn: "Sélectionner une parcelle",
@@ -261,8 +255,6 @@
   // DOM Elements
   // =========================================================================
   const el = {
-    apiStatusPill: document.getElementById("apiStatusPill"),
-    apiStatusText: document.getElementById("apiStatusText"),
     addressInput: document.getElementById("addressInput"),
     searchBtn: document.getElementById("searchBtn"),
     searchResults: document.getElementById("searchResults"),
@@ -450,8 +442,8 @@
   // Leaflet Map & IGN Géoplateforme Layers
   // =========================================================================
   const map = L.map("map", {
-    center: PRESETS.lauragais.center,
-    zoom: PRESETS.lauragais.zoom,
+    center: [45.7772, 3.0870],
+    zoom: 13,
     zoomControl: true,
     maxZoom: 20,
   });
@@ -956,22 +948,8 @@
   });
 
   // =========================================================================
-  // API Integration: Health, Crops, Analyze, Poll, Patch, Events
+  // API Integration: Crops, Analyze, Poll, Patch, Events
   // =========================================================================
-  async function checkApiHealth() {
-    try {
-      const hRes = await fetch(`${API_BASE}/v1/health`);
-      if (!hRes.ok) throw new Error("API error");
-      el.apiStatusPill.classList.remove("sp-status-pill--checking", "sp-status-pill--offline");
-      el.apiStatusPill.classList.add("sp-status-pill--online");
-      el.apiStatusText.textContent = t("apiOnline");
-    } catch {
-      el.apiStatusPill.classList.remove("sp-status-pill--checking", "sp-status-pill--online");
-      el.apiStatusPill.classList.add("sp-status-pill--offline");
-      el.apiStatusText.textContent = t("apiOffline");
-    }
-  }
-
   async function loadCropsCatalog() {
     try {
       const cRes = await fetch(`${API_BASE}/v1/crops`);
@@ -1617,7 +1595,6 @@
   // =========================================================================
   initHeaderControls();
   applyTranslations();
-  checkApiHealth();
   if (window.SBLabAuth) {
     window.SBLabAuth.init({
       apiBase: API_BASE,

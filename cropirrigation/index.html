@@ -71,17 +71,13 @@
     <!-- Left Sidebar -->
     <aside class="sp-sidebar" id="ciSidebar" aria-label="Crop Irrigation Advisor controls and results">
       <div class="sp-sidebar__scroll">
-        <!-- Intro & API Health -->
+        <!-- Intro -->
         <section class="sp-panel sp-panel--intro">
           <div class="sp-title-row">
             <div>
               <span class="sp-eyebrow">SB Lab</span>
               <h1 class="sp-title" data-ci-i18n="appTitle">Crop Irrigation Advisor</h1>
             </div>
-            <span class="sp-status-pill sp-status-pill--checking" id="apiStatusPill" title="Service Status">
-              <span class="sp-status-dot"></span>
-              <span id="apiStatusText" data-ci-i18n="apiChecking">Connecting…</span>
-            </span>
           </div>
           <p class="sp-subtitle" data-ci-i18n="appSubtitle">
             Explore the map, select any agricultural parcel in France, confirm the crop type, and get a clear daily irrigation plan combining satellite imagery and local weather forecasts to save water and protect yields.
@@ -98,7 +94,7 @@
               class="sp-input"
               autocomplete="off"
               data-ci-placeholder="searchPlaceholder"
-              placeholder="e.g. Castanet-Tolosan, Chartres, Saint-Émilion…"
+              placeholder="e.g. Clermont-Ferrand, Gerzat, Pont-du-Château…"
             />
             <button type="button" class="sp-icon-btn" id="searchBtn" aria-label="Search">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -112,10 +108,10 @@
           <div class="sp-presets">
             <span class="sp-presets__label" data-ci-i18n="quickZones">Quick demo parcels:</span>
             <div class="sp-presets__chips">
-              <button type="button" class="sp-chip" data-preset="lauragais">Lauragais (31)</button>
-              <button type="button" class="sp-chip" data-preset="beauce">Beauce (28)</button>
-              <button type="button" class="sp-chip" data-preset="saint_emilion">Saint-Émilion (33)</button>
-              <button type="button" class="sp-chip" data-preset="durance">Durance (84)</button>
+              <button type="button" class="sp-chip" data-preset="limagne">Limagne (63)</button>
+              <button type="button" class="sp-chip" data-preset="val_allier">Val d'Allier (63)</button>
+              <button type="button" class="sp-chip" data-preset="sarlieve">Sarliève (63)</button>
+              <button type="button" class="sp-chip" data-preset="cotes_auvergne">Côtes d'Auvergne (63)</button>
             </div>
           </div>
         </section>
@@ -519,6 +515,6 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../assets/sb-lab-auth.js?v=2"></script>
-  <script src="irrigation.js?v=6"></script>
+  <script src="irrigation.js?v=7"></script>
 </body>
 </html>

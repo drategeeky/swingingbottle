@@ -43,9 +43,6 @@
       appTitle: "Parking Prospector",
       appSubtitle:
         "Draw a zone anywhere in France to detect outdoor car parks, identify sites subject to Loi Huwart solar canopy obligations (≥ 1,500 m²), and score their solar production potential.",
-      apiChecking: "Connecting…",
-      apiOnline: "Service Ready",
-      apiOffline: "Service Offline",
       searchLabel: "Search a French address, retail park or city",
       searchPlaceholder: "e.g. Clermont-Ferrand, Aubière, Aulnat…",
       quickZones: "Quick demo zones:",
@@ -116,9 +113,6 @@
       appTitle: "Parking Prospector",
       appSubtitle:
         "Tracez une zone partout en France pour détecter les parkings extérieurs, identifier les sites soumis aux obligations d'ombrières de la loi Huwart (≥ 1 500 m²) et évaluer leur potentiel de production solaire.",
-      apiChecking: "Connexion…",
-      apiOnline: "Service Prêt",
-      apiOffline: "Service Hors-ligne",
       searchLabel: "Rechercher une adresse, zone commerciale ou ville",
       searchPlaceholder: "ex. Clermont-Ferrand, Aubière, Aulnat…",
       quickZones: "Zones de démo rapides :",
@@ -751,22 +745,6 @@
   // =========================================================================
   // Modal Backend API Client
   // =========================================================================
-  async function checkApiHealth() {
-    const pill = document.getElementById("apiStatusPill");
-    const txt = document.getElementById("apiStatusText");
-    try {
-      const resp = await fetch(`${API_BASE}/api/v1/health`, { method: "GET" });
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      pill.className = "sp-status-pill sp-status-pill--online";
-      txt.textContent = t("apiOnline");
-      txt.setAttribute("data-sp-i18n", "apiOnline");
-    } catch (_) {
-      pill.className = "sp-status-pill sp-status-pill--offline";
-      txt.textContent = t("apiOffline");
-      txt.setAttribute("data-sp-i18n", "apiOffline");
-    }
-  }
-
   function showError(msg) {
     const el = document.getElementById("errorBanner");
     el.textContent = msg;
@@ -1157,7 +1135,6 @@
 
   // Initialize
   applyLanguage(currentLang);
-  checkApiHealth();
   if (window.SBLabAuth) {
     window.SBLabAuth.init({
       apiBase: API_BASE,
