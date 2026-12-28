@@ -106,7 +106,6 @@
       cue_car_slots: "Car Slots (Empty)",
       cue_parked_cars: "Parked Cars",
       cue_vector_map: "Map Footprint",
-      carsUnit: "cars",
     },
     fr: {
       navFounder: "Fondateur",
@@ -177,7 +176,6 @@
       cue_car_slots: "Places vides tracées",
       cue_parked_cars: "Voitures garées",
       cue_vector_map: "Emprise carte",
-      carsUnit: "voitures",
     },
   };
 
@@ -920,11 +918,7 @@
   }
 
   function cueLabel(p) {
-    const base = t(`cue_${p.detection_cue || "vector_map"}`);
-    if (p.detected_cars_count > 0) {
-      return `${base} (~${p.detected_cars_count} ${t("carsUnit")})`;
-    }
-    return base;
+    return t(`cue_${p.detection_cue || "vector_map"}`);
   }
 
   function styleParkingFeature(feature) {
@@ -1084,7 +1078,6 @@
           <span><strong>${yieldShort}</strong> (${p.peak_power_kwp} kWp)</span>
           <span>${formatArea(p.surface_brute_m2)}</span>
           <span>~${p.estimated_spaces} pl.</span>
-          ${p.detected_cars_count > 0 ? `<span>🚗 ~${p.detected_cars_count}</span>` : ""}
           <span>🌳 ${p.tree_canopy_pct}%</span>
           <span>☀ ${Math.round(p.shading_factor * 100)}%</span>
         </div>
@@ -1136,7 +1129,6 @@
       "parking_name",
       "detection_source",
       "detection_cue",
-      "detected_cars_count",
       "has_marked_slots",
       "regulatory_tier",
       "huwart_obligated",
