@@ -101,11 +101,6 @@
       estYield: "Est. Yield",
       peakPower: "Peak Power",
       slopeAz: "Slope / Canopy Az.",
-      visualCue: "Detected Cue",
-      cue_slots_and_cars: "Car Slots + Parked Cars",
-      cue_car_slots: "Car Slots (Empty)",
-      cue_parked_cars: "Parked Cars",
-      cue_vector_map: "Map Footprint",
     },
     fr: {
       navFounder: "Fondateur",
@@ -171,11 +166,6 @@
       estYield: "Prod. estimée",
       peakPower: "Puissance Crête",
       slopeAz: "Pente / Azimut PV",
-      visualCue: "Détection",
-      cue_slots_and_cars: "Places + Voitures garées",
-      cue_car_slots: "Places vides tracées",
-      cue_parked_cars: "Voitures garées",
-      cue_vector_map: "Emprise carte",
     },
   };
 
@@ -917,10 +907,6 @@
     return t(`tier_${tier || "voluntary"}`);
   }
 
-  function cueLabel(p) {
-    return t(`cue_${p.detection_cue || "vector_map"}`);
-  }
-
   function styleParkingFeature(feature) {
     const score = feature.properties.potential_score || 0;
     const isSel = feature.properties.parking_id === selectedParkingId;
@@ -960,7 +946,6 @@
           <div><span>${t("spaces")}</span><strong>~${p.estimated_spaces.toLocaleString()}</strong></div>
           <div><span>${t("treeCanopy")} / ${t("shading")}</span><strong>${p.tree_canopy_pct}% / ${Math.round(p.shading_factor * 100)}%</strong></div>
           <div><span>${t("slopeAz")}</span><strong>${p.ground_slope_deg}° / ${Math.round(p.canopy_azimuth_deg)}° ${compassLabel(p.canopy_azimuth_deg)}</strong></div>
-          <div style="grid-column: 1 / -1"><span>${t("visualCue")}</span><strong>${escapeHtml(cueLabel(p))}</strong></div>
         </div>
       </div>
     `;
@@ -1128,8 +1113,6 @@
       "source_id",
       "parking_name",
       "detection_source",
-      "detection_cue",
-      "has_marked_slots",
       "regulatory_tier",
       "huwart_obligated",
       "huwart_deadline",
