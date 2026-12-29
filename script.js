@@ -599,12 +599,13 @@
           ? `${(firstNameInput && firstNameInput.value.trim()) || ""} ${(lastNameInput && lastNameInput.value.trim()) || ""}`.trim()
           : (companyNameInput && companyNameInput.value.trim()) || "";
 
+      const hasFile = Boolean(fileInput && fileInput.files && fileInput.files.length);
       const formData = new FormData(contactForm);
       formData.set(
         "_subject",
         senderLabel ? `[Swinging Bottle] Contact from ${senderLabel}` : "[Swinging Bottle] New contact message"
       );
-      if (!fileInput || !fileInput.files || !fileInput.files.length) {
+      if (!hasFile) {
         formData.delete("attachment");
       }
 
@@ -613,14 +614,17 @@
         submitBtn.textContent = dict.contactSending;
       }
 
-      try {
-        const endpoint =
-          contactForm.getAttribute("action") || "https://formsubmit.co/ajax/4d57bf59d1d86a5f27f255273afc50f5";
-        const response = await fetch(endpoint, {
-          method: "POST",
-          body: formData,
-          headers: { Accept: "application/json" },
-        });
+      const endpoint =
+        contactForm.getAttribute("action") || "https://formsubmit.co/ajax/4d57bf59d1d86a5f27f255273afc50f5";
+      const messageEl = document.getElementById("message");
+      const canKeepAlive = !hasFile && (!messageEl || messageEl.value.length < 50000);
+
+      const requestPromise = fetch(endpoint, {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" },
+        ...(canKeepAlive ? { keepalive: true } : {}),
+      }).then(async (response) => {
         let data = null;
         try {
           data = await response.json();
@@ -631,6 +635,21 @@
         if (!ok) {
           throw new Error((data && data.message) || `HTTP ${response.status}`);
         }
+        return true;
+      });
+
+      // Keep the request running in the background without unhandled rejections if we release the UI early
+      requestPromise.catch(() => {});
+
+      const QUICK_RELEASE_MS = 1500;
+      let timerId = null;
+      const quickRelease = new Promise((resolve) => {
+        timerId = window.setTimeout(() => resolve("background"), QUICK_RELEASE_MS);
+      });
+
+      try {
+        await Promise.race([requestPromise, quickRelease]);
+        if (timerId !== null) window.clearTimeout(timerId);
 
         if (statusEl) {
           statusEl.textContent = dict.contactSent;
@@ -640,6 +659,7 @@
         setContactType("company");
         updateFileLabel();
       } catch {
+        if (timerId !== null) window.clearTimeout(timerId);
         if (statusEl) {
           statusEl.textContent = dict.contactError;
           statusEl.classList.add("is-error");
