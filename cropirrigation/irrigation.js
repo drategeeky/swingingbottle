@@ -47,6 +47,7 @@
     en: {
       navFounder: "Founder",
       navContact: "Contact",
+      navRequestDemo: "Request a demo",
       appTitle: "Crop Irrigation Advisor",
       appSubtitle:
         "Explore the map, select any agricultural parcel in France, confirm the crop type, and get a clear daily irrigation plan combining satellite imagery and local weather forecasts to save water and protect yields.",
@@ -148,6 +149,7 @@
     fr: {
       navFounder: "Fondateur",
       navContact: "Contact",
+      navRequestDemo: "Demander une démo",
       appTitle: "Conseil d'Irrigation Parcellaire",
       appSubtitle:
         "Explorez la carte, sélectionnez n'importe quelle parcelle agricole en France, confirmez la culture et obtenez un plan d'irrigation journalier combinant imagerie satellite et prévisions météo locales pour économiser l'eau et sécuriser vos rendements.",

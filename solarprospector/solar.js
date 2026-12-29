@@ -40,6 +40,7 @@
     en: {
       navFounder: "Founder",
       navContact: "Contact",
+      navRequestDemo: "Request a demo",
       appTitle: "Solar Prospector",
       appSubtitle:
         "Draw a zone anywhere in France to identify high-potential rooftops, estimate annual solar production, and prioritize your best commercial and residential prospects.",
@@ -92,6 +93,7 @@
     fr: {
       navFounder: "Fondateur",
       navContact: "Contact",
+      navRequestDemo: "Demander une démo",
       appTitle: "Solar Prospector",
       appSubtitle:
         "Tracez une zone partout en France pour identifier les toitures les plus prometteuses, estimer leur production solaire annuelle et prioriser vos meilleurs prospects commerciaux et résidentiels.",

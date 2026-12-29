@@ -35,6 +35,7 @@
     en: {
       navFounder: "Founder",
       navContact: "Contact",
+      navRequestDemo: "Request a demo",
       pageFounder: "Founder",
       pageContact: "Contact",
       pageRequestDemo: "Request Demo",
@@ -139,6 +140,7 @@
     fr: {
       navFounder: "Fondateur",
       navContact: "Contact",
+      navRequestDemo: "Demander une démo",
       pageFounder: "Fondateur",
       pageContact: "Contact",
       pageRequestDemo: "Demander une démo",
