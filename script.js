@@ -596,7 +596,7 @@
   }
 
   // =========================================================================
-  // Profile Section Switcher (founder.html)
+  // Profile Section Switcher (samy.html)
   // =========================================================================
   const profileButtons = document.querySelectorAll("[data-profile-tab]");
   const profilePanels = document.querySelectorAll("[data-profile-panel]");
