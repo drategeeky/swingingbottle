@@ -615,7 +615,7 @@
 
       try {
         const endpoint =
-          contactForm.getAttribute("action") || "https://formsubmit.co/ajax/samy@swingingbottle.com";
+          contactForm.getAttribute("action") || "https://formsubmit.co/ajax/4d57bf59d1d86a5f27f255273afc50f5";
         const response = await fetch(endpoint, {
           method: "POST",
           body: formData,
