@@ -86,7 +86,9 @@
       contactAttach: "Attach a file",
       contactFileEmpty: "Choose a file (optional)",
       contactSend: "Send",
+      contactSending: "Sending...",
       contactSent: "Thank you for your message, a member of the staff will reach out to you very soon.",
+      contactError: "Unable to send your message right now. Please try again or email samy@swingingbottle.com directly.",
       contactRequired: "Please fill out this field.",
       contactInvalidEmail: "Please enter a valid email address.",
       /* Founder profile page */
@@ -172,7 +174,9 @@
       contactAttach: "Joindre un fichier",
       contactFileEmpty: "Choisir un fichier (optionnel)",
       contactSend: "Envoyer",
+      contactSending: "Envoi en cours...",
       contactSent: "Merci pour votre message, un membre du staff vous contactera très bientôt.",
+      contactError: "Impossible d'envoyer votre message pour le moment. Veuillez réessayer ou écrire directement à samy@swingingbottle.com.",
       contactRequired: "Veuillez renseigner ce champ.",
       contactInvalidEmail: "Veuillez saisir une adresse email valide.",
       /* Founder profile page */
@@ -473,6 +477,7 @@
     const fileNameEl = document.getElementById("fileName");
     const fileClearBtn = document.getElementById("fileClear");
     const statusEl = document.getElementById("contactStatus");
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
     const validatableFields = Array.from(contactForm.querySelectorAll("input, textarea, select"));
 
     function clearFieldErrors() {
@@ -565,13 +570,13 @@
       });
     }
 
-    contactForm.addEventListener("submit", (e) => {
+    contactForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       const lang = document.documentElement.lang === "fr" ? "fr" : "en";
       const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
 
       for (const field of validatableFields) {
-        if (field.disabled || field.type === "hidden" || field.type === "file") continue;
+        if (field.disabled || field.type === "hidden" || field.type === "file" || field.name === "_honey") continue;
         const val = (field.value || "").trim();
         if (field.required && !val) {
           showFieldError(field, dict.contactRequired);
@@ -585,11 +590,67 @@
 
       clearFieldErrors();
       if (statusEl) {
-        statusEl.textContent = dict.contactSent;
+        statusEl.textContent = "";
+        statusEl.classList.remove("is-error");
       }
-      contactForm.reset();
-      setContactType("company");
-      updateFileLabel();
+
+      const senderLabel =
+        typeInput && typeInput.value === "person"
+          ? `${(firstNameInput && firstNameInput.value.trim()) || ""} ${(lastNameInput && lastNameInput.value.trim()) || ""}`.trim()
+          : (companyNameInput && companyNameInput.value.trim()) || "";
+
+      const formData = new FormData(contactForm);
+      formData.set(
+        "_subject",
+        senderLabel ? `[Swinging Bottle] Contact from ${senderLabel}` : "[Swinging Bottle] New contact message"
+      );
+      if (!fileInput || !fileInput.files || !fileInput.files.length) {
+        formData.delete("attachment");
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = dict.contactSending;
+      }
+
+      try {
+        const endpoint =
+          contactForm.getAttribute("action") || "https://formsubmit.co/ajax/samy@swingingbottle.com";
+        const response = await fetch(endpoint, {
+          method: "POST",
+          body: formData,
+          headers: { Accept: "application/json" },
+        });
+        let data = null;
+        try {
+          data = await response.json();
+        } catch {
+          data = null;
+        }
+        const ok = response.ok && (!data || data.success === true || data.success === "true");
+        if (!ok) {
+          throw new Error((data && data.message) || `HTTP ${response.status}`);
+        }
+
+        if (statusEl) {
+          statusEl.textContent = dict.contactSent;
+          statusEl.classList.remove("is-error");
+        }
+        contactForm.reset();
+        setContactType("company");
+        updateFileLabel();
+      } catch {
+        if (statusEl) {
+          statusEl.textContent = dict.contactError;
+          statusEl.classList.add("is-error");
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          const activeLang = document.documentElement.lang === "fr" ? "fr" : "en";
+          submitBtn.textContent = (TRANSLATIONS[activeLang] || TRANSLATIONS.en).contactSend;
+        }
+      }
     });
 
     setContactType("company");

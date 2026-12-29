@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body data-title-key="pageContact">
   <header class="site-header">
@@ -67,8 +67,12 @@
       </section>
 
       <div class="contact-card">
-        <form class="contact-form" id="contactForm" enctype="multipart/form-data" novalidate>
+        <form class="contact-form" id="contactForm" action="https://formsubmit.co/ajax/samy@swingingbottle.com" method="POST" enctype="multipart/form-data" novalidate>
           <input type="hidden" id="contactType" name="type" value="company" />
+          <input type="hidden" id="contactSubject" name="_subject" value="[Swinging Bottle] New contact message" />
+          <input type="hidden" name="_captcha" value="false" />
+          <input type="hidden" name="_template" value="table" />
+          <input type="text" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
 
           <div class="contact-field contact-field--center">
             <span class="contact-label" data-i18n="contactTypeLabel">You are</span>
@@ -185,6 +189,6 @@
     <p>&copy; <span id="year">2026</span> Swinging Bottle. <span data-i18n="rights">All rights reserved.</span></p>
   </footer>
 
-  <script src="script.js?v=80"></script>
+  <script src="script.js?v=86"></script>
 </body>
 </html>
