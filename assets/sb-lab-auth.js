@@ -22,6 +22,8 @@
       pwPlaceholder: "Enter your password",
       submit: "Sign in",
       signingIn: "Verifying…",
+      orDivider: "or",
+      requestDemo: "Request demo",
       invalidCreds: "Invalid ID or password for this project. Please try again.",
       sessionExpired: "Your session expired. Please sign in again.",
       networkError: "Unable to reach the authentication server. Please try again.",
@@ -41,6 +43,8 @@
       pwPlaceholder: "Votre mot de passe",
       submit: "Se connecter",
       signingIn: "Vérification…",
+      orDivider: "ou",
+      requestDemo: "Demander une démo",
       invalidCreds: "Identifiant ou mot de passe incorrect pour ce projet.",
       sessionExpired: "Votre session a expiré. Veuillez vous reconnecter.",
       networkError: "Impossible de joindre le serveur d'authentification.",
@@ -177,6 +181,24 @@
     });
   }
 
+  function getPrototypeSlug() {
+    const normalized = String(configuredProjectName || "").toLowerCase();
+    if (normalized.includes("solar")) return "solar-prospector";
+    if (normalized.includes("parking")) return "parking-prospector";
+    if (normalized.includes("irrigation") || normalized.includes("crop")) return "crop-irrigation";
+    return "";
+  }
+
+  function getRequestDemoUrl() {
+    const slug = getPrototypeSlug();
+    const base = window.location.protocol === "file:" ? "../request-demo.html" : "/request-demo";
+    return slug ? `${base}?prototype=${encodeURIComponent(slug)}` : base;
+  }
+
+  function getBackToLabUrl() {
+    return window.location.protocol === "file:" ? "../lab.html" : "/lab";
+  }
+
   function updateModalTranslations() {
     if (!domRefs) return;
     domRefs.eyebrow.textContent = t("eyebrow");
@@ -189,7 +211,11 @@
     if (!domRefs.submitBtn.disabled) {
       domRefs.submitBtn.textContent = t("submit");
     }
+    if (domRefs.orLabel) domRefs.orLabel.textContent = t("orDivider");
+    if (domRefs.requestDemoLabel) domRefs.requestDemoLabel.textContent = t("requestDemo");
+    if (domRefs.requestDemoBtn) domRefs.requestDemoBtn.setAttribute("href", getRequestDemoUrl());
     domRefs.backLink.textContent = t("backToLab");
+    domRefs.backLink.setAttribute("href", getBackToLabUrl());
     domRefs.scopeNote.textContent = t("scopeNote");
     domRefs.eyeBtn.setAttribute("aria-label", t("togglePw"));
     if (domRefs.logoutBtn) domRefs.logoutBtn.textContent = t("signOut");
@@ -316,6 +342,17 @@
           <div class="sbl-auth-error" id="sblAuthError" role="alert" hidden></div>
 
           <button type="button" class="sbl-auth-submit" id="sblAuthSubmit"></button>
+
+          <div class="sbl-auth-divider" aria-hidden="true">
+            <span id="sblAuthOr"></span>
+          </div>
+
+          <a class="sbl-auth-demo-btn" id="sblAuthRequestDemo" href="/request-demo">
+            <span id="sblAuthRequestDemoLabel"></span>
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3.5 8h9M8.5 4l4 4-4 4" />
+            </svg>
+          </a>
         </div>
 
         <div class="sbl-auth-footer">
@@ -368,6 +405,9 @@
       eyeBtn: backdrop.querySelector("#sblAuthEye"),
       errorBox: backdrop.querySelector("#sblAuthError"),
       submitBtn: backdrop.querySelector("#sblAuthSubmit"),
+      orLabel: backdrop.querySelector("#sblAuthOr"),
+      requestDemoBtn: backdrop.querySelector("#sblAuthRequestDemo"),
+      requestDemoLabel: backdrop.querySelector("#sblAuthRequestDemoLabel"),
       backLink: backdrop.querySelector("#sblAuthBack"),
       scopeNote: backdrop.querySelector("#sblAuthScopeNote"),
       userChip,

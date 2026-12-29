@@ -721,6 +721,23 @@ body {
   max-width: 28ch;
 }
 
+.contact-confirmation__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #333132;
+  text-decoration: none;
+  border-bottom: 2px solid #ebb41c;
+  padding-bottom: 2px;
+  transition: color 0.2s ease;
+}
+
+.contact-confirmation__back:hover {
+  color: #ebb41c;
+}
+
 .contact-field {
   position: relative;
   display: flex;
@@ -816,6 +833,26 @@ body {
   resize: vertical;
   min-height: 132px;
   line-height: 1.5;
+}
+
+.contact-select {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 42px;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M4 6l4 4 4-4' stroke='%23333132' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px 16px;
+}
+
+.contact-select.is-empty {
+  color: rgba(51, 49, 50, 0.45);
+}
+
+.contact-select option {
+  color: #333132;
+  background-color: #ffffff;
 }
 
 .contact-file {

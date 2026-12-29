@@ -7,9 +7,9 @@
       if (href === "/") {
         link.setAttribute("href", "index.html");
       } else {
-        const match = href.match(/^\/([a-z0-9-]+)(#.*)?$/i);
+        const match = href.match(/^\/([a-z0-9-]+)(\?[^#]*)?(#.*)?$/i);
         if (match) {
-          link.setAttribute("href", `${match[1]}.html${match[2] || ""}`);
+          link.setAttribute("href", `${match[1]}.html${match[2] || ""}${match[3] || ""}`);
         }
       }
     });
@@ -37,6 +37,7 @@
       navContact: "Contact",
       pageFounder: "Founder",
       pageContact: "Contact",
+      pageRequestDemo: "Request Demo",
       labText: "Turning applied AI research into software prototypes for actors of the ecological transition.",
       factoryText: "Developing and commercializing AI-based products for actors of the ecological transition.",
       knowMore: "Know more",
@@ -59,9 +60,9 @@
       demoDesktopOnlyTitle: "Available on desktop only",
       demoDesktopOnlyDesc: "This interactive demo is available only on the desktop version of the website.",
       /* Factory page */
-      factoryHeading: "Commercialized Products",
+      factoryHeading: "Products",
       factoryLead: "SB Factory is Swinging Bottle's productization and commercialization division. We turn validated AI prototypes into commercialized, AI-based products for actors of the ecological transition — reliable, scalable, and ready for market.",
-      factoryEmptyLead: `No commercialized products yet. <a href="/contact">Contact us</a> to learn more about our upcoming AI-based products.`,
+      factoryEmptyLead: `No products yet. <a href="/contact">Contact us</a> to learn more about our upcoming AI-based products.`,
       facU2Title: "Health Insurance Cost Prediction",
       facU2Desc: "Predictive modeling pipeline integrated into health insurer underwriting and pricing workflows to forecast individual medical costs and support accurate, transparent risk assessment.",
       factoryCtaPrompt: "Interested in our commercialized AI-based products?",
@@ -91,6 +92,19 @@
       contactError: "Unable to send your message right now. Please try again or email samy@swingingbottle.com directly.",
       contactRequired: "Please fill out this field.",
       contactInvalidEmail: "Please enter a valid email address.",
+      /* Request Demo page */
+      demoRequestHeading: "Request a Demo",
+      demoRequestLead: "Select the prototype you would like to explore and share your details — our team will reach out quickly with your access credentials.",
+      demoPrototypeLabel: "Prototype",
+      demoPrototypePlaceholder: "Select a prototype",
+      demoProtoSolar: "Solar Prospector — AI-assisted rooftop prospecting for solar installations",
+      demoProtoParking: "Parking Prospector — AI-assisted car park prospecting for solar canopies (Loi Huwart)",
+      demoProtoIrrigation: "Crop Irrigation Advisor — Smart irrigation advisory for agricultural parcels",
+      demoFullNameLabel: "Full name",
+      demoFullNamePlaceholder: "Your full name",
+      demoSubmit: "Request demo",
+      demoSent: "Thank you for your demo request, a member of our team will reach out to you very soon with your access details.",
+      backToLab: "Back to SB Lab",
       /* Founder profile page */
       samyTabAbout: "About",
       samyTabPublications: "Publications",
@@ -127,6 +141,7 @@
       navContact: "Contact",
       pageFounder: "Fondateur",
       pageContact: "Contact",
+      pageRequestDemo: "Demander une démo",
       labText: "Nous transformons la recherche appliquée en IA en prototypes logiciels pour les acteurs de la transition écologique.",
       factoryText: "Nous développons et commercialisons des produits basés sur l'IA pour les acteurs de la transition écologique.",
       knowMore: "En savoir plus",
@@ -147,9 +162,9 @@
       demoSoon: "Démo bientôt disponible",
       tryDemo: "Essayer la démo",
       /* Factory page */
-      factoryHeading: "Produits commercialisés",
+      factoryHeading: "Produits",
       factoryLead: "SB Factory est le pôle d'industrialisation et de commercialisation de Swinging Bottle. Nous transformons nos prototypes IA validés en produits basés sur l'IA commercialisés pour les acteurs de la transition écologique — fiables, évolutifs et prêts pour le marché.",
-      factoryEmptyLead: `Aucun produit commercialisé pour le moment. <a href="/contact">Contactez-nous</a> pour en savoir plus sur nos prochains produits basés sur l'IA.`,
+      factoryEmptyLead: `Aucun produit pour le moment. <a href="/contact">Contactez-nous</a> pour en savoir plus sur nos prochains produits basés sur l'IA.`,
       facU2Title: "Prédiction des coûts d'assurance santé",
       facU2Desc: "Pipeline de modélisation prédictive intégré aux workflows de souscription et de tarification des assureurs santé pour estimer les dépenses médicales individuelles et soutenir une évaluation précise et transparente des risques.",
       factoryCtaPrompt: "Intéressé par nos produits basés sur l'IA commercialisés ?",
@@ -179,6 +194,18 @@
       contactError: "Impossible d'envoyer votre message pour le moment. Veuillez réessayer ou écrire directement à samy@swingingbottle.com.",
       contactRequired: "Veuillez renseigner ce champ.",
       contactInvalidEmail: "Veuillez saisir une adresse email valide.",
+      /* Request Demo page */
+      demoRequestHeading: "Demander une démo",
+      demoRequestLead: "Sélectionnez le prototype que vous souhaitez découvrir et laissez vos coordonnées — notre équipe vous contactera rapidement avec vos accès.",
+      demoPrototypeLabel: "Prototype",
+      demoPrototypePlaceholder: "Sélectionnez un prototype",
+      demoProtoSolar: "Solar Prospector — Prospection de toitures photovoltaïques assistée par IA",
+      demoProtoParking: "Parking Prospector — Prospection de parkings pour ombrières photovoltaïques (Loi Huwart)",
+      demoProtoIrrigation: "Crop Irrigation Advisor — Conseil d'irrigation intelligent pour les parcelles agricoles",
+      demoFullNameLabel: "Nom complet",
+      demoFullNamePlaceholder: "Votre nom et prénom",
+      demoSubmit: "Demander une démo",
+      demoSent: "Merci pour votre demande de démo, un membre de notre équipe vous contactera très bientôt avec vos identifiants d'accès.",
       /* Founder profile page */
       samyTabAbout: "À propos",
       samyTabPublications: "Publications",
@@ -682,6 +709,184 @@
     });
 
     setContactType("company");
+  }
+
+  // =========================================================================
+  // Request Demo Form Interactions (request-demo.html only)
+  // =========================================================================
+  const demoRequestForm = document.getElementById("demoRequestForm");
+  if (demoRequestForm) {
+    const prototypeSelect = document.getElementById("demoPrototype");
+    const fullNameInput = document.getElementById("demoName");
+    const companyInput = document.getElementById("demoCompany");
+    const statusEl = document.getElementById("demoStatus");
+    const confirmationEl = document.getElementById("demoConfirmation");
+    const confirmationMessageEl = document.getElementById("demoConfirmationMessage");
+    const submitBtn = demoRequestForm.querySelector('button[type="submit"]');
+    const validatableFields = Array.from(demoRequestForm.querySelectorAll("input, textarea, select"));
+
+    function syncSelectEmptyState() {
+      if (!prototypeSelect) return;
+      prototypeSelect.classList.toggle("is-empty", !prototypeSelect.value);
+    }
+
+    function clearDemoFieldErrors() {
+      demoRequestForm.querySelectorAll(".contact-tooltip").forEach((tip) => tip.remove());
+      validatableFields.forEach((f) => f.classList.remove("is-invalid"));
+    }
+
+    function showDemoFieldError(field, message) {
+      clearDemoFieldErrors();
+      field.classList.add("is-invalid");
+      const container = field.closest(".contact-field");
+      if (container) {
+        const tip = document.createElement("div");
+        tip.className = "contact-tooltip";
+        tip.setAttribute("role", "alert");
+        tip.innerHTML = `<span class="contact-tooltip__icon" aria-hidden="true">!</span><span></span>`;
+        tip.lastElementChild.textContent = message;
+        container.appendChild(tip);
+      }
+      field.focus();
+    }
+
+    // Pre-select prototype if passed via ?prototype=<slug>
+    if (prototypeSelect) {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const protoParam = (params.get("prototype") || "").trim().toLowerCase();
+        if (protoParam) {
+          const matchingOption = Array.from(prototypeSelect.options).find(
+            (opt) =>
+              (opt.getAttribute("data-slug") || "").toLowerCase() === protoParam ||
+              opt.value.toLowerCase() === protoParam
+          );
+          if (matchingOption) {
+            prototypeSelect.value = matchingOption.value;
+          }
+        }
+      } catch {
+        // Ignore URL parsing issues
+      }
+      syncSelectEmptyState();
+      prototypeSelect.addEventListener("change", () => {
+        syncSelectEmptyState();
+        if (prototypeSelect.classList.contains("is-invalid")) {
+          clearDemoFieldErrors();
+        }
+      });
+    }
+
+    validatableFields.forEach((field) => {
+      field.addEventListener("input", () => {
+        if (field.classList.contains("is-invalid")) {
+          clearDemoFieldErrors();
+        }
+      });
+    });
+
+    demoRequestForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const lang = document.documentElement.lang === "fr" ? "fr" : "en";
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+
+      for (const field of validatableFields) {
+        if (field.disabled || field.type === "hidden" || field.name === "_honey") continue;
+        const val = (field.value || "").trim();
+        if (field.required && !val) {
+          showDemoFieldError(field, dict.contactRequired);
+          return;
+        }
+        if (field.type === "email" && val && !field.checkValidity()) {
+          showDemoFieldError(field, dict.contactInvalidEmail);
+          return;
+        }
+      }
+
+      clearDemoFieldErrors();
+      if (statusEl) {
+        statusEl.textContent = "";
+        statusEl.classList.remove("is-error");
+      }
+
+      const selectedProto = (prototypeSelect && prototypeSelect.value.trim()) || "SB Lab Prototype";
+      const companyLabel = (companyInput && companyInput.value.trim()) || "";
+      const personLabel = (fullNameInput && fullNameInput.value.trim()) || "";
+      const requester = companyLabel || personLabel;
+
+      const formData = new FormData(demoRequestForm);
+      formData.set(
+        "_subject",
+        requester
+          ? `[Swinging Bottle] Demo request — ${selectedProto} (${requester})`
+          : `[Swinging Bottle] Demo request — ${selectedProto}`
+      );
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = dict.contactSending;
+      }
+
+      const endpoint =
+        demoRequestForm.getAttribute("action") || "https://formsubmit.co/ajax/4d57bf59d1d86a5f27f255273afc50f5";
+
+      const requestPromise = fetch(endpoint, {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" },
+        keepalive: true,
+      }).then(async (response) => {
+        let data = null;
+        try {
+          data = await response.json();
+        } catch {
+          data = null;
+        }
+        const ok = response.ok && (!data || data.success === true || data.success === "true");
+        if (!ok) {
+          throw new Error((data && data.message) || `HTTP ${response.status}`);
+        }
+        return true;
+      });
+
+      requestPromise.catch(() => {});
+
+      const QUICK_RELEASE_MS = 1500;
+      let timerId = null;
+      const quickRelease = new Promise((resolve) => {
+        timerId = window.setTimeout(() => resolve("background"), QUICK_RELEASE_MS);
+      });
+
+      try {
+        await Promise.race([requestPromise, quickRelease]);
+        if (timerId !== null) window.clearTimeout(timerId);
+
+        if (confirmationEl) {
+          if (confirmationMessageEl) {
+            confirmationMessageEl.textContent = dict.demoSent;
+          }
+          demoRequestForm.classList.add("is-hidden");
+          confirmationEl.classList.remove("is-hidden");
+        } else if (statusEl) {
+          statusEl.textContent = dict.demoSent;
+          statusEl.classList.remove("is-error");
+        }
+        demoRequestForm.reset();
+        syncSelectEmptyState();
+      } catch {
+        if (timerId !== null) window.clearTimeout(timerId);
+        if (statusEl) {
+          statusEl.textContent = dict.contactError;
+          statusEl.classList.add("is-error");
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          const activeLang = document.documentElement.lang === "fr" ? "fr" : "en";
+          submitBtn.textContent = (TRANSLATIONS[activeLang] || TRANSLATIONS.en).demoSubmit;
+        }
+      }
+    });
   }
 
   // =========================================================================
