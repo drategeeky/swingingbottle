@@ -477,6 +477,8 @@
     const fileNameEl = document.getElementById("fileName");
     const fileClearBtn = document.getElementById("fileClear");
     const statusEl = document.getElementById("contactStatus");
+    const confirmationEl = document.getElementById("contactConfirmation");
+    const confirmationMessageEl = document.getElementById("contactConfirmationMessage");
     const submitBtn = contactForm.querySelector('button[type="submit"]');
     const validatableFields = Array.from(contactForm.querySelectorAll("input, textarea, select"));
 
@@ -651,7 +653,13 @@
         await Promise.race([requestPromise, quickRelease]);
         if (timerId !== null) window.clearTimeout(timerId);
 
-        if (statusEl) {
+        if (confirmationEl) {
+          if (confirmationMessageEl) {
+            confirmationMessageEl.textContent = dict.contactSent;
+          }
+          contactForm.classList.add("is-hidden");
+          confirmationEl.classList.remove("is-hidden");
+        } else if (statusEl) {
           statusEl.textContent = dict.contactSent;
           statusEl.classList.remove("is-error");
         }

@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=4" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body data-title-key="pageContact">
   <header class="site-header">
@@ -181,6 +181,17 @@
             <p class="contact-status" id="contactStatus" role="status" aria-live="polite"></p>
           </div>
         </form>
+
+        <div class="contact-confirmation is-hidden" id="contactConfirmation" role="status" aria-live="polite">
+          <div class="contact-confirmation__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 6L9 17L4 12" />
+            </svg>
+          </div>
+          <p class="contact-confirmation__message" id="contactConfirmationMessage" data-i18n="contactSent">
+            Thank you for your message, a member of the staff will reach out to you very soon.
+          </p>
+        </div>
       </div>
     </div>
   </main>
@@ -189,6 +200,6 @@
     <p>&copy; <span id="year">2026</span> Swinging Bottle. <span data-i18n="rights">All rights reserved.</span></p>
   </footer>
 
-  <script src="script.js?v=88"></script>
+  <script src="script.js?v=89"></script>
 </body>
 </html>
