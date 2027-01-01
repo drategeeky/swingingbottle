@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#ffffff" />
-  <title>Swinging Bottle Lab — Parking Prospector (Loi Huwart)</title>
-  <meta name="description" content="Detect outdoor car parks across France, identify Loi Huwart solar canopy obligations, and score photovoltaic yield for commercial prospecting." />
+  <title>Swinging Bottle Lab — Parking Prospector (Loi APER)</title>
+  <meta name="description" content="Detect outdoor car parks across France, identify Loi APER solar canopy obligations, and score photovoltaic yield for commercial prospecting." />
   <link rel="icon" type="image/png" href="../assets/favicon.png?v=2" />
   <link rel="apple-touch-icon" href="../assets/favicon.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -81,7 +81,7 @@
             </div>
           </div>
           <p class="sp-subtitle" data-sp-i18n="appSubtitle">
-            Draw a zone anywhere in France to detect outdoor car parks, identify sites subject to Loi Huwart solar canopy obligations (≥ 1,500 m²), and score their solar production potential.
+            Draw a zone anywhere in France to detect outdoor car parks, identify sites subject to Loi APER solar canopy obligations (≥ 1,500 m²), and score their solar production potential.
           </p>
         </section>
 
@@ -141,7 +141,7 @@
 
           <!-- Advanced Settings -->
           <details class="sp-details">
-            <summary data-sp-i18n="advancedOptions">Solar Canopy &amp; Loi Huwart Parameters</summary>
+            <summary data-sp-i18n="advancedOptions">Solar Canopy &amp; Loi APER Parameters</summary>
             <div class="sp-options-grid">
               <div class="sp-field">
                 <label for="efficiencyInput" data-sp-i18n="optEfficiency">Panel efficiency (η)</label>
@@ -174,7 +174,7 @@
             </div>
             <div class="sp-coverage-presets">
               <button type="button" class="sp-mini-btn" data-coverage-preset="50" data-sp-i18n="covAper50">50% Full Solar</button>
-              <button type="button" class="sp-mini-btn" data-coverage-preset="17.5" data-sp-i18n="covHuwart175">17.5% Huwart Min PV</button>
+              <button type="button" class="sp-mini-btn" data-coverage-preset="17.5" data-sp-i18n="covHuwart175">17.5% APER Min PV</button>
             </div>
           </details>
 
@@ -225,7 +225,7 @@
             <div class="sp-kpi">
               <span class="sp-kpi__label" data-sp-i18n="kpiParkings">Car Parks</span>
               <strong class="sp-kpi__value" id="kpiParkings">—</strong>
-              <span class="sp-kpi__sub" id="kpiHuwartCount">— Loi Huwart</span>
+              <span class="sp-kpi__sub" id="kpiHuwartCount">— Loi APER</span>
             </div>
             <div class="sp-kpi">
               <span class="sp-kpi__label" data-sp-i18n="kpiCo2">CO₂ Avoided</span>
@@ -237,9 +237,9 @@
           <div class="sp-meta-strip" id="metaStrip"></div>
 
           <!-- Regulatory Tier Filter -->
-          <div class="sp-tier-filters" role="group" aria-label="Loi Huwart regulatory filter">
+          <div class="sp-tier-filters" role="group" aria-label="Loi APER regulatory filter">
             <button type="button" class="sp-chip is-active" data-tier-filter="all" data-sp-i18n="filterAll">All</button>
-            <button type="button" class="sp-chip" data-tier-filter="obligated" data-sp-i18n="filterHuwart">Loi Huwart (≥1 500 m²)</button>
+            <button type="button" class="sp-chip" data-tier-filter="obligated" data-sp-i18n="filterHuwart">Loi APER (≥1 500 m²)</button>
             <button type="button" class="sp-chip" data-tier-filter="huwart_2026" data-sp-i18n="filter2026">2026 (≥10 000 m²)</button>
           </div>
 

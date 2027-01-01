@@ -9,7 +9,7 @@
   const MAX_ZONE_AREA_M2 = 1_000_000;
   const MIN_ZONE_AREA_M2 = 100;
 
-  // Puy-de-Dôme (63) communes near Clermont-Ferrand with verified Loi Huwart car parks (1-click full commune selection)
+  // Puy-de-Dôme (63) communes near Clermont-Ferrand with verified Loi APER car parks (1-click full commune selection)
   const PRESETS = {
     // Ménétrol (63) — full commune (917.9 ha)
     menetrol: {
@@ -43,7 +43,7 @@
       navRequestDemo: "Request a demo",
       appTitle: "Parking Prospector",
       appSubtitle:
-        "Draw a zone anywhere in France to detect outdoor car parks, identify sites subject to Loi Huwart solar canopy obligations (≥ 1,500 m²), and score their solar production potential.",
+        "Draw a zone anywhere in France to detect outdoor car parks, identify sites subject to Loi APER solar canopy obligations (≥ 1,500 m²), and score their solar production potential.",
       searchLabel: "Search a French address, retail park or city",
       searchPlaceholder: "e.g. Clermont-Ferrand, Aubière, Aulnat…",
       quickZones: "Quick demo zones:",
@@ -53,13 +53,13 @@
       cancelDraw: "Cancel (Esc)",
       selectHint: "Click to place points; click the 1st point to close loop",
       closeLoopHint: "Click the highlighted 1st point to finish polygon",
-      advancedOptions: "Solar Canopy & Loi Huwart Parameters",
+      advancedOptions: "Solar Canopy & Loi APER Parameters",
       optEfficiency: "Panel efficiency (η)",
       optMinArea: "Min parking area",
       optCoverage: "Canopy coverage",
       optTilt: "Canopy tilt",
       covAper50: "50% Full Solar",
-      covHuwart175: "17.5% Huwart Min PV",
+      covHuwart175: "17.5% APER Min PV",
       analyzeBtn: "Detect Car Parks & Score Potential",
       analyzingBtn: "Analyzing…",
       resultsHeading: "2. Car Park Prospection Results",
@@ -68,7 +68,7 @@
       kpiParkings: "Car Parks",
       kpiCo2: "CO₂ Avoided",
       filterAll: "All",
-      filterHuwart: "Loi Huwart (≥1,500 m²)",
+      filterHuwart: "Loi APER (≥1,500 m²)",
       filter2026: "2026 (≥10,000 m²)",
       filterMinScore: "Min score:",
       mapOrtho: "Satellite",
@@ -81,21 +81,21 @@
       stageAcquisition: "Loading site imagery",
       stageGeometry3d: "3D shading analysis",
       stageSegmentation: "Detecting car parks & trees",
-      stageScoring: "Scoring solar yield & Loi Huwart",
+      stageScoring: "Scoring solar yield & Loi APER",
       stageCompleted: "Completed",
       noParkings: "No car parks match the current filter.",
       zoneTooLarge:
         "Selected zone is too large ({area}). Please choose a smaller selection zone (max 1 km² / 100 ha) for a quicker response.",
       zoneTooSmall: "Zone is too small (minimum 100 m²).",
       outdoorParking: "Outdoor Car Park",
-      tier_huwart_2026: "Loi Huwart · 2026 (≥1 ha)",
-      tier_huwart_2028: "Loi Huwart · 2028 (≥1,500 m²)",
+      tier_huwart_2026: "Loi APER · 2026 (≥1 ha)",
+      tier_huwart_2028: "Loi APER · 2028 (≥1,500 m²)",
       tier_exempt_trees: "Tree Exempt (≥50%)",
       tier_voluntary: "Below 1,500 m²",
       grossArea: "Gross Area",
       netArea: "Net Usable",
       canopyArea: "Canopy PV",
-      huwartMin: "Huwart Min (17.5%)",
+      huwartMin: "APER Min (17.5%)",
       treeCanopy: "Tree Canopy",
       spaces: "Est. Spaces",
       shading: "Unshaded (+3m)",
@@ -109,7 +109,7 @@
       navRequestDemo: "Demander une démo",
       appTitle: "Parking Prospector",
       appSubtitle:
-        "Tracez une zone partout en France pour détecter les parkings extérieurs, identifier les sites soumis aux obligations d'ombrières de la loi Huwart (≥ 1 500 m²) et évaluer leur potentiel de production solaire.",
+        "Tracez une zone partout en France pour détecter les parkings extérieurs, identifier les sites soumis aux obligations d'ombrières de la loi APER (≥ 1 500 m²) et évaluer leur potentiel de production solaire.",
       searchLabel: "Rechercher une adresse, zone commerciale ou ville",
       searchPlaceholder: "ex. Clermont-Ferrand, Aubière, Aulnat…",
       quickZones: "Zones de démo rapides :",
@@ -119,13 +119,13 @@
       cancelDraw: "Annuler (Échap)",
       selectHint: "Cliquez pour placer les points ; cliquez sur le 1er point pour fermer",
       closeLoopHint: "Cliquez sur le 1er point pour terminer le polygone",
-      advancedOptions: "Paramètres Ombrières & Loi Huwart",
+      advancedOptions: "Paramètres Ombrières & Loi APER",
       optEfficiency: "Rendement panneau (η)",
       optMinArea: "Surface parking min.",
       optCoverage: "Taux de couverture",
       optTilt: "Inclinaison ombrière",
       covAper50: "50 % Tout Solaire",
-      covHuwart175: "17,5 % Min. PV Huwart",
+      covHuwart175: "17,5 % Min. PV APER",
       analyzeBtn: "Détecter les Parkings & Scorer",
       analyzingBtn: "Analyse en cours…",
       resultsHeading: "2. Résultats de Prospection Parkings",
@@ -134,7 +134,7 @@
       kpiParkings: "Parkings Détectés",
       kpiCo2: "CO₂ Évité",
       filterAll: "Tous",
-      filterHuwart: "Loi Huwart (≥ 1 500 m²)",
+      filterHuwart: "Loi APER (≥ 1 500 m²)",
       filter2026: "2026 (≥ 10 000 m²)",
       filterMinScore: "Score min. :",
       mapOrtho: "Satellite",
@@ -147,21 +147,21 @@
       stageAcquisition: "Chargement imagerie du site",
       stageGeometry3d: "Analyse 3D & ombrage",
       stageSegmentation: "Détection parkings & arbres",
-      stageScoring: "Scoring solaire & Loi Huwart",
+      stageScoring: "Scoring solaire & Loi APER",
       stageCompleted: "Terminé",
       noParkings: "Aucun parking ne correspond aux filtres sélectionnés.",
       zoneTooLarge:
         "La zone sélectionnée est trop grande ({area}). Veuillez choisir une zone de sélection plus petite (max 1 km² / 100 ha) pour une réponse plus rapide.",
       zoneTooSmall: "La zone est trop petite (minimum 100 m²).",
       outdoorParking: "Parking Extérieur",
-      tier_huwart_2026: "Loi Huwart · 2026 (≥ 1 ha)",
-      tier_huwart_2028: "Loi Huwart · 2028 (≥ 1 500 m²)",
+      tier_huwart_2026: "Loi APER · 2026 (≥ 1 ha)",
+      tier_huwart_2028: "Loi APER · 2028 (≥ 1 500 m²)",
       tier_exempt_trees: "Exonéré Arbres (≥ 50 %)",
       tier_voluntary: "Hors seuil (< 1 500 m²)",
       grossArea: "Surface Brute",
       netArea: "Surface Utile",
       canopyArea: "Ombrières PV",
-      huwartMin: "Min. Huwart (17,5 %)",
+      huwartMin: "Min. APER (17,5 %)",
       treeCanopy: "Canopée Arbres",
       spaces: "Places est.",
       shading: "Ensoleillement (+3m)",
@@ -994,7 +994,7 @@
     document.getElementById("kpiCanopyArea").textContent = formatArea(s.total_canopy_area_m2);
     document.getElementById("kpiGrossArea").textContent = `${formatArea(s.total_surface_brute_m2)} gross`;
     document.getElementById("kpiParkings").textContent = String(s.parkings_detected);
-    document.getElementById("kpiHuwartCount").textContent = `${s.huwart_obligated_count} Loi Huwart`;
+    document.getElementById("kpiHuwartCount").textContent = `${s.huwart_obligated_count} Loi APER`;
     document.getElementById("kpiCo2").textContent = `${(
       s.total_co2_avoided_kg_year / 1000
     ).toFixed(1)} t/yr`;
@@ -1137,7 +1137,7 @@
       "co2_avoided_kg_year",
     ];
     const rows = [
-      cols.join(","),
+      cols.map((c) => c.replace(/^huwart_/, "aper_")).join(","),
       ...lastResult.features.map((f) =>
         cols
           .map((c) => {
