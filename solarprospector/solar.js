@@ -2,7 +2,7 @@
   // =========================================================================
   // Configuration
   // =========================================================================
-  const DEFAULT_API_BASE = "https://dratesammy--solar-prospector-api.us-east.modal.run";
+  const DEFAULT_API_BASE = "https://solar-prospector-api.onrender.com";
   const urlParams = new URLSearchParams(window.location.search);
   const API_BASE = (urlParams.get("api") || DEFAULT_API_BASE).replace(/\/+$/, "");
 
