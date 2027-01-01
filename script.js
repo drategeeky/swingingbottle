@@ -59,12 +59,12 @@
       demoDesktopOnlyTitle: "Available on desktop only",
       demoDesktopOnlyDesc: "This interactive demo is available only on the desktop version of the website.",
       /* Factory page */
-      factoryHeading: "Products",
-      factoryLead: "SB Factory is Swinging Bottle's productization and commercialization division. We turn validated AI prototypes into commercialized, AI-based products for actors of the ecological transition — reliable, scalable, and ready for market.",
-      factoryEmptyLead: `No products yet. <a href="/contact">Contact us</a> to learn more about our upcoming AI-based products.`,
+      factoryHeading: "Services",
+      factoryLead: "SB Factory is Swinging Bottle's service delivery division for renewable energy developers. We provide AI-powered services — from site prospecting and yield assessment to custom operational workflows — helping renewable energy teams identify high-potential projects faster and make data-driven decisions with confidence.",
+      factoryEmptyLead: `Our AI-powered services are tailored to each renewable energy developer's workflow. <a href="/contact">Contact us</a> to discuss your prospecting or operational needs.`,
       facU2Title: "Health Insurance Cost Prediction",
       facU2Desc: "Predictive modeling pipeline integrated into health insurer underwriting and pricing workflows to forecast individual medical costs and support accurate, transparent risk assessment.",
-      factoryCtaPrompt: "Interested in our commercialized AI-based products?",
+      factoryCtaPrompt: "Interested in our AI-powered services for renewable energy developers?",
       ctaContact: "Get in touch",
       /* Contact page */
       contactHeading: "Contact Us",
@@ -159,12 +159,12 @@
       demoSoon: "Démo bientôt disponible",
       tryDemo: "Essayer la démo",
       /* Factory page */
-      factoryHeading: "Produits",
-      factoryLead: "SB Factory est le pôle d'industrialisation et de commercialisation de Swinging Bottle. Nous transformons nos prototypes IA validés en produits basés sur l'IA commercialisés pour les acteurs de la transition écologique — fiables, évolutifs et prêts pour le marché.",
-      factoryEmptyLead: `Aucun produit pour le moment. <a href="/contact">Contactez-nous</a> pour en savoir plus sur nos prochains produits basés sur l'IA.`,
+      factoryHeading: "Services",
+      factoryLead: "SB Factory est le pôle services de Swinging Bottle dédié aux développeurs EnR. Nous fournissons des services propulsés par l'IA — de la prospection foncière et l'évaluation de potentiel énergétique aux workflows opérationnels sur mesure — pour aider les équipes EnR à identifier plus vite les projets à fort potentiel et décider sur la base de données fiables.",
+      factoryEmptyLead: `Nos services propulsés par l'IA sont adaptés aux besoins de chaque développeur EnR. <a href="/contact">Contactez-nous</a> pour échanger sur vos enjeux de prospection ou d'exploitation.`,
       facU2Title: "Prédiction des coûts d'assurance santé",
       facU2Desc: "Pipeline de modélisation prédictive intégré aux workflows de souscription et de tarification des assureurs santé pour estimer les dépenses médicales individuelles et soutenir une évaluation précise et transparente des risques.",
-      factoryCtaPrompt: "Intéressé par nos produits basés sur l'IA commercialisés ?",
+      factoryCtaPrompt: "Intéressé par nos services propulsés par l'IA pour les développeurs EnR ?",
       ctaContact: "Nous contacter",
       /* Contact page */
       contactHeading: "Nous contacter",
