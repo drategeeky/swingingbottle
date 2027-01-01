@@ -26,35 +26,68 @@
       background-color: #ffffff;
       color: #333132;
       -webkit-font-smoothing: antialiased;
-      display: flex;
-      flex-direction: column;
       min-height: 100vh;
       min-height: 100dvh;
     }
 
     .product-topbar {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
       display: flex;
-      justify-content: flex-end;
-      padding: 20px clamp(20px, 4vw, 40px);
-      z-index: 10;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px clamp(20px, 4vw, 40px);
+      border-bottom: 1px solid rgba(51, 49, 50, 0.1);
+      background-color: #ffffff;
+    }
+
+    .product-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .product-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background-color: rgba(235, 180, 28, 0.14);
+      border: 2px solid #ebb41c;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #333132;
+      flex: none;
+    }
+
+    .product-icon svg {
+      width: 26px;
+      height: 26px;
+      display: block;
+    }
+
+    .product-title {
+      font-size: clamp(1.05rem, 2vw, 1.35rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      color: #333132;
     }
 
     .product-back {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 10px 18px;
+      padding: 9px 16px;
       border-radius: 999px;
       border: 2px solid #333132;
       background-color: #ffffff;
       color: #333132;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 700;
       text-decoration: none;
+      white-space: nowrap;
+      flex: none;
       transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
 
@@ -71,48 +104,30 @@
       flex: none;
     }
 
-    .product-stage {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 96px 24px 48px;
-      gap: 24px;
-    }
-
-    .product-icon {
-      width: 96px;
-      height: 96px;
-      border-radius: 24px;
-      background-color: rgba(235, 180, 28, 0.14);
-      border: 2px solid #ebb41c;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: #333132;
-      box-shadow: 0 12px 30px rgba(235, 180, 28, 0.2);
-    }
-
-    .product-icon svg {
-      width: 52px;
-      height: 52px;
-      display: block;
-    }
-
-    .product-title {
-      font-size: clamp(1.75rem, 4vw, 2.75rem);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      line-height: 1.15;
-      max-width: 720px;
-      color: #333132;
+    @media (max-width: 640px) {
+      .product-topbar {
+        flex-wrap: wrap;
+        padding: 14px 16px;
+      }
     }
   </style>
 </head>
 <body>
   <header class="product-topbar">
+    <div class="product-brand">
+      <div class="product-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 19L42 12L44 17L8 24Z" fill="#ebb41c" stroke="#333132" />
+          <path d="M18 16.7L20 21.7M30 14.3L32 19.3" stroke="#333132" stroke-width="2" />
+          <path d="M14 23V38M36 18.5V38" />
+          <path d="M6 38H42" />
+          <path d="M19 38V33.5C19 32.1 20.1 31 21.5 31H28.5C29.9 31 31 32.1 31 33.5V38" />
+          <path d="M21 31L22.5 27.5H27.5L29 31" />
+        </svg>
+      </div>
+      <h1 class="product-title" id="productTitle">Loi APER Solar Canopy Prospecting</h1>
+    </div>
+
     <a class="product-back" href="/factory" id="backLink">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12.5 8h-9M7.5 4l-4 4 4 4" />
@@ -120,25 +135,6 @@
       <span id="backLabel">Back to Swinging Bottle</span>
     </a>
   </header>
-
-  <main class="product-stage">
-    <div class="product-icon" aria-hidden="true">
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-        <!-- Tilted solar canopy roof -->
-        <path d="M6 19L42 12L44 17L8 24Z" fill="#ebb41c" stroke="#333132" />
-        <!-- Solar panel grid lines -->
-        <path d="M18 16.7L20 21.7M30 14.3L32 19.3" stroke="#333132" stroke-width="2" />
-        <!-- Canopy pillars -->
-        <path d="M14 23V38M36 18.5V38" />
-        <!-- Parking ground line & car silhouette -->
-        <path d="M6 38H42" />
-        <path d="M19 38V33.5C19 32.1 20.1 31 21.5 31H28.5C29.9 31 31 32.1 31 33.5V38" />
-        <path d="M21 31L22.5 27.5H27.5L29 31" />
-      </svg>
-    </div>
-
-    <h1 class="product-title" id="productTitle">Loi APER Solar Canopy Prospecting</h1>
-  </main>
 
   <script>
     (function () {
