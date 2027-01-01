@@ -74,6 +74,13 @@
       color: #333132;
     }
 
+    .product-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      flex: none;
+    }
+
     .product-back {
       display: inline-flex;
       align-items: center;
@@ -104,6 +111,99 @@
       flex: none;
     }
 
+    /* Language switcher matching Swinging Bottle header */
+    .lang-switch {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .lang-switch__btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(51, 49, 50, 0.22);
+      background-color: #ffffff;
+      color: #333132;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .lang-switch__btn:hover {
+      border-color: #ebb41c;
+      background-color: rgba(235, 180, 28, 0.08);
+    }
+
+    .lang-switch__flag {
+      display: inline-flex;
+      width: 20px;
+      height: 14px;
+      border-radius: 2px;
+      overflow: hidden;
+      flex: none;
+      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
+    }
+
+    .lang-switch__flag svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .lang-switch__arrow {
+      width: 12px;
+      height: 12px;
+      transition: transform 0.18s ease;
+    }
+
+    .lang-switch.is-open .lang-switch__arrow {
+      transform: rotate(180deg);
+    }
+
+    .lang-switch__menu {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: 0;
+      min-width: 136px;
+      padding: 6px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(51, 49, 50, 0.14);
+      background-color: #ffffff;
+      box-shadow: 0 14px 32px rgba(51, 49, 50, 0.14);
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      z-index: 40;
+    }
+
+    .lang-switch.is-open .lang-switch__menu {
+      display: flex;
+    }
+
+    .lang-switch__option {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      width: 100%;
+      padding: 8px 10px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: #333132;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .lang-switch__option:hover,
+    .lang-switch__option.is-active {
+      background-color: rgba(235, 180, 28, 0.16);
+    }
+
     @media (max-width: 640px) {
       .product-topbar {
         flex-wrap: wrap;
@@ -128,29 +228,108 @@
       <h1 class="product-title" id="productTitle">Loi APER Solar Canopy Prospecting</h1>
     </div>
 
-    <a class="product-back" href="/factory" id="backLink">
-      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <path d="M12.5 8h-9M7.5 4l-4 4 4 4" />
-      </svg>
-      <span id="backLabel">Back to Swinging Bottle</span>
-    </a>
+    <div class="product-actions">
+      <a class="product-back" href="/factory" id="backLink">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12.5 8h-9M7.5 4l-4 4 4 4" />
+        </svg>
+        <span id="backLabel">Back to Swinging Bottle</span>
+      </a>
+
+      <div class="lang-switch" id="langSwitch">
+        <button type="button" class="lang-switch__btn" id="langBtn" aria-haspopup="menu" aria-expanded="false" aria-label="Language: English">
+          <span class="lang-switch__flag" id="langFlag">
+            <svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#ffffff" stroke-width="7"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V40 M0,20 H60" stroke="#ffffff" stroke-width="11"/><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="6.5"/></svg>
+          </span>
+          <svg class="lang-switch__arrow" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+            <path d="M2.5 4.25L6 7.75L9.5 4.25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <div class="lang-switch__menu" role="menu">
+          <button type="button" class="lang-switch__option is-active" role="menuitemradio" aria-checked="true" data-lang-option="en">
+            <span class="lang-switch__flag"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#ffffff" stroke-width="7"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V40 M0,20 H60" stroke="#ffffff" stroke-width="11"/><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="6.5"/></svg></span>
+            <span>English</span>
+          </button>
+          <button type="button" class="lang-switch__option" role="menuitemradio" aria-checked="false" data-lang-option="fr">
+            <span class="lang-switch__flag"><svg viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#002395"/><rect x="20" width="20" height="40" fill="#ffffff"/><rect x="40" width="20" height="40" fill="#ED2939"/></svg></span>
+            <span>Français</span>
+          </button>
+        </div>
+      </div>
+    </div>
   </header>
 
   <script>
     (function () {
-      var lang = "en";
+      var FLAG_EN = '<svg viewBox="0 0 60 40" aria-hidden="true"><rect width="60" height="40" fill="#012169"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#ffffff" stroke-width="7"/><path d="M0,0 L60,40 M60,0 L0,40" stroke="#C8102E" stroke-width="4"/><path d="M30,0 V40 M0,20 H60" stroke="#ffffff" stroke-width="11"/><path d="M30,0 V40 M0,20 H60" stroke="#C8102E" stroke-width="6.5"/></svg>';
+      var FLAG_FR = '<svg viewBox="0 0 60 40" aria-hidden="true"><rect width="20" height="40" fill="#002395"/><rect x="20" width="20" height="40" fill="#ffffff"/><rect x="40" width="20" height="40" fill="#ED2939"/></svg>';
+
+      var COPY = {
+        en: {
+          pageTitle: "Loi APER Solar Canopy Prospecting — Swinging Bottle",
+          title: "Loi APER Solar Canopy Prospecting",
+          back: "Back to Swinging Bottle",
+          ariaLang: "Language: English"
+        },
+        fr: {
+          pageTitle: "Prospection d'Ombrières Photovoltaïques — Loi APER — Swinging Bottle",
+          title: "Prospection d'Ombrières Photovoltaïques — Loi APER",
+          back: "Retour à Swinging Bottle",
+          ariaLang: "Langue : Français"
+        }
+      };
+
+      var langSwitch = document.getElementById("langSwitch");
+      var langBtn = document.getElementById("langBtn");
+      var langFlag = document.getElementById("langFlag");
+      var options = document.querySelectorAll("[data-lang-option]");
+
+      function applyLang(lang) {
+        var next = lang === "fr" ? "fr" : "en";
+        var c = COPY[next];
+        document.documentElement.lang = next;
+        document.title = c.pageTitle;
+        document.getElementById("productTitle").textContent = c.title;
+        document.getElementById("backLabel").textContent = c.back;
+        langFlag.innerHTML = next === "fr" ? FLAG_FR : FLAG_EN;
+        langBtn.setAttribute("aria-label", c.ariaLang);
+        options.forEach(function (opt) {
+          var active = opt.getAttribute("data-lang-option") === next;
+          opt.classList.toggle("is-active", active);
+          opt.setAttribute("aria-checked", String(active));
+        });
+      }
+
+      var initialLang = "en";
       try {
         var saved = localStorage.getItem("sb-lang");
-        if (saved === "fr" || saved === "en") lang = saved;
-        else if ((navigator.language || "").toLowerCase().startsWith("fr")) lang = "fr";
+        if (saved === "fr" || saved === "en") initialLang = saved;
+        else if ((navigator.language || "").toLowerCase().startsWith("fr")) initialLang = "fr";
       } catch (_) {}
 
-      if (lang === "fr") {
-        document.documentElement.lang = "fr";
-        document.title = "Prospection d'Ombrières Photovoltaïques — Loi APER — Swinging Bottle";
-        document.getElementById("productTitle").textContent = "Prospection d'Ombrières Photovoltaïques — Loi APER";
-        document.getElementById("backLabel").textContent = "Retour à Swinging Bottle";
-      }
+      applyLang(initialLang);
+
+      langBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var open = langSwitch.classList.toggle("is-open");
+        langBtn.setAttribute("aria-expanded", String(open));
+      });
+
+      options.forEach(function (opt) {
+        opt.addEventListener("click", function () {
+          var chosen = opt.getAttribute("data-lang-option") === "fr" ? "fr" : "en";
+          try { localStorage.setItem("sb-lang", chosen); } catch (_) {}
+          applyLang(chosen);
+          langSwitch.classList.remove("is-open");
+          langBtn.setAttribute("aria-expanded", "false");
+        });
+      });
+
+      document.addEventListener("click", function () {
+        langSwitch.classList.remove("is-open");
+        langBtn.setAttribute("aria-expanded", "false");
+      });
+
       if (window.location.protocol === "file:") {
         document.getElementById("backLink").setAttribute("href", "../factory.html");
       }

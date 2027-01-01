@@ -45,7 +45,7 @@
       rights: "All rights reserved.",
       /* Lab page */
       labHeading: "Prototypes",
-      labLead: "SB Lab is Swinging Bottle's innovation studio for the ecological transition. We turn AI and field data into practical, interactive software prototypes that help energy, agriculture, and sustainability teams explore high-impact use cases and validate value quickly.",
+      labLead: `SB Lab is Swinging Bottle's applied AI research and prototyping studio for the ecological transition. We design and build interactive geospatial and AI software prototypes — powering the turnkey services delivered by <a href="/factory">SB Factory</a> — to help renewable energy teams explore high-impact use cases and validate value quickly.`,
       labP1Title: "AI-assisted build-up play in a football match",
       labP1Desc: "Spatio-temporal modeling of player positioning and defensive shapes to identify optimal line-breaking passing lanes in real time.",
       labP3Title: "AI-assisted rooftop prospecting for solar installations",
@@ -64,6 +64,7 @@
       factoryEmptyLead: `Our AI-powered services are tailored to each renewable energy developer's workflow. <a href="/contact">Contact us</a> to discuss your prospecting or operational needs.`,
       facP1Title: "Loi APER Solar Canopy Prospecting",
       facP1Desc: "Powered by Solar Parking Prospector, this service identifies outdoor car parks subject to Loi APER solar canopy obligations (≥ 1,500 m²), evaluates their photovoltaic production potential, and delivers qualified site prospects ready for canopy installation projects.",
+      facP1DescHtml: `Powered by <a href="/lab#solar-parking-prospector">Solar Parking Prospector</a>, this service identifies outdoor car parks subject to Loi APER solar canopy obligations (≥ 1,500 m²), evaluates their photovoltaic production potential, and delivers qualified site prospects ready for canopy installation projects.`,
       viewProduct: "View Product",
       facU2Title: "Health Insurance Cost Prediction",
       facU2Desc: "Predictive modeling pipeline integrated into health insurer underwriting and pricing workflows to forecast individual medical costs and support accurate, transparent risk assessment.",
@@ -150,7 +151,7 @@
       rights: "Tous droits réservés.",
       /* Lab page */
       labHeading: "Prototypes",
-      labLead: "SB Lab est le studio d'innovation de Swinging Bottle dédié à la transition écologique. Nous transformons l'IA et les données terrain en prototypes logiciels concrets et interactifs pour aider les acteurs de l'énergie, de l'agriculture et du climat à explorer des cas d'usage à fort impact et valider rapidement leur valeur.",
+      labLead: `SB Lab est le studio de recherche appliquée en IA et de prototypage de Swinging Bottle dédié à la transition écologique. Nous concevons et développons des prototypes logiciels géospatiaux et IA interactifs — qui propulsent les services clé en main de <a href="/factory">SB Factory</a> — pour aider les acteurs des énergies renouvelables à explorer des cas d'usage à fort impact et valider rapidement leur valeur.`,
       labP1Title: "Construction du jeu assistée par IA dans un match de football",
       labP1Desc: "Modélisation spatio-temporelle du placement des joueurs et des blocs défensifs pour identifier en temps réel les passes optimales cassant les lignes.",
       labP3Title: "Prospection de toitures photovoltaïques assistée par IA",
@@ -167,6 +168,7 @@
       factoryEmptyLead: `Nos services propulsés par l'IA sont adaptés aux besoins de chaque développeur EnR. <a href="/contact">Contactez-nous</a> pour échanger sur vos enjeux de prospection ou d'exploitation.`,
       facP1Title: "Prospection d'Ombrières Photovoltaïques — Loi APER",
       facP1Desc: "Propulsé par Solar Parking Prospector, ce service identifie les parkings extérieurs soumis aux obligations d'ombrières de la loi APER (≥ 1 500 m²), évalue leur potentiel de production photovoltaïque et fournit des prospects qualifiés prêts pour vos chantiers d'installation d'ombrières.",
+      facP1DescHtml: `Propulsé par <a href="/lab#solar-parking-prospector">Solar Parking Prospector</a>, ce service identifie les parkings extérieurs soumis aux obligations d'ombrières de la loi APER (≥ 1 500 m²), évalue leur potentiel de production photovoltaïque et fournit des prospects qualifiés prêts pour vos chantiers d'installation d'ombrières.`,
       viewProduct: "Voir le produit",
       facU2Title: "Prédiction des coûts d'assurance santé",
       facU2Desc: "Pipeline de modélisation prédictive intégré aux workflows de souscription et de tarification des assureurs santé pour estimer les dépenses médicales individuelles et soutenir une évaluation précise et transparente des risques.",
