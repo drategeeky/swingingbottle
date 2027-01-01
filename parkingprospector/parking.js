@@ -41,7 +41,7 @@
       navFounder: "Founder",
       navContact: "Contact",
       navRequestDemo: "Request a demo",
-      appTitle: "Parking Prospector",
+      appTitle: "Solar Parking Prospector",
       appSubtitle:
         "Draw a zone anywhere in France to detect outdoor car parks, identify sites subject to Loi APER solar canopy obligations (≥ 1,500 m²), and score their solar production potential.",
       searchLabel: "Search a French address, retail park or city",
@@ -107,7 +107,7 @@
       navFounder: "Fondateur",
       navContact: "Contact",
       navRequestDemo: "Demander une démo",
-      appTitle: "Parking Prospector",
+      appTitle: "Solar Parking Prospector",
       appSubtitle:
         "Tracez une zone partout en France pour détecter les parkings extérieurs, identifier les sites soumis aux obligations d'ombrières de la loi APER (≥ 1 500 m²) et évaluer leur potentiel de production solaire.",
       searchLabel: "Rechercher une adresse, zone commerciale ou ville",
@@ -1164,7 +1164,7 @@
   if (window.SBLabAuth) {
     window.SBLabAuth.init({
       apiBase: API_BASE,
-      projectName: "Parking Prospector",
+      projectName: "Solar Parking Prospector",
     });
   }
 })();

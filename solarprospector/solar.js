@@ -41,7 +41,7 @@
       navFounder: "Founder",
       navContact: "Contact",
       navRequestDemo: "Request a demo",
-      appTitle: "Solar Prospector",
+      appTitle: "Solar Roof Prospector",
       appSubtitle:
         "Draw a zone anywhere in France to identify high-potential rooftops, estimate annual solar production, and prioritize your best commercial and residential prospects.",
       searchLabel: "Search a French address or city",
@@ -94,7 +94,7 @@
       navFounder: "Fondateur",
       navContact: "Contact",
       navRequestDemo: "Demander une démo",
-      appTitle: "Solar Prospector",
+      appTitle: "Solar Roof Prospector",
       appSubtitle:
         "Tracez une zone partout en France pour identifier les toitures les plus prometteuses, estimer leur production solaire annuelle et prioriser vos meilleurs prospects commerciaux et résidentiels.",
       searchLabel: "Rechercher une adresse ou une ville en France",
@@ -1081,7 +1081,7 @@
   if (window.SBLabAuth) {
     window.SBLabAuth.init({
       apiBase: API_BASE,
-      projectName: "Solar Prospector",
+      projectName: "Solar Roof Prospector",
     });
   }
 })();
