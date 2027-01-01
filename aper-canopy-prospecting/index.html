@@ -111,103 +111,141 @@
       flex: none;
     }
 
-    /* Language switcher matching Swinging Bottle header */
+    /* Language switcher — exact match with Swinging Bottle header */
     .lang-switch {
       position: relative;
-      display: inline-flex;
-      align-items: center;
     }
 
     .lang-switch__btn {
+      height: 34px;
+      min-width: 48px;
+      padding: 0 7px;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      padding: 7px 10px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(51, 49, 50, 0.22);
+      justify-content: center;
+      gap: 5px;
       background-color: #ffffff;
+      border: 2px solid #333132;
       color: #333132;
+      font-family: inherit;
       cursor: pointer;
-      transition: border-color 0.18s ease, background-color 0.18s ease;
-    }
-
-    .lang-switch__btn:hover {
-      border-color: #ebb41c;
-      background-color: rgba(235, 180, 28, 0.08);
+      -webkit-tap-highlight-color: transparent;
+      transition:
+        border-color 0.2s ease,
+        color 0.2s ease,
+        background-color 0.2s ease;
     }
 
     .lang-switch__flag {
       display: inline-flex;
+      align-items: center;
+      justify-content: center;
       width: 20px;
       height: 14px;
-      border-radius: 2px;
-      overflow: hidden;
       flex: none;
-      box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.08);
     }
 
     .lang-switch__flag svg {
-      width: 100%;
-      height: 100%;
+      width: 20px;
+      height: 14px;
       display: block;
+      border-radius: 2px;
+      box-shadow: 0 0 0 1px rgba(51, 49, 50, 0.14);
     }
 
     .lang-switch__arrow {
-      width: 12px;
-      height: 12px;
-      transition: transform 0.18s ease;
+      width: 11px;
+      height: 11px;
+      flex: none;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .lang-switch.is-open .lang-switch__arrow {
       transform: rotate(180deg);
     }
 
+    .lang-switch.is-open .lang-switch__btn {
+      border-color: #ebb41c;
+      color: #ebb41c;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .lang-switch__btn:hover {
+        border-color: #ebb41c;
+        color: #ebb41c;
+      }
+    }
+
     .lang-switch__menu {
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      min-width: 136px;
-      padding: 6px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(51, 49, 50, 0.14);
+      min-width: 132px;
       background-color: #ffffff;
-      box-shadow: 0 14px 32px rgba(51, 49, 50, 0.14);
-      display: none;
+      border: 2px solid #333132;
+      display: flex;
       flex-direction: column;
-      gap: 2px;
-      z-index: 40;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-4px);
+      transition:
+        opacity 0.2s ease,
+        transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 30;
     }
 
     .lang-switch.is-open .lang-switch__menu {
-      display: flex;
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
     }
 
     .lang-switch__option {
       display: flex;
       align-items: center;
-      gap: 9px;
-      width: 100%;
-      padding: 8px 10px;
-      border: none;
-      border-radius: 8px;
+      gap: 10px;
+      padding: 9px 12px;
       background: transparent;
+      border: none;
       color: #333132;
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      cursor: pointer;
       text-align: left;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .lang-switch__option:hover,
+    .lang-switch__option + .lang-switch__option {
+      border-top: 1px solid rgba(51, 49, 50, 0.14);
+    }
+
+    .lang-switch__option:hover {
+      background-color: rgba(235, 180, 28, 0.12);
+      color: #333132;
+    }
+
     .lang-switch__option.is-active {
-      background-color: rgba(235, 180, 28, 0.16);
+      color: #ebb41c;
     }
 
     @media (max-width: 640px) {
       .product-topbar {
         flex-wrap: wrap;
         padding: 14px 16px;
+      }
+
+      .lang-switch__btn {
+        height: 30px;
+        min-width: 42px;
+        padding: 0 5px;
+        gap: 4px;
+      }
+
+      .lang-switch__flag,
+      .lang-switch__flag svg {
+        width: 17px;
+        height: 12px;
       }
     }
   </style>
