@@ -2525,7 +2525,7 @@ body {
     padding: 24px 16px;
   }
 
-  .showcase-demo > :not(.demo-desktop-only),
+  .showcase-demo:not(.showcase-demo--always-visible) > :not(.demo-desktop-only),
   .project-demo-box > :not(.demo-desktop-only) {
     display: none;
   }

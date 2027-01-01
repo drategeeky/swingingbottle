@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <header class="site-header">
@@ -68,19 +68,57 @@
           <div class="catalog-hero__eyebrow">SB Factory</div>
           <h1 class="catalog-hero__title" data-i18n="projOverview">Overview</h1>
         </div>
-        <p class="profile-prose catalog-section__prose" data-i18n="factoryLead">
-          SB Factory is Swinging Bottle's service delivery division for renewable energy developers. We provide AI-powered services — from site prospecting and yield assessment to custom operational workflows — helping renewable energy teams identify high-potential projects faster and make data-driven decisions with confidence.
+        <p class="profile-prose catalog-section__prose" data-i18n-html="factoryLead">
+          SB Factory is Swinging Bottle's service delivery division for renewable energy developers, powered by the AI software developed in <a href="/lab">SB Lab</a>. We turn our in-house geospatial and AI engines into turnkey services — from site prospecting and yield assessment to qualified lead generation — helping renewable energy teams identify high-potential projects faster and make data-driven decisions with confidence.
         </p>
       </section>
 
-      <!-- Section 2: Services -->
+      <!-- Section 2: Products -->
       <section class="team-section">
         <div class="catalog-hero">
-          <h2 class="catalog-hero__title" data-i18n="factoryHeading">Services</h2>
-          <p class="catalog-hero__lead catalog-section__prose" data-i18n-html="factoryEmptyLead">
-            Our AI-powered services are tailored to each renewable energy developer's workflow. <a href="/contact">Contact us</a> to discuss your prospecting or operational needs.
-          </p>
+          <h2 class="catalog-hero__title" data-i18n="factoryHeading">Products</h2>
         </div>
+
+        <section class="project-showcase is-single" data-showcase aria-label="SB Factory products showcase">
+          <button type="button" class="showcase-arrow showcase-arrow--prev is-hidden" data-showcase-prev aria-label="Previous product" disabled>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M12.5 4.5L7 10L12.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <div class="showcase-frame">
+            <div class="showcase-track" data-showcase-track>
+              <article class="showcase-slide is-active" data-showcase-slide data-slide-id="aper-canopy-prospecting">
+                <h2 class="showcase-slide__title" data-i18n="facP1Title">Loi APER Solar Canopy Prospecting</h2>
+
+                <p class="profile-prose" data-i18n="facP1Desc">
+                  Powered by Solar Parking Prospector, this service identifies outdoor car parks subject to Loi APER solar canopy obligations (≥ 1,500 m²), evaluates their photovoltaic production potential, and delivers qualified site prospects ready for canopy installation projects.
+                </p>
+
+                <div class="showcase-demo showcase-demo--always-visible">
+                  <a class="showcase-demo__launch" href="/aper-canopy-prospecting">
+                    <svg class="showcase-demo__play-icon" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M3.5 8h9M8.5 4l4 4-4 4" />
+                    </svg>
+                    <span data-i18n="viewProduct">View Product</span>
+                  </a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <button type="button" class="showcase-arrow showcase-arrow--next is-hidden" data-showcase-next aria-label="Next product" disabled>
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M7.5 4.5L13 10L7.5 15.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <span class="showcase-counter" data-showcase-counter aria-live="polite">1 / 1</span>
+        </section>
+
+        <p class="showcase-portfolio-note" data-i18n-html="seeFullPortfolio">
+          Explore our complete <a href="/portfolio">portfolio</a> to see all our work.
+        </p>
       </section>
 
       <div class="catalog-cta-bar">
@@ -96,6 +134,6 @@
     <p>&copy; <span id="year">2026</span> Swinging Bottle. <span data-i18n="rights">All rights reserved.</span></p>
   </footer>
 
-  <script src="script.js?v=96"></script>
+  <script src="script.js?v=97"></script>
 </body>
 </html>

@@ -59,9 +59,12 @@
       demoDesktopOnlyTitle: "Available on desktop only",
       demoDesktopOnlyDesc: "This interactive demo is available only on the desktop version of the website.",
       /* Factory page */
-      factoryHeading: "Services",
-      factoryLead: "SB Factory is Swinging Bottle's service delivery division for renewable energy developers. We provide AI-powered services — from site prospecting and yield assessment to custom operational workflows — helping renewable energy teams identify high-potential projects faster and make data-driven decisions with confidence.",
+      factoryHeading: "Products",
+      factoryLead: `SB Factory is Swinging Bottle's service delivery division for renewable energy developers, powered by the AI software developed in <a href="/lab">SB Lab</a>. We turn our in-house geospatial and AI engines into turnkey services — from site prospecting and yield assessment to qualified lead generation — helping renewable energy teams identify high-potential projects faster and make data-driven decisions with confidence.`,
       factoryEmptyLead: `Our AI-powered services are tailored to each renewable energy developer's workflow. <a href="/contact">Contact us</a> to discuss your prospecting or operational needs.`,
+      facP1Title: "Loi APER Solar Canopy Prospecting",
+      facP1Desc: "Powered by Solar Parking Prospector, this service identifies outdoor car parks subject to Loi APER solar canopy obligations (≥ 1,500 m²), evaluates their photovoltaic production potential, and delivers qualified site prospects ready for canopy installation projects.",
+      viewProduct: "View Product",
       facU2Title: "Health Insurance Cost Prediction",
       facU2Desc: "Predictive modeling pipeline integrated into health insurer underwriting and pricing workflows to forecast individual medical costs and support accurate, transparent risk assessment.",
       factoryCtaPrompt: "Interested in our AI-powered services for renewable energy developers?",
@@ -159,9 +162,12 @@
       demoSoon: "Démo bientôt disponible",
       tryDemo: "Essayer la démo",
       /* Factory page */
-      factoryHeading: "Services",
-      factoryLead: "SB Factory est le pôle services de Swinging Bottle dédié aux développeurs EnR. Nous fournissons des services propulsés par l'IA — de la prospection foncière et l'évaluation de potentiel énergétique aux workflows opérationnels sur mesure — pour aider les équipes EnR à identifier plus vite les projets à fort potentiel et décider sur la base de données fiables.",
+      factoryHeading: "Produits",
+      factoryLead: `SB Factory est le pôle services de Swinging Bottle dédié aux développeurs EnR, propulsé par les logiciels d'IA développés au sein de <a href="/lab">SB Lab</a>. Nous transformons nos moteurs géospatiaux et IA internes en services clé en main — de la prospection foncière et l'évaluation de potentiel énergétique à la génération de prospects qualifiés — pour aider les équipes EnR à identifier plus vite les projets à fort potentiel et décider sur la base de données fiables.`,
       factoryEmptyLead: `Nos services propulsés par l'IA sont adaptés aux besoins de chaque développeur EnR. <a href="/contact">Contactez-nous</a> pour échanger sur vos enjeux de prospection ou d'exploitation.`,
+      facP1Title: "Prospection d'Ombrières Photovoltaïques — Loi APER",
+      facP1Desc: "Propulsé par Solar Parking Prospector, ce service identifie les parkings extérieurs soumis aux obligations d'ombrières de la loi APER (≥ 1 500 m²), évalue leur potentiel de production photovoltaïque et fournit des prospects qualifiés prêts pour vos chantiers d'installation d'ombrières.",
+      viewProduct: "Voir le produit",
       facU2Title: "Prédiction des coûts d'assurance santé",
       facU2Desc: "Pipeline de modélisation prédictive intégré aux workflows de souscription et de tarification des assureurs santé pour estimer les dépenses médicales individuelles et soutenir une évaluation précise et transparente des risques.",
       factoryCtaPrompt: "Intéressé par nos services propulsés par l'IA pour les développeurs EnR ?",
@@ -309,6 +315,7 @@
 
   // Inject mobile "desktop-only" notice into every demo container before i18n snapshots
   document.querySelectorAll(".showcase-demo, .project-demo-box").forEach((demoEl) => {
+    if (demoEl.classList.contains("showcase-demo--always-visible")) return;
     if (demoEl.querySelector(".demo-desktop-only")) return;
     const notice = document.createElement("div");
     notice.className = "demo-desktop-only";
