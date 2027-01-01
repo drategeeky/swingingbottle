@@ -248,12 +248,7 @@
       aboutWhoP1: "Nous sommes un studio d'IA appliquée dédié à accompagner les organisations dans leur transition écologique grâce à l'intelligence artificielle — en transformant la recherche et les données en outils concrets pour optimiser les ressources, réduire l'impact environnemental et accélérer les technologies propres.",
       aboutWhoP2: "De la prospection de toitures photovoltaïques par imagerie aérienne à l'optimisation opérationnelle par la donnée, nous concevons des systèmes d'IA pragmatiques et mesurables pour aider les entreprises et les territoires à réussir leur transition écologique.",
       aboutFounderCard: "Rencontrez notre fondateur, alliant recherche appliquée en IA et déploiement industriel.",
-      aboutPortfolioCard: "Découvrez nos projets et solutions d'IA appliquée, dont la prospection solaire.",
       aboutCtaPrompt: "Envie de découvrir comment Swinging Bottle peut vous accompagner ?",
-      /* Portfolio page */
-      portfolioHeading: "Réalisations",
-      portfolioCtaPrompt: "Vous avez un projet ou un workflow IA en tête ?",
-      seeFullPortfolio: `Découvrez notre <a href="/portfolio">portfolio</a> complet pour voir toutes nos réalisations.`,
       /* Project detail pages */
       backToLab: "Retour à SB Lab",
       backToFactory: "Retour à SB Factory",
