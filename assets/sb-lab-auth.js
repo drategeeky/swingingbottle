@@ -185,7 +185,6 @@
     const normalized = String(configuredProjectName || "").toLowerCase();
     if (normalized.includes("solar")) return "solar-prospector";
     if (normalized.includes("parking")) return "parking-prospector";
-    if (normalized.includes("irrigation") || normalized.includes("crop")) return "crop-irrigation";
     return "";
   }
 
