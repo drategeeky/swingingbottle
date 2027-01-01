@@ -40,7 +40,7 @@
       pageContact: "Contact",
       pageRequestDemo: "Request Demo",
       labText: "Turning applied AI research into software prototypes for actors of the ecological transition.",
-      factoryText: "Developing and commercializing AI-based products for actors of the ecological transition.",
+      factoryText: "Providing AI-powered services for renewable energy developers.",
       knowMore: "Know more",
       rights: "All rights reserved.",
       /* Lab page */
@@ -142,7 +142,7 @@
       pageContact: "Contact",
       pageRequestDemo: "Demander une démo",
       labText: "Nous transformons la recherche appliquée en IA en prototypes logiciels pour les acteurs de la transition écologique.",
-      factoryText: "Nous développons et commercialisons des produits basés sur l'IA pour les acteurs de la transition écologique.",
+      factoryText: "Nous fournissons des services propulsés par l'IA pour les développeurs EnR.",
       knowMore: "En savoir plus",
       rights: "Tous droits réservés.",
       /* Lab page */
