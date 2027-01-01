@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#ffffff" />
-  <title>Swinging Bottle Lab — Solar Roof Prospector</title>
-  <meta name="description" content="Identify and rank the highest-potential commercial and residential rooftops across France with aerial solar analysis." />
+  <title>Swinging Bottle Lab — Solar Parking Prospector (Loi APER)</title>
+  <meta name="description" content="Detect outdoor car parks across France, identify Loi APER solar canopy obligations, and score photovoltaic yield for commercial prospecting." />
   <link rel="icon" type="image/png" href="../assets/favicon.png?v=2" />
   <link rel="apple-touch-icon" href="../assets/favicon.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -15,17 +15,17 @@
   <!-- Leaflet -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
 
-  <!-- Swinging Bottle base styles + Solar Roof Prospector workbench styles -->
+  <!-- Swinging Bottle base styles + Solar Parking Prospector workbench styles -->
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="../assets/sb-lab-auth.css?v=3" />
-  <link rel="stylesheet" href="solar.css?v=5" />
+  <link rel="stylesheet" href="parking.css?v=2" />
 </head>
 <body class="sp-body">
   <header class="site-header">
     <a class="site-brand" href="/">
       <img src="../assets/favicon.png?v=2" alt="Swinging Bottle" class="site-brand__logo" />
       <span class="site-brand__name">Swinging Bottle</span>
-      <span class="site-brand__page">Solar Roof Prospector</span>
+      <span class="site-brand__page">Solar Parking Prospector</span>
     </a>
 
     <div class="site-header__right">
@@ -70,24 +70,24 @@
 
   <main class="sp-workspace">
     <!-- Left Sidebar -->
-    <aside class="sp-sidebar" id="spSidebar" aria-label="Solar Roof Prospector controls and results">
+    <aside class="sp-sidebar" id="spSidebar" aria-label="Solar Parking Prospector controls and results">
       <div class="sp-sidebar__scroll">
         <!-- Intro -->
         <section class="sp-panel sp-panel--intro">
           <div class="sp-title-row">
             <div>
               <span class="sp-eyebrow">SB Lab</span>
-              <h1 class="sp-title" data-sp-i18n="appTitle">Solar Roof Prospector</h1>
+              <h1 class="sp-title" data-sp-i18n="appTitle">Solar Parking Prospector</h1>
             </div>
           </div>
           <p class="sp-subtitle" data-sp-i18n="appSubtitle">
-            Draw a zone anywhere in France to identify high-potential rooftops, estimate annual solar production, and prioritize your best commercial and residential prospects.
+            Draw a zone anywhere in France to detect outdoor car parks, identify sites subject to Loi APER solar canopy obligations (≥ 1,500 m²), and score their solar production potential.
           </p>
         </section>
 
         <!-- Address Search -->
         <section class="sp-panel">
-          <label class="sp-label" for="addressInput" data-sp-i18n="searchLabel">Search a French address or city</label>
+          <label class="sp-label" for="addressInput" data-sp-i18n="searchLabel">Search a French address, retail park or city</label>
           <div class="sp-search-wrap">
             <input
               id="addressInput"
@@ -95,7 +95,7 @@
               class="sp-input"
               autocomplete="off"
               data-sp-placeholder="searchPlaceholder"
-              placeholder="e.g. Clermont-Ferrand, Aubière, Riom…"
+              placeholder="e.g. Clermont-Ferrand, Aubière, Aulnat…"
             />
             <button type="button" class="sp-icon-btn" id="searchBtn" aria-label="Search">
               <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
@@ -110,9 +110,9 @@
             <span class="sp-presets__label" data-sp-i18n="quickZones">Quick demo zones:</span>
             <div class="sp-presets__chips">
               <button type="button" class="sp-chip" data-preset="menetrol">Ménétrol (63)</button>
-              <button type="button" class="sp-chip" data-preset="lussat">Lussat (63)</button>
-              <button type="button" class="sp-chip" data-preset="malintrat">Malintrat (63)</button>
+              <button type="button" class="sp-chip" data-preset="aubiere">Aubière (63)</button>
               <button type="button" class="sp-chip" data-preset="aulnat">Aulnat (63)</button>
+              <button type="button" class="sp-chip" data-preset="beaumont">Beaumont (63)</button>
             </div>
           </div>
         </section>
@@ -141,22 +141,40 @@
 
           <!-- Advanced Settings -->
           <details class="sp-details">
-            <summary data-sp-i18n="advancedOptions">Solar Parameters</summary>
+            <summary data-sp-i18n="advancedOptions">Solar Canopy &amp; Loi APER Parameters</summary>
             <div class="sp-options-grid">
               <div class="sp-field">
                 <label for="efficiencyInput" data-sp-i18n="optEfficiency">Panel efficiency (η)</label>
                 <div class="sp-input-unit">
-                  <input id="efficiencyInput" type="number" min="12" max="28" step="0.5" value="20" class="sp-input sp-input--sm" />
+                  <input id="efficiencyInput" type="number" min="12" max="28" step="0.5" value="21" class="sp-input sp-input--sm" />
                   <span>%</span>
                 </div>
               </div>
               <div class="sp-field">
-                <label for="minAreaInput" data-sp-i18n="optMinArea">Min roof area</label>
+                <label for="minAreaInput" data-sp-i18n="optMinArea">Min parking area</label>
                 <div class="sp-input-unit">
-                  <input id="minAreaInput" type="number" min="4" max="100" step="1" value="8" class="sp-input sp-input--sm" />
+                  <input id="minAreaInput" type="number" min="50" max="15000" step="50" value="250" class="sp-input sp-input--sm" />
                   <span>m²</span>
                 </div>
               </div>
+              <div class="sp-field">
+                <label for="coverageInput" data-sp-i18n="optCoverage">Canopy coverage</label>
+                <div class="sp-input-unit">
+                  <input id="coverageInput" type="number" min="17.5" max="75" step="2.5" value="50" class="sp-input sp-input--sm" />
+                  <span>%</span>
+                </div>
+              </div>
+              <div class="sp-field">
+                <label for="tiltInput" data-sp-i18n="optTilt">Canopy tilt</label>
+                <div class="sp-input-unit">
+                  <input id="tiltInput" type="number" min="5" max="25" step="1" value="10" class="sp-input sp-input--sm" />
+                  <span>°</span>
+                </div>
+              </div>
+            </div>
+            <div class="sp-coverage-presets">
+              <button type="button" class="sp-mini-btn" data-coverage-preset="50" data-sp-i18n="covAper50">50% Full Solar</button>
+              <button type="button" class="sp-mini-btn" data-coverage-preset="17.5" data-sp-i18n="covHuwart175">17.5% APER Min PV</button>
             </div>
           </details>
 
@@ -164,7 +182,7 @@
             <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
               <path d="M10 2a1 1 0 0 1 1 1v1.5a1 1 0 1 1-2 0V3a1 1 0 0 1 1-1Zm0 12.5a1 1 0 0 1 1 1V17a1 1 0 1 1-2 0v-1.5a1 1 0 0 1 1-1ZM4.34 4.34a1 1 0 0 1 1.42 0l1.06 1.06a1 1 0 0 1-1.42 1.42L4.34 5.76a1 1 0 0 1 0-1.42Zm8.84 8.84a1 1 0 0 1 1.42 0l1.06 1.06a1 1 0 1 1-1.42 1.42l-1.06-1.06a1 1 0 0 1 0-1.42ZM2 10a1 1 0 0 1 1-1h1.5a1 1 0 1 1 0 2H3a1 1 0 0 1-1-1Zm12.5 0a1 1 0 0 1 1-1H17a1 1 0 1 1 0 2h-1.5a1 1 0 0 1-1-1ZM6.82 13.18a1 1 0 0 1 0 1.42l-1.06 1.06a1 1 0 1 1-1.42-1.42l1.06-1.06a1 1 0 0 1 1.42 0Zm8.84-8.84a1 1 0 0 1 0 1.42l-1.06 1.06a1 1 0 1 1-1.42-1.42l1.06-1.06a1 1 0 0 1 1.42 0ZM10 6.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" />
             </svg>
-            <span id="analyzeBtnLabel" data-sp-i18n="analyzeBtn">Analyze Solar Potential</span>
+            <span id="analyzeBtnLabel" data-sp-i18n="analyzeBtn">Detect Car Parks &amp; Score PV</span>
           </button>
 
           <!-- Progress Card -->
@@ -186,7 +204,7 @@
         <!-- Results Dashboard -->
         <section class="sp-panel sp-results" id="resultsSection" hidden>
           <div class="sp-label-row">
-            <span class="sp-label" data-sp-i18n="resultsHeading">2. Prospection Results</span>
+            <span class="sp-label" data-sp-i18n="resultsHeading">2. Car Park Prospection Results</span>
             <div class="sp-export-btns">
               <button type="button" class="sp-mini-btn" id="exportGeojsonBtn" title="Download GeoJSON">GeoJSON</button>
               <button type="button" class="sp-mini-btn" id="exportCsvBtn" title="Download CSV">CSV</button>
@@ -200,23 +218,30 @@
               <span class="sp-kpi__sub" id="kpiPower">— kWp</span>
             </div>
             <div class="sp-kpi">
-              <span class="sp-kpi__label" data-sp-i18n="kpiNetArea">Net Usable Area</span>
-              <strong class="sp-kpi__value" id="kpiNetArea">—</strong>
-              <span class="sp-kpi__sub" id="kpiObstacles">— m² obs.</span>
+              <span class="sp-kpi__label" data-sp-i18n="kpiCanopyArea">Canopy PV Area</span>
+              <strong class="sp-kpi__value" id="kpiCanopyArea">—</strong>
+              <span class="sp-kpi__sub" id="kpiGrossArea">— m² gross</span>
             </div>
             <div class="sp-kpi">
-              <span class="sp-kpi__label" data-sp-i18n="kpiRoofs">Roof Planes</span>
-              <strong class="sp-kpi__value" id="kpiRoofs">—</strong>
-              <span class="sp-kpi__sub" id="kpiHighPot">— high-score</span>
+              <span class="sp-kpi__label" data-sp-i18n="kpiParkings">Car Parks</span>
+              <strong class="sp-kpi__value" id="kpiParkings">—</strong>
+              <span class="sp-kpi__sub" id="kpiHuwartCount">— Loi APER</span>
             </div>
             <div class="sp-kpi">
               <span class="sp-kpi__label" data-sp-i18n="kpiCo2">CO₂ Avoided</span>
               <strong class="sp-kpi__value" id="kpiCo2">—</strong>
-              <span class="sp-kpi__sub" id="kpiAvgScore">Avg —/100</span>
+              <span class="sp-kpi__sub" id="kpiSpaces">— spaces</span>
             </div>
           </div>
 
           <div class="sp-meta-strip" id="metaStrip"></div>
+
+          <!-- Regulatory Tier Filter -->
+          <div class="sp-tier-filters" role="group" aria-label="Loi APER regulatory filter">
+            <button type="button" class="sp-chip is-active" data-tier-filter="all" data-sp-i18n="filterAll">All</button>
+            <button type="button" class="sp-chip" data-tier-filter="obligated" data-sp-i18n="filterHuwart">Loi APER (≥1 500 m²)</button>
+            <button type="button" class="sp-chip" data-tier-filter="huwart_2026" data-sp-i18n="filter2026">2026 (≥10 000 m²)</button>
+          </div>
 
           <!-- Score filter -->
           <div class="sp-filter-row">
@@ -227,8 +252,8 @@
             <input id="scoreFilter" type="range" min="0" max="95" step="5" value="0" class="sp-range" />
           </div>
 
-          <!-- Ranked roof list -->
-          <div class="sp-roof-list" id="roofList"></div>
+          <!-- Ranked parking list -->
+          <div class="sp-roof-list" id="parkingList"></div>
         </section>
       </div>
     </aside>
@@ -251,8 +276,8 @@
       </div>
 
       <!-- Floating Score Legend -->
-      <div class="sp-legend" aria-label="Solar potential score legend">
-        <div class="sp-legend__title" data-sp-i18n="legendTitle">Solar Score (/100)</div>
+      <div class="sp-legend" aria-label="Car park solar canopy score legend">
+        <div class="sp-legend__title" data-sp-i18n="legendTitle">Canopy Score (/100)</div>
         <div class="sp-legend__scale">
           <span class="sp-legend__item"><i style="background:#16a34a"></i> 80–100</span>
           <span class="sp-legend__item"><i style="background:#84cc16"></i> 65–79</span>
@@ -277,7 +302,7 @@
   </main>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="../assets/sb-lab-auth.js?v=4"></script>
-  <script src="solar.js?v=14"></script>
+  <script src="../assets/sb-lab-auth.js?v=5"></script>
+  <script src="parking.js?v=15"></script>
 </body>
 </html>

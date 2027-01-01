@@ -183,8 +183,8 @@
 
   function getPrototypeSlug() {
     const normalized = String(configuredProjectName || "").toLowerCase();
-    if (normalized.includes("parking")) return "parking-prospector";
-    if (normalized.includes("solar")) return "solar-prospector";
+    if (normalized.includes("parking")) return "solar-parking-prospector";
+    if (normalized.includes("solar")) return "solar-roof-prospector";
     return "";
   }
 
