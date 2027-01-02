@@ -30,7 +30,7 @@
       min-height: 100dvh;
     }
 
-    .product-topbar {
+    .service-topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -40,14 +40,14 @@
       background-color: #ffffff;
     }
 
-    .product-brand {
+    .service-brand {
       display: inline-flex;
       align-items: center;
       gap: 14px;
       min-width: 0;
     }
 
-    .product-icon {
+    .service-icon {
       width: 44px;
       height: 44px;
       border-radius: 12px;
@@ -60,13 +60,13 @@
       flex: none;
     }
 
-    .product-icon svg {
+    .service-icon svg {
       width: 26px;
       height: 26px;
       display: block;
     }
 
-    .product-title {
+    .service-title {
       font-size: clamp(1.05rem, 2vw, 1.35rem);
       font-weight: 700;
       letter-spacing: -0.02em;
@@ -74,14 +74,14 @@
       color: #333132;
     }
 
-    .product-actions {
+    .service-actions {
       display: inline-flex;
       align-items: center;
       gap: 12px;
       flex: none;
     }
 
-    .product-back {
+    .service-back {
       display: inline-flex;
       align-items: center;
       gap: 8px;
@@ -98,14 +98,14 @@
       transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
 
-    .product-back:hover {
+    .service-back:hover {
       background-color: #ebb41c;
       border-color: #ebb41c;
       color: #333132;
       transform: translateY(-1px);
     }
 
-    .product-back svg {
+    .service-back svg {
       width: 15px;
       height: 15px;
       flex: none;
@@ -230,7 +230,7 @@
     }
 
     @media (max-width: 640px) {
-      .product-topbar {
+      .service-topbar {
         flex-wrap: wrap;
         padding: 14px 16px;
       }
@@ -251,9 +251,9 @@
   </style>
 </head>
 <body>
-  <header class="product-topbar">
-    <div class="product-brand">
-      <div class="product-icon" aria-hidden="true">
+  <header class="service-topbar">
+    <div class="service-brand">
+      <div class="service-icon" aria-hidden="true">
         <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
           <path d="M6 19L42 12L44 17L8 24Z" fill="#ebb41c" stroke="#333132" />
           <path d="M18 16.7L20 21.7M30 14.3L32 19.3" stroke="#333132" stroke-width="2" />
@@ -263,11 +263,11 @@
           <path d="M21 31L22.5 27.5H27.5L29 31" />
         </svg>
       </div>
-      <h1 class="product-title" id="productTitle">Loi APER Solar Canopy Prospecting</h1>
+      <h1 class="service-title" id="serviceTitle">Loi APER Solar Canopy Prospecting</h1>
     </div>
 
-    <div class="product-actions">
-      <a class="product-back" href="/factory" id="backLink">
+    <div class="service-actions">
+      <a class="service-back" href="/factory" id="backLink">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12.5 8h-9M7.5 4l-4 4 4 4" />
         </svg>
@@ -327,7 +327,7 @@
         var c = COPY[next];
         document.documentElement.lang = next;
         document.title = c.pageTitle;
-        document.getElementById("productTitle").textContent = c.title;
+        document.getElementById("serviceTitle").textContent = c.title;
         document.getElementById("backLabel").textContent = c.back;
         langFlag.innerHTML = next === "fr" ? FLAG_FR : FLAG_EN;
         langBtn.setAttribute("aria-label", c.ariaLang);
