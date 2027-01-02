@@ -31,13 +31,25 @@
     }
 
     .service-topbar {
+      position: relative;
+      z-index: 10;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       padding: 18px clamp(20px, 4vw, 40px);
-      border-bottom: 1px solid rgba(51, 49, 50, 0.1);
       background-color: #ffffff;
+    }
+
+    .service-topbar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 6px;
+      background: linear-gradient(to right, #ebb41c 0%, #ffffff 100%);
+      pointer-events: none;
     }
 
     .service-brand {
