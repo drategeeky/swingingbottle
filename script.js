@@ -36,9 +36,11 @@
       navFounder: "Founder",
       navContact: "Contact",
       navRequestDemo: "Request a demo",
+      navBookMeeting: "Book a meeting",
       pageFounder: "Founder",
       pageContact: "Contact",
       pageRequestDemo: "Request Demo",
+      pageBookMeeting: "Book Meeting",
       labText: "Turning applied AI into software tools for renewable energy developers.",
       factoryText: "Providing AI-powered services for renewable energy developers.",
       knowMore: "Know more",
@@ -107,6 +109,20 @@
       demoSubmit: "Request demo",
       demoSent: "Thank you for your demo request, a member of our team will reach out to you very soon with your access details.",
       backToLab: "Back to SB Lab",
+      /* Book a Meeting page */
+      meetingHeading: "Book a Meeting",
+      meetingLead: "Choose a day in the calendar and a preferred time slot — our team will send you a calendar invitation promptly.",
+      meetingDateLabel: "Preferred date",
+      meetingDatePlaceholder: "Select a day in the calendar",
+      meetingTimeLabel: "Time slot",
+      meetingTimezone: "Paris (CET)",
+      meetingMorning: "Morning",
+      meetingAfternoon: "Afternoon",
+      meetingSubmit: "Book a meeting",
+      meetingDateRequired: "Please choose a day in the calendar.",
+      meetingTimeRequired: "Please select a time slot.",
+      meetingSent: "Thank you for your meeting request, our team will send you a confirmation very soon.",
+      backToHome: "Back to home",
       /* Founder profile page */
       samyTabAbout: "About",
       samyTabPublications: "Publications",
@@ -142,9 +158,11 @@
       navFounder: "Fondateur",
       navContact: "Contact",
       navRequestDemo: "Demander une démo",
+      navBookMeeting: "Prendre un RDV",
       pageFounder: "Fondateur",
       pageContact: "Contact",
       pageRequestDemo: "Demander une démo",
+      pageBookMeeting: "Prendre un RDV",
       labText: "Nous transformons l'IA appliquée en outils logiciels pour les développeurs EnR.",
       factoryText: "Nous fournissons des services propulsés par l'IA pour les développeurs EnR.",
       knowMore: "En savoir plus",
@@ -210,6 +228,20 @@
       demoFullNamePlaceholder: "Votre nom et prénom",
       demoSubmit: "Demander une démo",
       demoSent: "Merci pour votre demande de démo, un membre de notre équipe vous contactera très bientôt avec vos identifiants d'accès.",
+      /* Book a Meeting page */
+      meetingHeading: "Prendre un RDV",
+      meetingLead: "Choisissez un jour dans le calendrier ainsi qu'un créneau horaire — notre équipe vous enverra rapidement une invitation.",
+      meetingDateLabel: "Date souhaitée",
+      meetingDatePlaceholder: "Sélectionnez un jour dans le calendrier",
+      meetingTimeLabel: "Créneau horaire",
+      meetingTimezone: "Paris (CET)",
+      meetingMorning: "Matin",
+      meetingAfternoon: "Après-midi",
+      meetingSubmit: "Confirmer le RDV",
+      meetingDateRequired: "Veuillez choisir un jour dans le calendrier.",
+      meetingTimeRequired: "Veuillez sélectionner un créneau horaire.",
+      meetingSent: "Merci pour votre demande de rendez-vous, notre équipe vous enverra une confirmation très prochainement.",
+      backToHome: "Retour à l'accueil",
       /* Founder profile page */
       samyTabAbout: "À propos",
       samyTabPublications: "Publications",
@@ -338,6 +370,8 @@
     el.dataset.i18nPlaceholderEn = el.getAttribute("placeholder") || "";
   });
 
+  let refreshMeetingCalendar = null;
+
   function applyLanguage(lang) {
     const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
     document.documentElement.lang = lang;
@@ -408,6 +442,10 @@
     // Clear any active contact validation tooltips on language switch
     document.querySelectorAll(".contact-tooltip").forEach((tip) => tip.remove());
     document.querySelectorAll(".is-invalid").forEach((el) => el.classList.remove("is-invalid"));
+
+    if (typeof refreshMeetingCalendar === "function") {
+      refreshMeetingCalendar();
+    }
   }
 
   function closeLangMenu() {
@@ -887,6 +925,388 @@
         }
       }
     });
+  }
+
+  // =========================================================================
+  // Book a Meeting Calendar & Form Interactions (book-meeting.html only)
+  // =========================================================================
+  const meetingForm = document.getElementById("meetingForm");
+  if (meetingForm) {
+    const dateField = document.getElementById("meetingDateField");
+    const dateInput = document.getElementById("meetingDate");
+    const dateFormattedInput = document.getElementById("meetingDateFormatted");
+    const dateDisplay = document.getElementById("meetingDateDisplay");
+    const dateText = document.getElementById("meetingDateText");
+    const calContainer = document.getElementById("meetingCalendar");
+    const calPrevBtn = document.getElementById("calPrevBtn");
+    const calNextBtn = document.getElementById("calNextBtn");
+    const calMonthLabel = document.getElementById("calMonthLabel");
+    const calWeekdays = document.getElementById("calWeekdays");
+    const calGrid = document.getElementById("calGrid");
+
+    const timeField = document.getElementById("meetingTimeField");
+    const timeInput = document.getElementById("meetingTime");
+    const slotsBox = document.getElementById("meetingSlotsBox");
+    const slotButtons = Array.from(meetingForm.querySelectorAll("[data-meeting-slot]"));
+
+    const fullNameInput = document.getElementById("meetingName");
+    const companyInput = document.getElementById("meetingCompany");
+    const statusEl = document.getElementById("meetingStatus");
+    const confirmationEl = document.getElementById("meetingConfirmation");
+    const confirmationMessageEl = document.getElementById("meetingConfirmationMessage");
+    const submitBtn = meetingForm.querySelector('button[type="submit"]');
+    const validatableFields = Array.from(meetingForm.querySelectorAll("input, textarea, select"));
+
+    const now = new Date();
+    const todayYear = now.getFullYear();
+    const todayMonth = now.getMonth();
+    const todayDate = now.getDate();
+    const todayMidnight = new Date(todayYear, todayMonth, todayDate).getTime();
+
+    const MAX_MONTHS_AHEAD = 12;
+    let viewYear = todayYear;
+    let viewMonth = todayMonth;
+    let selectedDateObj = null;
+
+    const WEEKDAYS = {
+      en: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      fr: ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"],
+    };
+
+    function capitalizeFirst(str) {
+      return str ? str.charAt(0).toUpperCase() + str.slice(1) : str;
+    }
+
+    function toIsoDate(year, month, day) {
+      return `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+    }
+
+    function formatDisplayDate(dateObj, lang) {
+      const locale = lang === "fr" ? "fr-FR" : "en-US";
+      try {
+        const formatted = new Intl.DateTimeFormat(locale, {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        }).format(dateObj);
+        return capitalizeFirst(formatted);
+      } catch {
+        return toIsoDate(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      }
+    }
+
+    function formatMonthTitle(year, month, lang) {
+      const locale = lang === "fr" ? "fr-FR" : "en-US";
+      try {
+        const formatted = new Intl.DateTimeFormat(locale, {
+          month: "long",
+          year: "numeric",
+        }).format(new Date(year, month, 1));
+        return capitalizeFirst(formatted);
+      } catch {
+        return `${year}-${String(month + 1).padStart(2, "0")}`;
+      }
+    }
+
+    function clearMeetingFieldErrors() {
+      meetingForm.querySelectorAll(".contact-tooltip").forEach((tip) => tip.remove());
+      meetingForm.querySelectorAll(".is-invalid").forEach((el) => el.classList.remove("is-invalid"));
+    }
+
+    function showMeetingFieldError(container, invalidEls, message, focusEl) {
+      clearMeetingFieldErrors();
+      (Array.isArray(invalidEls) ? invalidEls : [invalidEls]).forEach((el) => {
+        if (el) el.classList.add("is-invalid");
+      });
+      if (container) {
+        const tip = document.createElement("div");
+        tip.className = "contact-tooltip";
+        tip.setAttribute("role", "alert");
+        tip.innerHTML = `<span class="contact-tooltip__icon" aria-hidden="true">!</span><span></span>`;
+        tip.lastElementChild.textContent = message;
+        container.appendChild(tip);
+        container.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+      if (focusEl && typeof focusEl.focus === "function") {
+        focusEl.focus();
+      }
+    }
+
+    function updateSelectedDateUI() {
+      const lang = document.documentElement.lang === "fr" ? "fr" : "en";
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+
+      if (selectedDateObj) {
+        const iso = toIsoDate(
+          selectedDateObj.getFullYear(),
+          selectedDateObj.getMonth(),
+          selectedDateObj.getDate()
+        );
+        const label = formatDisplayDate(selectedDateObj, lang);
+        if (dateInput) dateInput.value = iso;
+        if (dateFormattedInput) dateFormattedInput.value = label;
+        if (dateText) dateText.textContent = label;
+        if (dateDisplay) dateDisplay.classList.remove("is-empty");
+      } else {
+        if (dateInput) dateInput.value = "";
+        if (dateFormattedInput) dateFormattedInput.value = "";
+        if (dateText) dateText.textContent = dict.meetingDatePlaceholder;
+        if (dateDisplay) dateDisplay.classList.add("is-empty");
+      }
+    }
+
+    function renderMeetingCalendar() {
+      const lang = document.documentElement.lang === "fr" ? "fr" : "en";
+
+      if (calMonthLabel) {
+        calMonthLabel.textContent = formatMonthTitle(viewYear, viewMonth, lang);
+      }
+
+      if (calWeekdays) {
+        calWeekdays.innerHTML = WEEKDAYS[lang]
+          .map((wd) => `<span class="meeting-calendar__weekday">${wd}</span>`)
+          .join("");
+      }
+
+      const monthOffsetFromNow = (viewYear - todayYear) * 12 + (viewMonth - todayMonth);
+      if (calPrevBtn) {
+        calPrevBtn.disabled = monthOffsetFromNow <= 0;
+        calPrevBtn.setAttribute("aria-label", lang === "fr" ? "Mois précédent" : "Previous month");
+      }
+      if (calNextBtn) {
+        calNextBtn.disabled = monthOffsetFromNow >= MAX_MONTHS_AHEAD;
+        calNextBtn.setAttribute("aria-label", lang === "fr" ? "Mois suivant" : "Next month");
+      }
+
+      if (calGrid) {
+        calGrid.innerHTML = "";
+        const firstDay = new Date(viewYear, viewMonth, 1);
+        const startOffset = (firstDay.getDay() + 6) % 7; // Monday = 0
+        const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+        const selectedIso = selectedDateObj
+          ? toIsoDate(
+              selectedDateObj.getFullYear(),
+              selectedDateObj.getMonth(),
+              selectedDateObj.getDate()
+            )
+          : "";
+
+        for (let i = 0; i < startOffset; i++) {
+          const spacer = document.createElement("span");
+          spacer.className = "meeting-calendar__spacer";
+          spacer.setAttribute("aria-hidden", "true");
+          calGrid.appendChild(spacer);
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const cellDate = new Date(viewYear, viewMonth, day);
+          const cellMs = cellDate.getTime();
+          const dayOfWeek = cellDate.getDay();
+          const iso = toIsoDate(viewYear, viewMonth, day);
+          const isPast = cellMs < todayMidnight;
+          const isToday = cellMs === todayMidnight;
+          const isWeekend = dayOfWeek === 0 || dayOfWeek === 6;
+          const isSelected = iso === selectedIso;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "meeting-calendar__day";
+          btn.textContent = String(day);
+          btn.setAttribute("aria-label", formatDisplayDate(cellDate, lang));
+          btn.setAttribute("aria-pressed", String(isSelected));
+
+          if (isToday) btn.classList.add("is-today");
+          if (isWeekend) btn.classList.add("is-weekend");
+          if (isSelected) btn.classList.add("is-selected");
+          if (isPast) {
+            btn.disabled = true;
+          } else {
+            btn.addEventListener("click", () => {
+              selectedDateObj = cellDate;
+              clearMeetingFieldErrors();
+              renderMeetingCalendar();
+            });
+          }
+
+          calGrid.appendChild(btn);
+        }
+      }
+
+      updateSelectedDateUI();
+    }
+
+    refreshMeetingCalendar = renderMeetingCalendar;
+
+    if (calPrevBtn) {
+      calPrevBtn.addEventListener("click", () => {
+        const monthOffsetFromNow = (viewYear - todayYear) * 12 + (viewMonth - todayMonth);
+        if (monthOffsetFromNow <= 0) return;
+        viewMonth -= 1;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear -= 1;
+        }
+        renderMeetingCalendar();
+      });
+    }
+
+    if (calNextBtn) {
+      calNextBtn.addEventListener("click", () => {
+        const monthOffsetFromNow = (viewYear - todayYear) * 12 + (viewMonth - todayMonth);
+        if (monthOffsetFromNow >= MAX_MONTHS_AHEAD) return;
+        viewMonth += 1;
+        if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear += 1;
+        }
+        renderMeetingCalendar();
+      });
+    }
+
+    slotButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const chosen = btn.getAttribute("data-meeting-slot") || "";
+        if (timeInput) timeInput.value = chosen;
+        slotButtons.forEach((other) => {
+          const active = other === btn;
+          other.classList.toggle("is-active", active);
+          other.setAttribute("aria-pressed", String(active));
+        });
+        clearMeetingFieldErrors();
+      });
+    });
+
+    validatableFields.forEach((field) => {
+      field.addEventListener("input", () => {
+        if (field.classList.contains("is-invalid")) {
+          clearMeetingFieldErrors();
+        }
+      });
+    });
+
+    meetingForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const lang = document.documentElement.lang === "fr" ? "fr" : "en";
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.en;
+
+      if (!dateInput || !dateInput.value.trim()) {
+        showMeetingFieldError(dateField, [dateDisplay, calContainer], dict.meetingDateRequired);
+        return;
+      }
+
+      if (!timeInput || !timeInput.value.trim()) {
+        showMeetingFieldError(timeField, slotsBox, dict.meetingTimeRequired);
+        return;
+      }
+
+      for (const field of validatableFields) {
+        if (field.disabled || field.type === "hidden" || field.name === "_honey") continue;
+        const val = (field.value || "").trim();
+        if (field.required && !val) {
+          showMeetingFieldError(field.closest(".contact-field"), field, dict.contactRequired, field);
+          return;
+        }
+        if (field.type === "email" && val && !field.checkValidity()) {
+          showMeetingFieldError(field.closest(".contact-field"), field, dict.contactInvalidEmail, field);
+          return;
+        }
+      }
+
+      clearMeetingFieldErrors();
+      if (statusEl) {
+        statusEl.textContent = "";
+        statusEl.classList.remove("is-error");
+      }
+
+      const chosenDate = dateInput.value.trim();
+      const chosenTime = timeInput.value.trim();
+      const companyLabel = (companyInput && companyInput.value.trim()) || "";
+      const personLabel = (fullNameInput && fullNameInput.value.trim()) || "";
+      const requester = companyLabel || personLabel;
+
+      const formData = new FormData(meetingForm);
+      formData.set(
+        "_subject",
+        requester
+          ? `[Swinging Bottle] Meeting request — ${chosenDate} ${chosenTime} (${requester})`
+          : `[Swinging Bottle] Meeting request — ${chosenDate} ${chosenTime}`
+      );
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = dict.contactSending;
+      }
+
+      const endpoint =
+        meetingForm.getAttribute("action") || "https://formsubmit.co/ajax/4d57bf59d1d86a5f27f255273afc50f5";
+
+      const requestPromise = fetch(endpoint, {
+        method: "POST",
+        body: formData,
+        headers: { Accept: "application/json" },
+        keepalive: true,
+      }).then(async (response) => {
+        let data = null;
+        try {
+          data = await response.json();
+        } catch {
+          data = null;
+        }
+        const ok = response.ok && (!data || data.success === true || data.success === "true");
+        if (!ok) {
+          throw new Error((data && data.message) || `HTTP ${response.status}`);
+        }
+        return true;
+      });
+
+      requestPromise.catch(() => {});
+
+      const QUICK_RELEASE_MS = 1500;
+      let timerId = null;
+      const quickRelease = new Promise((resolve) => {
+        timerId = window.setTimeout(() => resolve("background"), QUICK_RELEASE_MS);
+      });
+
+      try {
+        await Promise.race([requestPromise, quickRelease]);
+        if (timerId !== null) window.clearTimeout(timerId);
+
+        if (confirmationEl) {
+          if (confirmationMessageEl) {
+            confirmationMessageEl.textContent = dict.meetingSent;
+          }
+          meetingForm.classList.add("is-hidden");
+          confirmationEl.classList.remove("is-hidden");
+        } else if (statusEl) {
+          statusEl.textContent = dict.meetingSent;
+          statusEl.classList.remove("is-error");
+        }
+
+        meetingForm.reset();
+        selectedDateObj = null;
+        if (timeInput) timeInput.value = "";
+        slotButtons.forEach((btn) => {
+          btn.classList.remove("is-active");
+          btn.setAttribute("aria-pressed", "false");
+        });
+        renderMeetingCalendar();
+      } catch {
+        if (timerId !== null) window.clearTimeout(timerId);
+        if (statusEl) {
+          statusEl.textContent = dict.contactError;
+          statusEl.classList.add("is-error");
+        }
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          const activeLang = document.documentElement.lang === "fr" ? "fr" : "en";
+          submitBtn.textContent = (TRANSLATIONS[activeLang] || TRANSLATIONS.en).meetingSubmit;
+        }
+      }
+    });
+
+    renderMeetingCalendar();
   }
 
   // =========================================================================

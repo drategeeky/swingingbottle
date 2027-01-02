@@ -41,6 +41,7 @@
       navFounder: "Founder",
       navContact: "Contact",
       navRequestDemo: "Request a demo",
+      navBookMeeting: "Book a meeting",
       appTitle: "Solar Roof Prospector",
       appSubtitle:
         "Draw a zone anywhere in France to identify high-potential rooftops, estimate annual solar production, and prioritize your best commercial and residential prospects.",
@@ -94,6 +95,7 @@
       navFounder: "Fondateur",
       navContact: "Contact",
       navRequestDemo: "Demander une démo",
+      navBookMeeting: "Prendre un RDV",
       appTitle: "Solar Roof Prospector",
       appSubtitle:
         "Tracez une zone partout en France pour identifier les toitures les plus prometteuses, estimer leur production solaire annuelle et prioriser vos meilleurs prospects commerciaux et résidentiels.",

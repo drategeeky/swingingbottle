@@ -41,6 +41,7 @@
       navFounder: "Founder",
       navContact: "Contact",
       navRequestDemo: "Request a demo",
+      navBookMeeting: "Book a meeting",
       appTitle: "Solar Parking Prospector",
       appSubtitle:
         "Draw a zone anywhere in France to detect outdoor car parks, estimate usable solar canopy area, and score their solar production potential.",
@@ -105,6 +106,7 @@
       navFounder: "Fondateur",
       navContact: "Contact",
       navRequestDemo: "Demander une démo",
+      navBookMeeting: "Prendre un RDV",
       appTitle: "Solar Parking Prospector",
       appSubtitle:
         "Tracez une zone partout en France pour détecter les parkings extérieurs, estimer la surface d'ombrières exploitable et évaluer leur potentiel de production solaire.",

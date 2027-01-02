@@ -1034,6 +1034,252 @@ body {
 }
 
 /* ==========================================================================
+   Book a Meeting Calendar & Time Slots (book-meeting.html)
+   ========================================================================== */
+
+.meeting-card {
+  max-width: 820px;
+}
+
+.meeting-schedule {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.meeting-date-display {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 15px;
+  background-color: #ffffff;
+  border: 2px solid rgba(51, 49, 50, 0.32);
+  border-radius: 10px;
+  color: #333132;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.meeting-date-display.is-empty {
+  color: rgba(51, 49, 50, 0.45);
+}
+
+.meeting-date-display.is-invalid {
+  border-color: #ebb41c;
+  box-shadow: 0 0 0 3px rgba(235, 180, 28, 0.22);
+}
+
+.meeting-date-display__icon {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: #ebb41c;
+}
+
+.meeting-calendar {
+  border: 2px solid rgba(51, 49, 50, 0.22);
+  border-radius: 12px;
+  padding: 14px;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.meeting-calendar.is-invalid {
+  border-color: #ebb41c;
+  box-shadow: 0 0 0 3px rgba(235, 180, 28, 0.22);
+}
+
+.meeting-calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.meeting-calendar__month {
+  font-size: 0.96rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #333132;
+  text-transform: capitalize;
+}
+
+.meeting-calendar__nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid rgba(51, 49, 50, 0.22);
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #333132;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.meeting-calendar__nav svg {
+  width: 16px;
+  height: 16px;
+}
+
+.meeting-calendar__nav:hover:not(:disabled) {
+  border-color: #ebb41c;
+  background-color: rgba(235, 180, 28, 0.14);
+}
+
+.meeting-calendar__nav:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.meeting-calendar__weekdays,
+.meeting-calendar__grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.meeting-calendar__weekdays {
+  margin-bottom: 6px;
+}
+
+.meeting-calendar__weekday {
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: rgba(51, 49, 50, 0.5);
+  text-transform: uppercase;
+  padding: 4px 0;
+}
+
+.meeting-calendar__day {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #333132;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.meeting-calendar__day:hover:not(:disabled):not(.is-selected) {
+  background-color: rgba(235, 180, 28, 0.16);
+  border-color: #ebb41c;
+}
+
+.meeting-calendar__day.is-today:not(.is-selected) {
+  border-color: rgba(51, 49, 50, 0.35);
+  font-weight: 700;
+}
+
+.meeting-calendar__day.is-weekend:not(.is-selected):not(:disabled) {
+  color: rgba(51, 49, 50, 0.58);
+}
+
+.meeting-calendar__day.is-selected {
+  background-color: #ebb41c;
+  border-color: #ebb41c;
+  color: #333132;
+  font-weight: 700;
+}
+
+.meeting-calendar__day:disabled {
+  color: rgba(51, 49, 50, 0.24);
+  cursor: not-allowed;
+}
+
+.meeting-calendar__spacer {
+  display: block;
+}
+
+.meeting-time-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.meeting-timezone {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: rgba(51, 49, 50, 0.55);
+}
+
+.meeting-slots-box {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  border: 2px solid rgba(51, 49, 50, 0.22);
+  border-radius: 12px;
+  padding: 16px 14px;
+  background-color: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.meeting-slots-box.is-invalid {
+  border-color: #ebb41c;
+  box-shadow: 0 0 0 3px rgba(235, 180, 28, 0.22);
+}
+
+.meeting-slots-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.meeting-slots-group__label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgba(51, 49, 50, 0.55);
+}
+
+.meeting-slots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.meeting-slot {
+  padding: 10px 6px;
+  border: 2px solid rgba(51, 49, 50, 0.24);
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #333132;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.meeting-slot:hover:not(.is-active) {
+  border-color: #ebb41c;
+  background-color: rgba(235, 180, 28, 0.14);
+}
+
+.meeting-slot.is-active {
+  background-color: #ebb41c;
+  border-color: #ebb41c;
+  color: #333132;
+}
+
+/* ==========================================================================
    Personal Profile Page (samy.html)
    ========================================================================== */
 
@@ -1795,7 +2041,7 @@ body {
 .site-nav {
   display: flex;
   align-items: center;
-  gap: clamp(18px, 3vw, 38px);
+  gap: clamp(14px, 2.2vw, 32px);
 }
 
 .lang-switch {
@@ -2398,6 +2644,15 @@ body {
   .contact-toggle {
     width: 100%;
     min-width: 0;
+  }
+
+  .meeting-schedule {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .meeting-slots-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .profile-layout {
