@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#ffffff" />
-  <title>Swinging Bottle Lab — Solar Parking Prospector (Loi APER)</title>
-  <meta name="description" content="Detect outdoor car parks across France, identify Loi APER solar canopy obligations, and score photovoltaic yield for commercial prospecting." />
+  <title>Swinging Bottle Lab — Solar Parking Prospector</title>
+  <meta name="description" content="Detect outdoor car parks from aerial imagery, estimate usable solar canopy area, and score photovoltaic yield for commercial prospecting." />
   <link rel="icon" type="image/png" href="../assets/favicon.png?v=2" />
   <link rel="apple-touch-icon" href="../assets/favicon.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,7 +18,7 @@
   <!-- Swinging Bottle base styles + Solar Parking Prospector workbench styles -->
   <link rel="stylesheet" href="../styles.css" />
   <link rel="stylesheet" href="../assets/sb-lab-auth.css?v=3" />
-  <link rel="stylesheet" href="parking.css?v=2" />
+  <link rel="stylesheet" href="parking.css?v=3" />
 </head>
 <body class="sp-body">
   <header class="site-header">
@@ -80,7 +80,7 @@
             </div>
           </div>
           <p class="sp-subtitle" data-sp-i18n="appSubtitle">
-            Draw a zone anywhere in France to detect outdoor car parks, identify sites subject to Loi APER solar canopy obligations (≥ 1,500 m²), and score their solar production potential.
+            Draw a zone anywhere in France to detect outdoor car parks, estimate usable solar canopy area, and score their solar production potential.
           </p>
         </section>
 
@@ -140,7 +140,7 @@
 
           <!-- Advanced Settings -->
           <details class="sp-details">
-            <summary data-sp-i18n="advancedOptions">Solar Canopy &amp; Loi APER Parameters</summary>
+            <summary data-sp-i18n="advancedOptions">Solar Canopy Parameters</summary>
             <div class="sp-options-grid">
               <div class="sp-field">
                 <label for="efficiencyInput" data-sp-i18n="optEfficiency">Panel efficiency (η)</label>
@@ -159,7 +159,7 @@
               <div class="sp-field">
                 <label for="coverageInput" data-sp-i18n="optCoverage">Canopy coverage</label>
                 <div class="sp-input-unit">
-                  <input id="coverageInput" type="number" min="17.5" max="75" step="2.5" value="50" class="sp-input sp-input--sm" />
+                  <input id="coverageInput" type="number" min="10" max="75" step="2.5" value="50" class="sp-input sp-input--sm" />
                   <span>%</span>
                 </div>
               </div>
@@ -172,8 +172,8 @@
               </div>
             </div>
             <div class="sp-coverage-presets">
-              <button type="button" class="sp-mini-btn" data-coverage-preset="50" data-sp-i18n="covAper50">50% Full Solar</button>
-              <button type="button" class="sp-mini-btn" data-coverage-preset="17.5" data-sp-i18n="covHuwart175">17.5% APER Min PV</button>
+              <button type="button" class="sp-mini-btn" data-coverage-preset="50" data-sp-i18n="covStandard50">50% Standard</button>
+              <button type="button" class="sp-mini-btn" data-coverage-preset="30" data-sp-i18n="covPartial30">30% Partial</button>
             </div>
           </details>
 
@@ -224,7 +224,7 @@
             <div class="sp-kpi">
               <span class="sp-kpi__label" data-sp-i18n="kpiParkings">Car Parks</span>
               <strong class="sp-kpi__value" id="kpiParkings">—</strong>
-              <span class="sp-kpi__sub" id="kpiHuwartCount">— Loi APER</span>
+              <span class="sp-kpi__sub" id="kpiLargeCount">— ≥ 1,500 m²</span>
             </div>
             <div class="sp-kpi">
               <span class="sp-kpi__label" data-sp-i18n="kpiCo2">CO₂ Avoided</span>
@@ -235,11 +235,11 @@
 
           <div class="sp-meta-strip" id="metaStrip"></div>
 
-          <!-- Regulatory Tier Filter -->
-          <div class="sp-tier-filters" role="group" aria-label="Loi APER regulatory filter">
+          <!-- Size Filter -->
+          <div class="sp-tier-filters" role="group" aria-label="Car park size filter">
             <button type="button" class="sp-chip is-active" data-tier-filter="all" data-sp-i18n="filterAll">All</button>
-            <button type="button" class="sp-chip" data-tier-filter="obligated" data-sp-i18n="filterHuwart">Loi APER (≥1 500 m²)</button>
-            <button type="button" class="sp-chip" data-tier-filter="huwart_2026" data-sp-i18n="filter2026">2026 (≥10 000 m²)</button>
+            <button type="button" class="sp-chip" data-tier-filter="large_1500" data-sp-i18n="filter1500">≥ 1,500 m²</button>
+            <button type="button" class="sp-chip" data-tier-filter="large_10000" data-sp-i18n="filter10000">≥ 10,000 m²</button>
           </div>
 
           <!-- Score filter -->
@@ -302,6 +302,6 @@
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="../assets/sb-lab-auth.js?v=6"></script>
-  <script src="parking.js?v=15"></script>
+  <script src="parking.js?v=16"></script>
 </body>
 </html>
