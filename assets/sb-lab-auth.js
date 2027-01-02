@@ -181,7 +181,7 @@
     });
   }
 
-  function getPrototypeSlug() {
+  function getToolSlug() {
     const normalized = String(configuredProjectName || "").toLowerCase();
     if (normalized.includes("parking")) return "solar-parking-prospector";
     if (normalized.includes("solar")) return "solar-roof-prospector";
@@ -189,9 +189,9 @@
   }
 
   function getRequestDemoUrl() {
-    const slug = getPrototypeSlug();
+    const slug = getToolSlug();
     const base = window.location.protocol === "file:" ? "../request-demo.html" : "/request-demo";
-    return slug ? `${base}?prototype=${encodeURIComponent(slug)}` : base;
+    return slug ? `${base}?tool=${encodeURIComponent(slug)}` : base;
   }
 
   function getBackToLabUrl() {

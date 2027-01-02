@@ -39,20 +39,20 @@
       pageFounder: "Founder",
       pageContact: "Contact",
       pageRequestDemo: "Request Demo",
-      labText: "Turning applied AI research into software prototypes for actors of the ecological transition.",
+      labText: "Turning applied AI research into software tools for actors of the ecological transition.",
       factoryText: "Providing AI-powered services for renewable energy developers.",
       knowMore: "Know more",
       rights: "All rights reserved.",
       /* Lab page */
-      labHeading: "Prototypes",
-      labLead: `SB Lab is Swinging Bottle's applied AI research and prototyping studio for the ecological transition. We design and build interactive geospatial and AI software prototypes — powering the turnkey services delivered by <a href="/factory">SB Factory</a> — to help renewable energy teams explore high-impact use cases and validate value quickly.`,
+      labHeading: "Tools",
+      labLead: `SB Lab is Swinging Bottle's applied AI research and software studio for the ecological transition. We design and build interactive geospatial and AI tools — powering the turnkey services delivered by <a href="/factory">SB Factory</a> — to help renewable energy teams explore high-impact use cases and validate value quickly.`,
       labP1Title: "AI-assisted build-up play in a football match",
       labP1Desc: "Spatio-temporal modeling of player positioning and defensive shapes to identify optimal line-breaking passing lanes in real time.",
       labP3Title: "AI-assisted rooftop prospecting for solar installations",
       labP3Desc: "Identifies and ranks the highest-potential commercial and residential rooftops from aerial imagery, estimating solar energy yield to help solar installers and developers qualify prospects faster.",
       labP4Title: "AI-assisted car park prospecting for solar canopies (Loi APER)",
       labP4Desc: "Detects outdoor car parks across France, identifies sites subject to Loi APER solar canopy obligations (≥ 1,500 m²), and scores their solar production potential to help developers prioritize qualified commercial leads.",
-      labCtaPrompt: "Interested in testing or co-building an AI prototype?",
+      labCtaPrompt: "Interested in testing or co-building an AI tool?",
       demoAvailable: "Demo available",
       demoSoon: "Demo coming soon",
       tryDemo: "Try Demo",
@@ -97,9 +97,9 @@
       contactInvalidEmail: "Please enter a valid email address.",
       /* Request Demo page */
       demoRequestHeading: "Request a Demo",
-      demoRequestLead: "Select the prototype you would like to explore and share your details — our team will reach out quickly with your access credentials.",
-      demoPrototypeLabel: "Prototype",
-      demoPrototypePlaceholder: "Select a prototype",
+      demoRequestLead: "Select the tool you would like to explore and share your details — our team will reach out quickly with your access credentials.",
+      demoPrototypeLabel: "Tool",
+      demoPrototypePlaceholder: "Select a tool",
       demoProtoSolar: "Solar Roof Prospector — AI-assisted rooftop prospecting for solar installations",
       demoProtoParking: "Solar Parking Prospector — AI-assisted car park prospecting for solar canopies (Loi APER)",
       demoFullNameLabel: "Full name",
@@ -145,20 +145,20 @@
       pageFounder: "Fondateur",
       pageContact: "Contact",
       pageRequestDemo: "Demander une démo",
-      labText: "Nous transformons la recherche appliquée en IA en prototypes logiciels pour les acteurs de la transition écologique.",
+      labText: "Nous transformons la recherche appliquée en IA en outils logiciels pour les acteurs de la transition écologique.",
       factoryText: "Nous fournissons des services propulsés par l'IA pour les développeurs EnR.",
       knowMore: "En savoir plus",
       rights: "Tous droits réservés.",
       /* Lab page */
-      labHeading: "Prototypes",
-      labLead: `SB Lab est le studio de recherche appliquée en IA et de prototypage de Swinging Bottle dédié à la transition écologique. Nous concevons et développons des prototypes logiciels géospatiaux et IA interactifs — qui propulsent les services clé en main de <a href="/factory">SB Factory</a> — pour aider les acteurs des énergies renouvelables à explorer des cas d'usage à fort impact et valider rapidement leur valeur.`,
+      labHeading: "Outils",
+      labLead: `SB Lab est le studio de recherche appliquée en IA et de développement logiciel de Swinging Bottle dédié à la transition écologique. Nous concevons et développons des outils géospatiaux et IA interactifs — qui propulsent les services clé en main de <a href="/factory">SB Factory</a> — pour aider les acteurs des énergies renouvelables à explorer des cas d'usage à fort impact et valider rapidement leur valeur.`,
       labP1Title: "Construction du jeu assistée par IA dans un match de football",
       labP1Desc: "Modélisation spatio-temporelle du placement des joueurs et des blocs défensifs pour identifier en temps réel les passes optimales cassant les lignes.",
       labP3Title: "Prospection de toitures photovoltaïques assistée par IA",
       labP3Desc: "Identifie et classe les toitures commerciales et résidentielles les plus prometteuses à partir d'imagerie aérienne, en estimant leur potentiel de production solaire pour aider les installateurs et développeurs à qualifier leurs prospects plus rapidement.",
       labP4Title: "Prospection de parkings pour ombrières photovoltaïques (Loi APER)",
       labP4Desc: "Détecte les parkings extérieurs partout en France, identifie les sites soumis aux obligations d'ombrières solaires de la loi APER (≥ 1 500 m²) et évalue leur potentiel de production pour aider les développeurs à cibler des prospects qualifiés.",
-      labCtaPrompt: "Envie de tester ou de co-construire un prototype IA ?",
+      labCtaPrompt: "Envie de tester ou de co-construire un outil IA ?",
       demoAvailable: "Démo disponible",
       demoSoon: "Démo bientôt disponible",
       tryDemo: "Essayer la démo",
@@ -201,9 +201,9 @@
       contactInvalidEmail: "Veuillez saisir une adresse email valide.",
       /* Request Demo page */
       demoRequestHeading: "Demander une démo",
-      demoRequestLead: "Sélectionnez le prototype que vous souhaitez découvrir et laissez vos coordonnées — notre équipe vous contactera rapidement avec vos accès.",
-      demoPrototypeLabel: "Prototype",
-      demoPrototypePlaceholder: "Sélectionnez un prototype",
+      demoRequestLead: "Sélectionnez l'outil que vous souhaitez découvrir et laissez vos coordonnées — notre équipe vous contactera rapidement avec vos accès.",
+      demoPrototypeLabel: "Outil",
+      demoPrototypePlaceholder: "Sélectionnez un outil",
       demoProtoSolar: "Solar Roof Prospector — Prospection de toitures photovoltaïques assistée par IA",
       demoProtoParking: "Solar Parking Prospector — Prospection de parkings pour ombrières photovoltaïques (Loi APER)",
       demoFullNameLabel: "Nom complet",
@@ -750,11 +750,11 @@
       field.focus();
     }
 
-    // Pre-select prototype if passed via ?prototype=<slug>
+    // Pre-select tool if passed via ?tool=<slug> (or legacy ?prototype=<slug>)
     if (prototypeSelect) {
       try {
         const params = new URLSearchParams(window.location.search);
-        const protoParam = (params.get("prototype") || "").trim().toLowerCase();
+        const protoParam = (params.get("tool") || params.get("prototype") || "").trim().toLowerCase();
         if (protoParam) {
           const matchingOption = Array.from(prototypeSelect.options).find(
             (opt) =>
@@ -809,7 +809,7 @@
         statusEl.classList.remove("is-error");
       }
 
-      const selectedProto = (prototypeSelect && prototypeSelect.value.trim()) || "SB Lab Prototype";
+      const selectedProto = (prototypeSelect && prototypeSelect.value.trim()) || "SB Lab Tool";
       const companyLabel = (companyInput && companyInput.value.trim()) || "";
       const personLabel = (fullNameInput && fullNameInput.value.trim()) || "";
       const requester = companyLabel || personLabel;
