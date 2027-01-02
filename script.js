@@ -242,12 +242,12 @@
       samyTalk1Desc: "Passer des prototypes IA expérimentaux à des pipelines de production fiables et maintenables.",
       /* About ("?") page */
       aboutHeading: "Pourquoi Swinging Bottle ?",
-      aboutP1: "Swinging Bottle est une startup AI-native qui relie la recherche appliquée au déploiement industriel pour livrer aux entreprises des solutions d'IA prêtes pour la production et à fort impact métier.",
-      aboutP2: "Comme la bouteille en balancier de notre logo — toujours en mouvement tout en restant parfaitement stable — nous suivons le rythme rapide de l'innovation en IA tout en déployant des logiciels fiables, conçus pour performer au cœur de vos opérations.",
+      aboutP1: "Swinging Bottle est une entreprise d'IA appliquée qui conçoit des outils logiciels géospatiaux et des services clé en main pour les acteurs de la transition écologique, transformant des données complexes en impact métier concret et mesurable.",
+      aboutP2: "Comme la bouteille en balancier de notre logo — toujours en mouvement tout en restant parfaitement stable — nous suivons le rythme rapide de l'innovation en IA tout en déployant des outils logiciels et des services fiables, conçus pour performer au cœur de vos opérations.",
       aboutWhoHeading: "Qui sommes-nous ?",
-      aboutWhoP1: "Nous sommes un studio d'IA appliquée dédié à accompagner les organisations dans leur transition écologique grâce à l'intelligence artificielle — en transformant la recherche et les données en outils concrets pour optimiser les ressources, réduire l'impact environnemental et accélérer les technologies propres.",
-      aboutWhoP2: "De la prospection de toitures photovoltaïques par imagerie aérienne à l'optimisation opérationnelle par la donnée, nous concevons des systèmes d'IA pragmatiques et mesurables pour aider les entreprises et les territoires à réussir leur transition écologique.",
-      aboutFounderCard: "Rencontrez notre fondateur, alliant recherche appliquée en IA et déploiement industriel.",
+      aboutWhoP1: "Nous sommes un studio d'IA appliquée qui aide les développeurs EnR et les acteurs de la transition écologique à avancer plus vite grâce à l'intelligence artificielle — en transformant les données géospatiales et opérationnelles en outils concrets et en services clé en main pour accélérer le déploiement des énergies propres.",
+      aboutWhoP2: "De la prospection de toitures photovoltaïques par imagerie aérienne à l'identification de parkings soumis aux obligations d'ombrières de la loi APER, en passant par l'évaluation de potentiel énergétique et la génération de prospects qualifiés, nous livrons des systèmes d'IA pragmatiques et mesurables pour permettre aux entreprises et aux territoires d'avancer avec confiance.",
+      aboutFounderCard: "Rencontrez notre fondateur, alliant expertise en IA appliquée et exécution de bout en bout.",
       aboutCtaPrompt: "Envie de découvrir comment Swinging Bottle peut vous accompagner ?",
       /* Project detail pages */
       backToLab: "Retour à SB Lab",
